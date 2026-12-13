@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const source=fs.readFileSync(process.argv[2],'utf8');
+let active,selected,site=1,scale=1,coarse=false;
+const state={tool:'inspect',agents:[{id:1,kind:'agv',x:10,y:10},{id:2,kind:'worker',x:40,y:40}],vehicles:[{id:3,phase:'parked',x:100,y:100},{id:4,phase:'gone',x:100,y:100}],boxes:[{id:5,status:'stored',x:200,y:200},{id:6,status:'shipped',x:200,y:200}]};
+const floor={getBoundingClientRect:()=>({left:0,top:0,right:500,bottom:500,width:500})};
+const window={DocklineV349:{entityWorld:(r,e)=>e,project:(x,y)=>[x,y],select:(type,id)=>{selected={type,id};return true;}},DocklineQA:{state:()=>state,currentSiteId:()=>site,cameraState:()=>({scale})},matchMedia:()=>({matches:coarse}),addEventListener(){}};
+const document={readyState:'complete',getElementById:id=>id==='floor'?floor:null,addEventListener(){}};
+vm.runInNewContext(source,{window,document,requestAnimationFrame:()=>1});
+const api=window.DocklineV357;
+assert.equal(api.version,'3.5.8');assert.equal(api.hooked,true);
+assert.equal(api.candidates(100,100).length,1);assert.equal(api.candidates(100,100)[0].id,3);
+assert.equal(api.candidates(200,200).length,1);assert.equal(api.candidates(200,200)[0].id,5);
+assert.equal(api.tap(100,100),true);assert.equal(selected.id,3);
+assert.equal(api.candidates(-1,100).length,0);
+state.tool='build';assert.equal(api.candidates(100,100).length,0);state.tool='inspect';
+state.agents.push({id:1,kind:'agv',x:10,y:10});assert.equal(api.candidates(10,10).filter(x=>x.type==='agent'&&x.id===1).length,1);
+console.log('PASS: version, hook, exclusions, exact tap, bounds, tool guard, duplicate IDs');

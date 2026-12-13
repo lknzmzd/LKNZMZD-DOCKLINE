@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.5.8 — Faster Object Selection & Keyboard Access
+
+- Avoid repeated entity-list lookups during contextual hit testing.
+- Navigate chooser results with Up/Down; Enter in search selects only a unique visible result.
+- Refresh the chooser if a clicked object is no longer available.
+- Preserve dispatch logic, save schema and existing selection thresholds.
+- Add targeted mocked selection regression tests. Full browser validation remains pending.
+
 ## 3.5.7 — Initial GitHub baseline
 
 - Imported the supplied Exterior Truck Selection & Mobile Tap Precision playable build without modifying it.
