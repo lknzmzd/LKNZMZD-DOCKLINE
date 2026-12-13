@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.6 — Advanced Inventory Intelligence
+
+- Add a searchable inventory panel in Storage, with five-language labels.
+- Separate available stock (including upper-floor stored cartons), held carton contents, inbound stock, pick packages and shipped records.
+- Display native physical shelf occupancy, inbound and return slot reservations, and assignable capacity.
+- Calculate the maximum SKU shortfall across individual outstanding offers; do not aggregate alternative offers as committed demand.
+- Flag duplicate/missing carton IDs, invalid quantities, unclassified records and unidentified cartons; exclude unidentified quantities from SKU totals.
+- Add isolated inventory regression tests to CI. No native inventory mutations, purchases or save-schema changes. Full browser validation remains pending.
+
 ## 3.6.5 — Warehouse Digital Twin
 
 - Add a collapsible interactive top-down native base-grid view in Tasks, with five-language labels.
