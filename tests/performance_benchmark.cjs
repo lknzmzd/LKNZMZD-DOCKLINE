@@ -31,3 +31,26 @@ policy.cancel();assert.equal(policy.allowOptimizedRouting(1,s),true);
 const zero=api.createRecorder();const empty={agents:[],jobs:[]};zero.start({site:1,state:empty,clock:0,hours:1/300});for(let i=0;i<8;i++){zero.before(1,empty,i*.15,.15,()=>({}));zero.after(1,empty,(i+1)*.15);}
 assert.equal(zero.report().metrics.agvAssignmentShare,null);assert.equal(zero.report().metrics.knownAssetUnavailableShare,null);assert.equal(zero.report().metrics.customerItemsPerHour,0);
 console.log('PASS: native custody, separated physical units, warm-up, fixed game clock, site isolation, weighted measures, discontinuity rejection, comparison and read-only state');
+
+ // Deterministic stress across varied tick lengths, warm-up boundaries and day rollover clocks.
+ let seed=123456;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ let ticks=0,events=0;
+ for(let n=0;n<100;n++){
+  const state={seed:n,w:2,h:2,grid:[['road','rack'],['road','floor']],agents:[{id:1,kind:'agv',work:10},{id:2,kind:'agv',trafficWait:1}],jobs:[{id:10,agentId:1}]};
+  const r=api.createRecorder(),initial=7199.5+n*7200,goal=1+random()*30,warmup=random()*3;
+  let clock=initial,expected=0,warmStart=null;
+  assert.equal(r.start({site:1,state,clock,hours:goal/300,warmupHours:warmup/300,routing:n%2?'native':'optimized'}),true);
+  while(r.active()){
+   const dt=.01+random()*.14,measuring=clock-initial+1e-7>=warmup;
+   if(measuring&&warmStart===null)warmStart=clock;
+   assert.equal(r.before(1,state,clock,dt,()=>({storage:{total:8,occupied:3}})),true);
+   r.event(2,state,'outbound',{loads:999,units:999,itemPicking:true});
+   if(random()<.2){r.event(1,state,'outbound',{loads:1,units:3,itemPicking:true});if(measuring){expected+=3;events++;}}
+   clock+=dt;r.after(1,state,clock);ticks++;
+  }
+  const v=r.report();assert.equal(v.status,'complete');assert.ok(Math.abs(v.elapsed-(clock-warmStart))<1e-6);
+  assert.ok(v.elapsed+1e-6>=goal&&v.elapsed<=goal+.150001);assert.equal(v.counts.customerItemUnits,expected);
+  assert.ok(Math.abs(v.metrics.agvAssignmentShare-.5)<1e-8);assert.ok(Math.abs(v.metrics.baseSlotOccupancyShare-.375)<1e-8);
+  assert.equal(r.allowOptimizedRouting(1,state),true);
+ }
+ console.log('PASS: 100 deterministic randomized schedules, '+ticks+' ticks, '+events+' measured cargo events');

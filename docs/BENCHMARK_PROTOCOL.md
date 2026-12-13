@@ -74,6 +74,7 @@ delivery KPI, historical inventory accuracy or real-world calibration is claimed
 
 - Node regression checks cover warm-up, exact event-unit separation, time weighting,
   site isolation, A/B policy restoration, missing data and invalid windows.
+- CI pins Ubuntu 24.04 with Playwright 1.51.0 to avoid floating runner OS incompatibility.
 - Chromium integration checks exercise the actual generated offline HTML, desktop/mobile
   panel, v:5 export, a controlled native dock-load fixture, fast-forward, JSON export and
   rejection of manual outside-tick cargo. These are targeted smoke checks, not complete
