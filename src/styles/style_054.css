@@ -1,0 +1,15 @@
+
+/* Dockline v3.5.5: small, optional guidance nested in the native v3.5.4 inspector. */
+#dl355Guide{border:1px solid #557e8d;border-radius:7px;margin:8px 0;background:#213d49eb;color:#eefafe;min-width:0}
+#dl355Guide>summary{font:700 11px/1.35 system-ui;letter-spacing:.015em;cursor:pointer;list-style:revert;padding:8px 10px;color:#a9e9f8}
+#dl355Guide .dl355-body{padding:0 9px 9px}
+#dl355Guide .dl355-row{display:grid;grid-template-columns:45% minmax(0,1fr);gap:6px;padding:3px 0;font:11px/1.4 system-ui;overflow-wrap:anywhere}
+#dl355Guide .dl355-row span{color:#b6cdd6}
+#dl355Guide .dl355-row strong{font-weight:600}
+#dl355Guide .dl355-hint{font:11px/1.4 system-ui;margin:6px 0;color:#c9dae0}
+#dl355Guide .dl355-actions{display:flex;gap:5px;flex-wrap:wrap;padding:5px 0}
+#dl355Guide .dl355-btn{border:1px solid #80b9cb;background:#315563;border-radius:5px;color:#f1fcff;font:600 10px/1.25 system-ui;padding:6px 7px;cursor:pointer}
+#dl355Guide .dl355-btn:hover,#dl355Guide .dl355-btn:focus-visible{outline:2px solid #c2f4fa}
+#dl355Guide .dl355-foot{display:block;color:#a6c1cd;font:10px/1.4 system-ui;margin-top:4px}
+@media(max-width:720px){#dl355Guide{margin:5px 0}#dl355Guide>summary{padding:7px}#dl355Guide .dl355-body{padding:0 6px 6px}#dl355Guide .dl355-row{grid-template-columns:43% minmax(0,1fr);font-size:10px}}
+

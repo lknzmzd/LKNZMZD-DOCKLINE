@@ -1,0 +1,13 @@
+
+/* UI-only improvements. Native jobs and simulation state are not affected. */
+.dl316-stations{border:1px solid #668b95;border-radius:10px;padding:8px 10px;margin:8px 0;background:#193b49;color:#f3faf8;overflow-wrap:anywhere}
+.dl316-stations summary{cursor:pointer;font-weight:700;min-height:32px;padding:5px 0;line-height:1.4}
+.dl316-station-list{display:grid;gap:6px;margin:8px 0;padding:0;list-style:none}
+.dl316-station-list li{background:#133341;padding:8px;border-radius:7px;border-left:3px solid #d4c18e;overflow-wrap:anywhere}
+.dl316-station-list small{display:block;color:#d4e7e8;line-height:1.45;margin-top:4px}
+.dl316-coverage,.dl316-nav-hint,.dl316-filter-feedback{font-size:12px;line-height:1.5;color:#c8e4e8;margin:6px 0 9px}
+.dl316-worker-detail{border-top:1px solid #4d737d;margin:6px 0;padding-top:6px;font-size:12px;line-height:1.5;color:#e5f4f5}
+.dl316-worker-detail small{display:block;color:#c8e4e8;margin-top:3px}
+.dl310-filters button:focus-visible,.dl310-roster button:focus-visible,.dl316-stations summary:focus-visible{outline:3px solid #efffb2!important;outline-offset:3px}
+@media(max-width:700px){.dl316-stations{padding:8px;margin:7px 0}.dl316-stations summary{min-height:44px;display:list-item}.dl316-station-list{max-height:35vh;overflow:auto}.dl316-nav-hint{margin-top:9px}.dl310-filters button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.dl316-stations *, .dl316-worker-detail *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

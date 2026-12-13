@@ -1,0 +1,114 @@
+{
+  "status": "passed",
+  "count": 15,
+  "checks": [
+    "original manually scanned job retains its station after conflict repair",
+    "off-shift worker on break is unavailable to new native dispatch",
+    "manual handback blocked by original carton QC hold",
+    "manual completion blocked by original quality hold",
+    "QC hold leaves original manual station claim and job step intact",
+    "clear QC test hold permits explicit native manual handback",
+    "handback requeues same original packing stage without station occupancy",
+    "native worker released and auto handback marker retained",
+    "no original cargo duplicated or lost during QC release and native redispatch",
+    "QC hold and manual handback did not post finances",
+    "remote QC handback preserved original site and v:5 format",
+    "midnight preserves active company site and v:5 schema",
+    "midnight leaves original carton IDs unchanged",
+    "fresh-page midnight import preserves jobs, cartons and financial values exactly",
+    "no browser runtime exceptions"
+  ],
+  "evidence": {
+    "initial": {
+      "id": 991011,
+      "owner": 992011,
+      "box": 981011,
+      "step": 1,
+      "site": 2,
+      "manual": {
+        "boxId": 981011,
+        "step": 1,
+        "sku": "HOM",
+        "barcode": "DL-981011-HOM",
+        "scanned": true,
+        "verified": true,
+        "sealed": false,
+        "inspected": false,
+        "attempts": 0
+      }
+    },
+    "holdBlocked": {
+      "available": false,
+      "handback": {
+        "ok": false,
+        "reason": "damaged-cargo"
+      },
+      "complete": {
+        "ok": false,
+        "reason": "damaged-cargo"
+      }
+    },
+    "released": {
+      "ok": true,
+      "handback": "native"
+    },
+    "redispatch": {
+      "boxIDs": [
+        981010,
+        981011
+      ],
+      "steps": [
+        {
+          "id": 991010,
+          "step": 1,
+          "agent": 992010
+        },
+        {
+          "id": 991011,
+          "step": 1,
+          "agent": null
+        }
+      ],
+      "finance": [
+        68000,
+        0,
+        0
+      ],
+      "site": 1,
+      "v": 5
+    },
+    "midnight": {
+      "site": 1,
+      "v": 5,
+      "day": 2,
+      "boxes": [
+        {
+          "id": 981010,
+          "status": "atPack"
+        },
+        {
+          "id": 981011,
+          "status": "atPack"
+        }
+      ],
+      "jobs": [
+        {
+          "id": 991010,
+          "step": 1,
+          "agent": 992010
+        },
+        {
+          "id": 991011,
+          "step": 1,
+          "agent": null
+        }
+      ],
+      "finance": [
+        67167.94,
+        0,
+        832.06
+      ]
+    }
+  },
+  "errors": []
+}

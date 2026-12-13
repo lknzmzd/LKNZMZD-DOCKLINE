@@ -1,0 +1,27 @@
+
+/* v3.4.9: compact context controller above the full-screen native canvas. */
+body.dl348-game-first .scene.dl349-selectable{position:relative!important}
+#dl349Overlay{position:absolute;pointer-events:none;z-index:44;display:block}
+#dl349Panel[hidden]{display:none!important}
+#dl349Panel{position:absolute;z-index:70;left:13px;bottom:14px;width:min(350px,calc(100% - 26px));max-height:min(390px,calc(100% - 70px));overflow-y:auto;background:#0d2731f5;color:#f3faf6;border:1px solid #72958e;border-radius:15px;box-shadow:0 12px 35px #000b;backdrop-filter:blur(12px);padding:11px 13px 10px;font-family:inherit}
+#dl349Panel .dl349-head{display:flex;align-items:start;justify-content:space-between;gap:10px}
+#dl349Panel .dl349-headerText{display:flex;flex-direction:column;gap:2px;min-width:0}
+#dl349Panel .dl349-headerText small{font-size:10px;color:#b3dab5;letter-spacing:.085em;font-weight:800}
+#dl349Panel .dl349-headerText strong{font-size:17px;line-height:1.23;color:#f5fcf7}
+#dl349Panel .dl349-status{font-size:12px;line-height:1.4;color:#deece5;margin:9px 0 3px}
+#dl349Panel .dl349-detail{font-size:11px;color:#b1cdd0;margin:3px 0 9px}
+#dl349Panel .dl349-actions{display:flex;flex-wrap:wrap;gap:5px}
+#dl349Panel .dl349-action{border:1px solid #3e6872;background:#204350;color:#f5faf6;font-weight:750;font-size:11px;line-height:1.2;padding:7px 10px;min-height:34px;border-radius:9px;cursor:pointer}
+#dl349Panel .dl349-action:hover{background:#336272;border-color:#e2f5aa}
+#dl349Panel .dl349-action[data-dl349=focus],#dl349Panel .dl349-action[data-dl349=follow]{background:#c5e995;color:#173027;border-color:#c5e995}
+#dl349Panel .dl349-action:disabled{opacity:.40;cursor:default}
+#dl349Panel .dl349-action.dl349-close{background:#264656;color:#f4f9fa;min-height:30px;min-width:30px;padding:3px 8px;font-size:21px;line-height:1}
+#dl349Panel .dl349-nearby{font-size:10px;color:#bfd0db;margin-top:9px;border-top:1px solid #406574;padding-top:7px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#dl349Panel .dl349-nearby .dl349-action{padding:4px 6px;min-height:27px;font-size:10px}
+#dl349Panel .dl349-note{font-size:10px;line-height:1.3;color:#94b1b9;margin-top:8px}
+#dl349Panel button:focus-visible{outline:2px solid #f1d78b;outline-offset:2px}
+#dl349Hint{position:absolute;z-index:49;bottom:10px;left:13px;right:13px;width:max-content;max-width:calc(100% - 30px);padding:6px 11px;background:#112c36dd;color:#cee5e0;border:1px solid #3d6070;border-radius:20px;font-size:11px;font-weight:650;pointer-events:none;white-space:normal}
+#dl349Panel:not([hidden])~#dl349Hint{display:none}
+@media(max-width:700px){#dl349Panel{left:7px;bottom:8px;width:calc(100% - 14px);max-height:min(290px,55%);padding:9px 10px}#dl349Panel .dl349-headerText strong{font-size:15px}#dl349Panel .dl349-actions{gap:4px}#dl349Panel .dl349-action{font-size:11px;min-height:33px;padding:6px 8px}#dl349Hint{font-size:10px;bottom:7px;left:7px}}
+@media(max-height:650px){#dl349Panel{max-height:52%;bottom:5px}#dl349Hint{bottom:4px}}
+

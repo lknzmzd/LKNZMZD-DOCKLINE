@@ -1,0 +1,647 @@
+{
+  "status": "passed",
+  "checks": [
+    "pick 3.4.4 started after real native collision reconciliation",
+    "pick 3.4.4 isolated multi-site reference",
+    "pick 3.4.4 ghost completion created no unrelated payments",
+    "pick parent unauthorized ghost advances native station job",
+    "pick parent wrongly changes station service state",
+    "pick 3.5.3 started after real native collision reconciliation",
+    "pick 3.5.3 isolated multi-site reference",
+    "pick 3.5.3 ghost completion created no unrelated payments",
+    "pick fixed ghost cannot move original cartons or create pick packages",
+    "pick fixed ghost cannot change job stages or station claims",
+    "pick fixed ghost worker is safely released",
+    "pick true owner retains original station custody",
+    "pick v:5 save format unchanged",
+    "pick custody check never settles finance",
+    "pick original owner finishes exactly one native station leg",
+    "pick station reservation released following physical completion",
+    "pick native station operation does not add off-book money",
+    "pack 3.4.4 started after real native collision reconciliation",
+    "pack 3.4.4 isolated multi-site reference",
+    "pack 3.4.4 ghost completion created no unrelated payments",
+    "pack parent unauthorized ghost advances native station job",
+    "pack parent wrongly changes station service state",
+    "pack 3.5.3 started after real native collision reconciliation",
+    "pack 3.5.3 isolated multi-site reference",
+    "pack 3.5.3 ghost completion created no unrelated payments",
+    "pack fixed ghost cannot move original cartons or create pick packages",
+    "pack fixed ghost cannot change job stages or station claims",
+    "pack fixed ghost worker is safely released",
+    "pack true owner retains original station custody",
+    "pack v:5 save format unchanged",
+    "pack custody check never settles finance",
+    "pack original owner finishes exactly one native station leg",
+    "pack station reservation released following physical completion",
+    "pack native station operation does not add off-book money",
+    "manual 3.4.4 started after real native collision reconciliation",
+    "manual 3.4.4 isolated multi-site reference",
+    "manual 3.4.4 ghost completion created no unrelated payments",
+    "manual parent unauthorized ghost advances native station job",
+    "manual parent wrongly changes station service state",
+    "manual 3.5.3 started after real native collision reconciliation",
+    "manual 3.5.3 isolated multi-site reference",
+    "manual 3.5.3 ghost completion created no unrelated payments",
+    "manual fixed ghost cannot move original cartons or create pick packages",
+    "manual fixed ghost cannot change job stages or station claims",
+    "manual fixed ghost worker is safely released",
+    "manual true owner retains original station custody",
+    "manual v:5 save format unchanged",
+    "manual custody check never settles finance",
+    "manual explicit player handback releases manual station custody",
+    "manual original manually scanned job remains queued after handback",
+    "manual manual handback preserves original cargo and finance",
+    "pick root defect independently reproduced in unpatched release",
+    "pick confirmed patch blocks physical completion race",
+    "pack root defect independently reproduced in unpatched release",
+    "pack confirmed patch blocks physical completion race",
+    "manual root defect independently reproduced in unpatched release",
+    "manual confirmed patch blocks physical completion race",
+    "no JavaScript page exceptions"
+  ],
+  "count": 58,
+  "evidence": {
+    "pick/3.4.4": {
+      "setup": {
+        "id": 991010,
+        "box": 981010,
+        "owner": 992010,
+        "step": 2,
+        "station": "18,11",
+        "stage": "picking",
+        "manual": false,
+        "repair": {
+          "released": 1,
+          "unreserved": 1,
+          "orphaned": 0
+        }
+      },
+      "before": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "atPick"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPick"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 2,
+            "owner": 992010,
+            "station": "18,11",
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 2,
+            "owner": null,
+            "station": null,
+            "manual": false
+          }
+        ],
+        "ghostWork": 991010,
+        "ownerWork": 991010,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      },
+      "after": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 0,
+            "status": "depleted"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPick"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 3,
+            "owner": null,
+            "station": null,
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 2,
+            "owner": null,
+            "station": null,
+            "manual": false
+          }
+        ],
+        "ghostWork": null,
+        "ownerWork": null,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      }
+    },
+    "pick/3.5.3": {
+      "setup": {
+        "id": 991010,
+        "box": 981010,
+        "owner": 992010,
+        "step": 2,
+        "station": "18,11",
+        "stage": "picking",
+        "manual": false,
+        "repair": {
+          "released": 1,
+          "unreserved": 1,
+          "orphaned": 0
+        }
+      },
+      "before": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "atPick"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPick"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 2,
+            "owner": 992010,
+            "station": "18,11",
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 2,
+            "owner": null,
+            "station": null,
+            "manual": false
+          }
+        ],
+        "ghostWork": 991010,
+        "ownerWork": 991010,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      },
+      "after": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "atPick"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPick"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 2,
+            "owner": 992010,
+            "station": "18,11",
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 2,
+            "owner": null,
+            "station": null,
+            "manual": false
+          }
+        ],
+        "ghostWork": null,
+        "ownerWork": 991010,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      },
+      "nativeCompletion": {
+        "step": 3,
+        "worker": null,
+        "box": "atPick"
+      }
+    },
+    "pack/3.4.4": {
+      "setup": {
+        "id": 991010,
+        "box": 981010,
+        "owner": 992010,
+        "step": 1,
+        "station": "21,11",
+        "stage": "packing",
+        "manual": false,
+        "repair": {
+          "released": 1,
+          "unreserved": 1,
+          "orphaned": 0
+        }
+      },
+      "before": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "atPack"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPack"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 1,
+            "owner": 992010,
+            "station": "21,11",
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 1,
+            "owner": null,
+            "station": null,
+            "manual": false
+          }
+        ],
+        "ghostWork": 991010,
+        "ownerWork": 991010,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      },
+      "after": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "packing"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPack"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 2,
+            "owner": null,
+            "station": "21,11",
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 1,
+            "owner": null,
+            "station": null,
+            "manual": false
+          }
+        ],
+        "ghostWork": null,
+        "ownerWork": null,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      }
+    },
+    "pack/3.5.3": {
+      "setup": {
+        "id": 991010,
+        "box": 981010,
+        "owner": 992010,
+        "step": 1,
+        "station": "21,11",
+        "stage": "packing",
+        "manual": false,
+        "repair": {
+          "released": 1,
+          "unreserved": 1,
+          "orphaned": 0
+        }
+      },
+      "before": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "atPack"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPack"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 1,
+            "owner": 992010,
+            "station": "21,11",
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 1,
+            "owner": null,
+            "station": null,
+            "manual": false
+          }
+        ],
+        "ghostWork": 991010,
+        "ownerWork": 991010,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      },
+      "after": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "atPack"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPack"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 1,
+            "owner": 992010,
+            "station": "21,11",
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 1,
+            "owner": null,
+            "station": null,
+            "manual": false
+          }
+        ],
+        "ghostWork": null,
+        "ownerWork": 991010,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      },
+      "nativeCompletion": {
+        "step": 2,
+        "worker": null,
+        "box": "packing"
+      }
+    },
+    "manual/3.4.4": {
+      "setup": {
+        "id": 991011,
+        "box": 981011,
+        "owner": 992011,
+        "step": 1,
+        "station": "21,11",
+        "stage": "packing",
+        "manual": true,
+        "repair": {
+          "released": 1,
+          "unreserved": 1,
+          "orphaned": 0
+        }
+      },
+      "before": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "atPack"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPack"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 1,
+            "owner": null,
+            "station": null,
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 1,
+            "owner": 992011,
+            "station": "21,11",
+            "manual": true
+          }
+        ],
+        "ghostWork": 991011,
+        "ownerWork": 991011,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      },
+      "after": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "atPack"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "packing"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 1,
+            "owner": null,
+            "station": null,
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 2,
+            "owner": null,
+            "station": "21,11",
+            "manual": true
+          }
+        ],
+        "ghostWork": null,
+        "ownerWork": null,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      }
+    },
+    "manual/3.5.3": {
+      "setup": {
+        "id": 991011,
+        "box": 981011,
+        "owner": 992011,
+        "step": 1,
+        "station": "21,11",
+        "stage": "packing",
+        "manual": true,
+        "repair": {
+          "released": 1,
+          "unreserved": 1,
+          "orphaned": 0
+        }
+      },
+      "before": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "atPack"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPack"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 1,
+            "owner": null,
+            "station": null,
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 1,
+            "owner": 992011,
+            "station": "21,11",
+            "manual": true
+          }
+        ],
+        "ghostWork": 991011,
+        "ownerWork": 991011,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      },
+      "after": {
+        "site": 1,
+        "boxes": [
+          {
+            "id": 981010,
+            "qty": 1,
+            "status": "atPack"
+          },
+          {
+            "id": 981011,
+            "qty": 1,
+            "status": "atPack"
+          }
+        ],
+        "jobs": [
+          {
+            "id": 991010,
+            "step": 1,
+            "owner": null,
+            "station": null,
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "step": 1,
+            "owner": 992011,
+            "station": "21,11",
+            "manual": true
+          }
+        ],
+        "ghostWork": null,
+        "ownerWork": 991011,
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "save": 5
+      },
+      "handback": {
+        "ok": true,
+        "handback": "native"
+      }
+    }
+  },
+  "errors": [],
+  "parent_sha256": "69ca2d04bc77195b4cc4b22759d5284db86ab94749d50cc4655f7a2fa4224d24",
+  "release_sha256": "69d063eb6d582762e2429c12fee0e00bfdd025e22b5eaa168eea45020deab739"
+}

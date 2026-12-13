@@ -1,0 +1,7 @@
+
+.r284-card{border:1px solid rgba(255,194,99,.38)!important;overflow-wrap:anywhere}
+.r284-card h3{margin:.35rem 0 .5rem}.r284-card h4{margin:12px 0 6px}.r284-card>p.muted{font-size:12px}
+.r284-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.r284-status div{padding:8px;border:1px solid rgba(240,196,112,.28);border-radius:9px;display:flex;flex-direction:column;gap:4px;min-width:0}.r284-status small{font-size:11px}.r284-status strong{font-size:18px;color:#ffdc90}
+.r284-card label{display:flex;flex-direction:column;gap:6px;font-size:12px}.r284-card select{width:100%;min-height:43px;max-width:100%;padding:6px}.r284-control{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;align-items:end}.r284-switch{min-height:45px;flex-direction:row!important;align-items:center;gap:10px!important}.r284-switch input{width:19px;height:19px;flex-shrink:0}.r284-card button{min-height:45px}.r284-feedback{min-height:16px;font-size:12px;color:#ffe08c}.r284-list{max-height:190px;overflow:auto;border-top:1px solid rgba(225,187,114,.18);margin-top:10px}.r284-list p{padding:5px 0;margin:0;border-bottom:1px solid rgba(225,187,114,.11);font-size:12px}
+@media(max-width:520px){.r284-control{grid-template-columns:1fr 1fr}.r284-card button,.r284-card select{min-height:49px;touch-action:manipulation}}
+

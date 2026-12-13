@@ -1,0 +1,11 @@
+
+/* v2.6.10 - incident-response management, responsive */
+.dl2610{margin:12px 0;padding:14px;background:linear-gradient(135deg,#162d3b,#0d222e);border:1px solid #63897e;border-radius:12px;color:#ebf5f5}
+.dl2610 header small{font-size:10px;color:#b2e0cb;letter-spacing:1px}.dl2610 h3{font-size:17px;margin:5px 0;color:#eaf8cf}.dl2610 h4{font-size:13px;margin:13px 0 7px;color:#cdebdc}.dl2610 p{font-size:12px;color:#b9ced4;line-height:1.5;margin:6px 0}
+.dl2610-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0}
+.dl2610-grid div{background:#153947;border:1px solid #365d66;border-radius:8px;padding:9px 7px}.dl2610-grid b{display:block;color:#c8f4af;font-size:17px}.dl2610-grid small{font-size:10px;color:#acc9d3;display:block}
+.dl2610-case,.dl2610-person{background:#102b38;border:1px solid #385b68;border-radius:9px;padding:11px;margin:8px 0}.dl2610-case[data-status="route-blocked"]{border-color:#e3a46a}.dl2610-case strong,.dl2610-person strong{display:block;font-size:13px;color:#f1f8e0}.dl2610-case small,.dl2610-person small{display:block;color:#accbd5;font-size:11px;margin-top:5px}.dl2610-status{display:inline-flex;padding:3px 7px;border-radius:20px;background:#315066;color:#deeff1;font-size:10px;font-weight:800;margin:6px 0}
+.dl2610-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:9px}.dl2610-actions button{min-height:39px;font-size:11px;padding:8px 10px}.dl2610-actions select{flex:1;min-width:130px;max-width:100%;padding:9px;background:#102838;color:#f0f9ff;border:1px solid #5a7c89;border-radius:8px}.dl2610-actions button:disabled{opacity:.43}.dl2610-msg{padding:8px;background:#183e3e;border-radius:8px;min-height:20px;color:#d6f6d0!important}
+.dl2610-jump{background:#284957;border:1px solid #669c9c;color:#d9f5f5;font-size:11px}.dl2610 .dl2610-no{border:1px dashed #54717b;padding:12px;border-radius:9px}
+@media(max-width:510px){.dl2610{padding:10px}.dl2610-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dl2610-actions select,.dl2610-actions button{min-height:44px}}
+

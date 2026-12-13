@@ -1,0 +1,517 @@
+{
+  "version": "3.5.3",
+  "status": "passed",
+  "passed": 67,
+  "count": 67,
+  "checks": [
+    {
+      "name": "v3.5.4 module active",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "standalone title updated",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "v:5 save unchanged",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "game starts unobstructed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native warehouse worker selection succeeds",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native break command directly exposed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "selection adds no cargo, jobs or financial movement",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "panel stays under 350px desktop",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "on-map worker roster available",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native roster shift applied",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native worker outbound focus applied",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native overtime toggle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native auto-break toggle",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "employee roster updates do not create cargo/jobs",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "nonfinancial worker toggles preserve cash",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native thirty-minute break scheduled",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "repeated break command disabled during current break",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "busy worker cannot start break from map",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "selected training skill survives panel rerender",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "training price visible before confirmation",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "training requires confirmation",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "training confirmation preview spends nothing",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "cancel training is financially inert",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native training uses selected skill after confirmation",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "training charges native company cash exactly on confirm",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "repeat training blocked while training active",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "unqualified promotion blocked",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "qualified promotion enabled",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "promotion preview has no charge",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "promotion uses native employee grade",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "promotion charges original 400 cost once",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "forklift select from map",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native forklift driving accessible",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "handoff disabled when no manual forklift job",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "opens native manual forklift controller",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "opening forklift driving view creates no phantom work",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native physical inbound job fixture available",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native forklift board reports eligible original job",
+      "pass": true,
+      "details": {
+        "siteId": 1,
+        "rows": [
+          {
+            "id": 11,
+            "type": "inbound",
+            "stage": "unload",
+            "from": [
+              0,
+              11
+            ],
+            "to": [
+              1,
+              11
+            ],
+            "qty": 10,
+            "siteId": 1,
+            "reason": "ready",
+            "claimable": true,
+            "priority": "high",
+            "difficulty": "easy",
+            "distance": 3,
+            "pickupDistance": 0,
+            "vehicleId": 7,
+            "nativePhase": "queued",
+            "blockedCount": 0
+          },
+          {
+            "id": 12,
+            "type": "inbound",
+            "stage": "unload",
+            "from": [
+              0,
+              11
+            ],
+            "to": [
+              1,
+              11
+            ],
+            "qty": 10,
+            "siteId": 1,
+            "reason": "ready",
+            "claimable": true,
+            "priority": "high",
+            "difficulty": "easy",
+            "distance": 3,
+            "pickupDistance": 0,
+            "vehicleId": 7,
+            "nativePhase": "queued",
+            "blockedCount": 0
+          },
+          {
+            "id": 13,
+            "type": "inbound",
+            "stage": "unload",
+            "from": [
+              0,
+              11
+            ],
+            "to": [
+              1,
+              11
+            ],
+            "qty": 10,
+            "siteId": 1,
+            "reason": "ready",
+            "claimable": true,
+            "priority": "high",
+            "difficulty": "easy",
+            "distance": 3,
+            "pickupDistance": 0,
+            "vehicleId": 7,
+            "nativePhase": "queued",
+            "blockedCount": 0
+          }
+        ],
+        "ready": 3,
+        "blocked": 0,
+        "idleForklifts": 1,
+        "totalForklifts": 1,
+        "activeJobId": null
+      }
+    },
+    {
+      "name": "original job offered on selected nearest forklift",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native forklift claim retains original job + selected forklift ownership",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "handoff enabled for actual manual custody",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "on-map native empty handback accepted",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native manual claim released without phantom cargo",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "original queued job survives handback",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "stored original carton exposes single-unit retrieval",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "retrieval explicitly requires confirmation",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "retrieval preview creates no jobs",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "cancelled retrieval creates no order",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "confirm dispatches exactly one original single-item order",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "retrieval does not invent immediate settlement",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "retrieval retains original carton identity",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "unknown stored carton shows count action",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "native count creates one original inventory audit",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "count action reserves original carton",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "count not offered after audit queued",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "complete context heading localized en",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "complete context heading localized de",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "complete context heading localized pl",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "complete context heading localized az",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "complete context heading localized ru",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "no JavaScript exceptions in desktop native command cases",
+      "pass": true,
+      "details": []
+    },
+    {
+      "name": "mobile map starts unobstructed",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "mobile tap selects original map worker",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "mobile game actions reachable",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "mobile panel remains compact / scrollable",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "mobile on-map roster controls usable",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "no JavaScript exceptions in mobile browser",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "evidence": {
+    "forklift_probe": {
+      "receipt": {
+        "ok": true,
+        "cartons": 2
+      },
+      "job": 11,
+      "board": {
+        "siteId": 1,
+        "rows": [
+          {
+            "id": 11,
+            "type": "inbound",
+            "stage": "unload",
+            "from": [
+              0,
+              11
+            ],
+            "to": [
+              1,
+              11
+            ],
+            "qty": 10,
+            "siteId": 1,
+            "reason": "ready",
+            "claimable": true,
+            "priority": "high",
+            "difficulty": "easy",
+            "distance": 3,
+            "pickupDistance": 0,
+            "vehicleId": 7,
+            "nativePhase": "queued",
+            "blockedCount": 0
+          },
+          {
+            "id": 12,
+            "type": "inbound",
+            "stage": "unload",
+            "from": [
+              0,
+              11
+            ],
+            "to": [
+              1,
+              11
+            ],
+            "qty": 10,
+            "siteId": 1,
+            "reason": "ready",
+            "claimable": true,
+            "priority": "high",
+            "difficulty": "easy",
+            "distance": 3,
+            "pickupDistance": 0,
+            "vehicleId": 7,
+            "nativePhase": "queued",
+            "blockedCount": 0
+          },
+          {
+            "id": 13,
+            "type": "inbound",
+            "stage": "unload",
+            "from": [
+              0,
+              11
+            ],
+            "to": [
+              1,
+              11
+            ],
+            "qty": 10,
+            "siteId": 1,
+            "reason": "ready",
+            "claimable": true,
+            "priority": "high",
+            "difficulty": "easy",
+            "distance": 3,
+            "pickupDistance": 0,
+            "vehicleId": 7,
+            "nativePhase": "queued",
+            "blockedCount": 0
+          }
+        ],
+        "ready": 3,
+        "blocked": 0,
+        "idleForklifts": 1,
+        "totalForklifts": 1,
+        "activeJobId": null
+      }
+    }
+  },
+  "errors": [],
+  "environment": "Chromium set_content; actual file:// and machine persistence unverified"
+}

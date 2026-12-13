@@ -1,0 +1,24 @@
+
+/* Dockline v3.5.0: native contextual game commands, compact + touch-friendly */
+#dl349Panel{width:min(350px,calc(100% - 26px));max-height:min(430px,calc(100% - 58px))}
+#dl349Panel .dl350-commands{padding:8px 0 3px;margin:10px 0 0;border-top:1px solid #406574}
+#dl349Panel .dl350-heading{font-size:10px;letter-spacing:.085em;font-weight:850;color:#c4e99e;margin:0 0 7px}
+#dl349Panel .dl350-quick{display:flex;flex-wrap:wrap;gap:6px}
+#dl349Panel .dl350-btn{padding:8px 10px;line-height:1.2;min-height:35px;border-radius:9px;font-size:11px;font-weight:750;border:1px solid #4d8590;background:#234953;color:#effff6;cursor:pointer;touch-action:manipulation}
+#dl349Panel .dl350-btn.dl350-main{border-color:#d0edaa;background:#d0edaa;color:#1b382a}
+#dl349Panel .dl350-btn:hover:not(:disabled){background:#3f6670;color:#fff}
+#dl349Panel .dl350-btn:focus-visible,#dl349Panel .dl350-select:focus-visible{outline:2px solid #ffdd82;outline-offset:2px}
+#dl349Panel .dl350-btn:disabled{opacity:.35;cursor:not-allowed}
+#dl349Panel .dl350-more{width:100%;margin:8px 0 0;text-align:left;background:#193a46}
+#dl349Panel .dl350-options{border-radius:10px;padding:9px;margin-top:5px;background:#153440;border:1px solid #3f6069;display:grid;gap:8px}
+#dl349Panel .dl350-row{display:flex;justify-content:space-between;align-items:center;gap:9px;color:#d3e6e5;font-size:12px;font-weight:650}
+#dl349Panel .dl350-select{max-width:62%;min-width:110px;border:1px solid #6b95a3;border-radius:8px;background:#1e4453;color:#f7fdfa;padding:6px 5px;min-height:34px;font-size:12px}
+#dl349Panel .dl350-subhead{font-size:11px;color:#b6d7e6;font-weight:800;margin:8px 0 5px}
+#dl349Panel .dl350-confirm{background:#433b27;border:1px solid #ddaa6a;border-radius:9px;padding:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:11px}
+#dl349Panel .dl350-confirm>span{flex-basis:100%;color:#ffdea5}
+#dl349Panel .dl350-confirm button[data-dl350=confirm]{background:#cf9f57;color:#122a2b;border-color:#f7d993}
+#dl349Panel .dl350-feedback{font-size:11px;color:#e5f6c7;font-weight:700;padding-top:6px}
+#dl349Panel .dl350-aside{font-size:10px;line-height:1.35;color:#a6bdc7;margin:5px 0}
+@media(max-width:700px){#dl349Panel{width:calc(100% - 14px);max-height:min(300px,55%)}#dl349Panel .dl350-btn{min-height:38px;font-size:11px}}
+@media(max-height:650px){#dl349Panel{max-height:56%}}
+

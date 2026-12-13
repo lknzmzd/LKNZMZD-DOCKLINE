@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "count": 12,
+  "checks": [
+    "original inbound manifest creates exactly two original cartons",
+    "empty manual forklift handback restores original queued job",
+    "forklift reclaims and picks original job payload",
+    "blocked route refuses unsafe carried-cargo handback",
+    "original manual job remains in custody during blockage",
+    "restored route returns carried cargo to native auto job",
+    "manual/automation handback preserves original carton identities and stage",
+    "native forklift retains original work ownership after carried handback",
+    "handback and blockage do not settle or duplicate money",
+    "interrupted carried handback reimports original two cartons with v:5",
+    "reimport does not clone job or money",
+    "no browser JavaScript exceptions during manual forklift interrupted handback"
+  ],
+  "evidence": {
+    "manual": {
+      "receipt": {
+        "ok": true,
+        "cartons": 2
+      },
+      "first": {
+        "ids": [
+          9,
+          10
+        ],
+        "qty": 8,
+        "job": 11,
+        "fin": [
+          474000,
+          0,
+          26000
+        ],
+        "work": null
+      },
+      "claim": {
+        "ok": true,
+        "job": {
+          "id": 11,
+          "type": "inbound",
+          "from": [
+            0,
+            11
+          ],
+          "to": [
+            1,
+            11
+          ],
+          "qty": 10,
+          "dropPoint": "1,11",
+          "description": "Inbound carton batch"
+        }
+      },
+      "empty": {
+        "ok": true,
+        "handback": "queued"
+      },
+      "reclaim": {
+        "ok": true,
+        "job": {
+          "id": 11,
+          "type": "inbound",
+          "from": [
+            0,
+            11
+          ],
+          "to": [
+            1,
+            11
+          ],
+          "qty": 10,
+          "dropPoint": "1,11",
+          "description": "Inbound carton batch"
+        }
+      },
+      "picked": {
+        "ok": true
+      },
+      "carrying": {
+        "jobId": 11,
+        "type": "inbound",
+        "stage": null,
+        "from": [
+          0,
+          11
+        ],
+        "to": [
+          1,
+          11
+        ],
+        "position": [
+          0,
+          11
+        ],
+        "forkHeight": 1,
+        "carrying": true,
+        "steps": 0,
+        "heading": 0,
+        "speed": 0,
+        "steer": 0,
+        "stability": 100,
+        "safety": "",
+        "bumps": 0,
+        "assist": true,
+        "forkliftId": 7,
+        "siteId": 1,
+        "loadCenter": 100,
+        "precision": false
+      },
+      "blocked": {
+        "ok": false,
+        "reason": "No safe automation route; keep control and reposition"
+      },
+      "still": {
+        "jobId": 11,
+        "type": "inbound",
+        "stage": null,
+        "from": [
+          0,
+          11
+        ],
+        "to": [
+          1,
+          11
+        ],
+        "position": [
+          0,
+          11
+        ],
+        "forkHeight": 1,
+        "carrying": true,
+        "steps": 0,
+        "heading": 0,
+        "speed": 0,
+        "steer": 0,
+        "stability": 100,
+        "safety": "",
+        "bumps": 0,
+        "assist": true,
+        "forkliftId": 7,
+        "siteId": 1,
+        "loadCenter": 100,
+        "precision": false
+      },
+      "handback": {
+        "ok": true,
+        "handback": "carried"
+      },
+      "current": null,
+      "second": {
+        "ids": [
+          9,
+          10
+        ],
+        "qty": 8,
+        "job": 11,
+        "kind": "dockUnload",
+        "step": 0,
+        "owner": 7,
+        "work": 11,
+        "fin": [
+          474000,
+          0,
+          26000
+        ]
+      }
+    },
+    "reimport": {
+      "v": 5,
+      "site": 1,
+      "ids": [
+        9,
+        10
+      ],
+      "qty": 8,
+      "job": {
+        "id": 11,
+        "step": 0,
+        "owner": 7
+      },
+      "fin": [
+        474000,
+        0,
+        26000
+      ]
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,25 @@
+
+/* Dockline v3.5.1 - compact exact-carton picker and single-carton rack placement */
+@media(min-width:701px) and (min-height:720px){#dl349Panel{max-height:min(560px,calc(100% - 58px))}}
+#dl349Panel .dl351-cargo{padding:9px 0 4px;margin:8px 0 2px;border-top:1px solid #4b7d71;display:grid;gap:7px}
+#dl349Panel .dl351-title{font-size:10px;font-weight:850;letter-spacing:.07em;color:#cdeaa8}
+#dl349Panel .dl351-btn{border:1px solid #5b918c;border-radius:8px;color:#effff4;background:#225054;min-height:36px;padding:8px 10px;text-align:left;font-size:11px;cursor:pointer;touch-action:manipulation}
+#dl349Panel .dl351-btn.dl351-primary{background:#d1eaa9;color:#173525;font-weight:800;border-color:#edf6c8}
+#dl349Panel .dl351-btn:hover:not(:disabled){filter:brightness(1.18)}
+#dl349Panel .dl351-row{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e6f6f1;font-size:11px}
+#dl349Panel .dl351-select{background:#1a3f4b;color:#fff;border:1px solid #72969b;border-radius:7px;min-height:36px;max-width:65%;min-width:110px;padding:5px}
+#dl349Panel .dl351-location{padding:5px 8px;background:#154334;border:1px solid #577f69;border-radius:8px;margin:0;font-size:12px;font-weight:850;color:#f8df9a}
+#dl349Panel .dl351-hint{color:#a9c9c2;font-size:10px;line-height:1.4;margin:0}
+#dl349Panel .dl351-confirm{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#49402f;border-radius:9px;padding:8px;border:1px solid #d8b875}
+#dl349Panel .dl351-confirm p{grid-column:span 2;font-size:11px;margin:0;color:#ffe3aa}
+#dl349Panel .dl351-feedback{margin:1px 0;color:#ffe3a9;font-size:11px}
+#dl351Overlap{position:absolute;z-index:450;background:#142f3a;color:#f1fff5;border:1px solid #93d7a7;box-shadow:0 12px 30px #02141bc9;border-radius:12px;padding:10px;width:min(275px,calc(100% - 10px));max-height:min(330px,85%);overflow:auto;display:grid;gap:7px;box-sizing:border-box}
+#dl351Overlap .dl351-overlap-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px}
+#dl351Overlap small{color:#b7d5d5;font-size:10px}
+#dl351Overlap .dl351-search{width:100%;background:#234853;color:white;padding:8px;border:1px solid #668f90;border-radius:8px;font-size:12px}
+#dl351Overlap .dl351-list{display:grid;gap:5px;max-height:195px;overflow:auto}
+#dl351Overlap .dl351-btn{background:#24505a;color:#edfdf5;border:1px solid #527d8b;border-radius:8px;text-align:left;padding:8px;min-height:37px;cursor:pointer;font-size:11px}
+#dl351Overlap .dl351-btn:hover,#dl351Overlap .dl351-btn:focus-visible{background:#426b69;outline:2px solid #c0e69f}
+#dl351Overlap .dl351-overlap-head button{padding:3px 9px;min-height:27px;font-size:16px}
+@media(max-width:700px){#dl349Panel .dl351-btn{min-height:42px}#dl351Overlap{max-height:70%;width:min(285px,calc(100% - 10px))}}
+

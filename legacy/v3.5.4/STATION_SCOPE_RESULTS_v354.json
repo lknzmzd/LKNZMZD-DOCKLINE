@@ -1,0 +1,384 @@
+{
+  "status": "passed",
+  "count": 31,
+  "checks": [
+    "pick setup leaves active company warehouse selected",
+    "pick claims point to actual native station leg",
+    "pick authentic worker/job references exist",
+    "pick one collision released without deleting jobs",
+    "pick at most one station claimant remains",
+    "pick original cartons and finances unchanged",
+    "pick cross-site recovery returns to original selected site",
+    "pick deterministic original first claim retained",
+    "pick next native dispatch still respects station exclusivity",
+    "pick dispatch cannot duplicate original cartons or settlement",
+    "pack setup leaves active company warehouse selected",
+    "pack claims point to actual native station leg",
+    "pack authentic worker/job references exist",
+    "pack one collision released without deleting jobs",
+    "pack at most one station claimant remains",
+    "pack original cartons and finances unchanged",
+    "pack cross-site recovery returns to original selected site",
+    "pack deterministic original first claim retained",
+    "pack next native dispatch still respects station exclusivity",
+    "pack dispatch cannot duplicate original cartons or settlement",
+    "manual setup leaves active company warehouse selected",
+    "manual claims point to actual native station leg",
+    "manual authentic worker/job references exist",
+    "manual one collision released without deleting jobs",
+    "manual at most one station claimant remains",
+    "manual original cartons and finances unchanged",
+    "manual cross-site recovery returns to original selected site",
+    "manual legitimate manually scanned progress retained",
+    "manual active manual station claim preferred to automated claim",
+    "manual next native dispatch still respects station exclusivity",
+    "manual dispatch cannot duplicate original cartons or settlement"
+  ],
+  "evidence": {
+    "pick": {
+      "initial": {
+        "site": 1,
+        "jobs": [
+          {
+            "id": 991010,
+            "leg": "18,11",
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "leg": "18,11",
+            "manual": false
+          }
+        ],
+        "boxes": [
+          981010,
+          981011
+        ],
+        "finance": [
+          68000,
+          0,
+          0
+        ]
+      },
+      "before": {
+        "jobs": [
+          {
+            "id": 991010,
+            "worker": 992010,
+            "station": "18,11",
+            "stage": "picking",
+            "manual": false,
+            "scan": false
+          },
+          {
+            "id": 991011,
+            "worker": 992011,
+            "station": "18,11",
+            "stage": "picking",
+            "manual": false,
+            "scan": false
+          }
+        ],
+        "agents": [
+          {
+            "id": 992010,
+            "work": 991010,
+            "phase": "service"
+          },
+          {
+            "id": 992011,
+            "work": 991011,
+            "phase": "service"
+          }
+        ],
+        "boxes": [
+          981010,
+          981011
+        ],
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "site": 1
+      },
+      "repair": {
+        "released": 1,
+        "unreserved": 1,
+        "orphaned": 0
+      },
+      "after": {
+        "jobs": [
+          {
+            "id": 991010,
+            "worker": 992010,
+            "station": "18,11",
+            "stage": "picking",
+            "manual": false,
+            "scan": false
+          },
+          {
+            "id": 991011,
+            "worker": null,
+            "station": null,
+            "stage": null,
+            "manual": false,
+            "scan": false
+          }
+        ],
+        "agents": [
+          {
+            "id": 992010,
+            "work": 991010,
+            "phase": "service"
+          },
+          {
+            "id": 992011,
+            "work": null,
+            "phase": "idle"
+          }
+        ],
+        "boxes": [
+          981010,
+          981011
+        ],
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "site": 1
+      }
+    },
+    "pack": {
+      "initial": {
+        "site": 1,
+        "jobs": [
+          {
+            "id": 991010,
+            "leg": "21,11",
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "leg": "21,11",
+            "manual": false
+          }
+        ],
+        "boxes": [
+          981010,
+          981011
+        ],
+        "finance": [
+          68000,
+          0,
+          0
+        ]
+      },
+      "before": {
+        "jobs": [
+          {
+            "id": 991010,
+            "worker": 992010,
+            "station": "21,11",
+            "stage": "packing",
+            "manual": false,
+            "scan": false
+          },
+          {
+            "id": 991011,
+            "worker": 992011,
+            "station": "21,11",
+            "stage": "packing",
+            "manual": false,
+            "scan": false
+          }
+        ],
+        "agents": [
+          {
+            "id": 992010,
+            "work": 991010,
+            "phase": "service"
+          },
+          {
+            "id": 992011,
+            "work": 991011,
+            "phase": "service"
+          }
+        ],
+        "boxes": [
+          981010,
+          981011
+        ],
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "site": 1
+      },
+      "repair": {
+        "released": 1,
+        "unreserved": 1,
+        "orphaned": 0
+      },
+      "after": {
+        "jobs": [
+          {
+            "id": 991010,
+            "worker": 992010,
+            "station": "21,11",
+            "stage": "packing",
+            "manual": false,
+            "scan": false
+          },
+          {
+            "id": 991011,
+            "worker": null,
+            "station": null,
+            "stage": null,
+            "manual": false,
+            "scan": false
+          }
+        ],
+        "agents": [
+          {
+            "id": 992010,
+            "work": 991010,
+            "phase": "service"
+          },
+          {
+            "id": 992011,
+            "work": null,
+            "phase": "idle"
+          }
+        ],
+        "boxes": [
+          981010,
+          981011
+        ],
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "site": 1
+      }
+    },
+    "manual": {
+      "initial": {
+        "site": 1,
+        "jobs": [
+          {
+            "id": 991010,
+            "leg": "21,11",
+            "manual": false
+          },
+          {
+            "id": 991011,
+            "leg": "21,11",
+            "manual": true
+          }
+        ],
+        "boxes": [
+          981010,
+          981011
+        ],
+        "finance": [
+          68000,
+          0,
+          0
+        ]
+      },
+      "before": {
+        "jobs": [
+          {
+            "id": 991010,
+            "worker": 992010,
+            "station": "21,11",
+            "stage": "packing",
+            "manual": false,
+            "scan": false
+          },
+          {
+            "id": 991011,
+            "worker": 992011,
+            "station": "21,11",
+            "stage": "packing",
+            "manual": true,
+            "scan": true
+          }
+        ],
+        "agents": [
+          {
+            "id": 992010,
+            "work": 991010,
+            "phase": "service"
+          },
+          {
+            "id": 992011,
+            "work": 991011,
+            "phase": "manualPacking257"
+          }
+        ],
+        "boxes": [
+          981010,
+          981011
+        ],
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "site": 1
+      },
+      "repair": {
+        "released": 1,
+        "unreserved": 1,
+        "orphaned": 0
+      },
+      "after": {
+        "jobs": [
+          {
+            "id": 991010,
+            "worker": null,
+            "station": null,
+            "stage": null,
+            "manual": false,
+            "scan": false
+          },
+          {
+            "id": 991011,
+            "worker": 992011,
+            "station": "21,11",
+            "stage": "packing",
+            "manual": true,
+            "scan": true
+          }
+        ],
+        "agents": [
+          {
+            "id": 992010,
+            "work": null,
+            "phase": "idle"
+          },
+          {
+            "id": 992011,
+            "work": 991011,
+            "phase": "manualPacking257"
+          }
+        ],
+        "boxes": [
+          981010,
+          981011
+        ],
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "site": 1
+      }
+    }
+  }
+}

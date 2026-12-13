@@ -2,20 +2,32 @@
 
 Dockline is an offline browser-based warehouse simulation game developed by LKNZMZD, covering logistics, automation, AGVs, forklifts and operational management.
 
-## Development baseline
+## Current development baseline
 
-The intended initial baseline is Dockline v3.5.7 — Exterior Truck Selection & Mobile Tap Precision. The supplied v3.5.4 development archive is retained as a historical test reference, not as the current game version.
+**v3.5.7 — Exterior Truck Selection & Mobile Tap Precision**
 
-## Play and develop
+- Play: open `index.html` in Chrome or Edge. No installation required.
+- Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
+- Build: `python scripts/build.py`
+- Verify: `python scripts/build.py --verify`
+- Syntax check: `python scripts/check_syntax.py` (requires Node.js).
 
-After the source import, open `index.html` in a modern browser. Editable JavaScript and CSS blocks are under `src/`. Run `python scripts/build.py --verify` to verify the reconstructed HTML against the supplied playable release, or `python scripts/build.py` to generate it after edits. Run `python scripts/check_syntax.py` with Node.js installed for JavaScript syntax validation.
+Python 3.11+ and Node.js 18+ are recommended for development. The game itself is a standalone HTML file.
 
-Historical tests under `legacy/v3.5.4/` target that older release; their results do not establish v3.5.7 gameplay correctness.
+## Source layout
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Standalone playable build |
+| `src/` | Losslessly extracted v3.5.7 editable source |
+| `scripts/` | Build and syntax verification |
+| `legacy/v3.5.4/` | Historical editable source, fixtures and regression tests |
+| `docs/` | Import provenance and validation notes |
+
+## Development workflow
+
+Edit source blocks, rebuild the HTML, verify byte equality, check JavaScript syntax, then run gameplay tests before release. Older regression tests target v3.5.4 and are not proof of v3.5.7 correctness.
 
 ## Repository policy
 
-Keep private credentials, personal save files and machine-specific configuration out of Git. No open-source license has been granted by this repository initialization.
-
-## Status
-
-Initial source import is pending until the game files are committed. The v3.5.7 playable artifact is the canonical import reference.
+Keep private credentials, personal save files and machine-specific configuration out of Git. No open-source license has been granted by this repository initialization. See `docs/IMPORT.md` for the scope of validation.

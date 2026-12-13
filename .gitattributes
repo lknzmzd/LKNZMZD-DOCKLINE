@@ -1,0 +1,8 @@
+# Preserve canonical source and HTML bytes on Windows and Linux.
+*.html -text
+*.js -text
+*.css -text
+*.json -text
+*.py -text
+*.md text eol=lf
+VERSION text eol=lf

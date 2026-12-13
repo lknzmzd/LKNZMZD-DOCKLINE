@@ -1,0 +1,116 @@
+
+/* Dockline v3.4.8: game-first, reversible presentation only.
+   No native job, cargo, inventory, finance or save objects are written. */
+body.dl348-game-first{--dl348-top:64px;overflow:hidden!important}
+body.dl348-game-first>.header{height:var(--dl348-top)!important;min-height:0!important;padding:5px 14px!important;display:flex!important;align-items:center!important;gap:14px!important;margin:0!important;box-sizing:border-box!important;flex-wrap:nowrap!important}
+body.dl348-game-first>.header .brand{flex:0 0 auto;min-width:130px}
+body.dl348-game-first>.header .brand .logo{font-size:17px!important;line-height:1.1!important}
+body.dl348-game-first>.header .brand small{display:none!important}
+body.dl348-game-first>.header .stats{display:flex!important;min-width:0!important;flex:1!important;gap:3px!important;overflow:hidden!important;align-items:center!important;padding:0!important;grid-column:auto!important;grid-row:auto!important;white-space:nowrap!important}
+body.dl348-game-first>.header .stat{flex:0 1 auto!important;min-width:84px!important;max-width:155px!important;padding:2px 11px!important}
+body.dl348-game-first>.header .stat span{font-size:9px!important;line-height:1.15!important;letter-spacing:.3px!important}
+body.dl348-game-first>.header .stat strong{font-size:16px!important;line-height:1.25!important}
+body.dl348-game-first>.header .stat:nth-child(n+5){display:none!important}
+body.dl348-game-first>.header .header-right{flex:0 0 auto;gap:6px!important}
+body.dl348-game-first>.header #dlCommandOpen,body.dl348-game-first>.header #openGuide{display:none!important}
+body.dl348-game-first>.header .operating-status{padding:7px 9px!important;font-size:11px!important}
+body.dl348-game-first .layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;width:100%!important;height:calc(100dvh - var(--dl348-top))!important;min-height:0!important;margin:0!important;overflow:hidden!important;max-width:none!important}
+body.dl348-game-first .layout>.mapcol{grid-column:1!important;grid-row:1!important;height:100%!important;max-height:100%!important;min-height:0!important;min-width:0!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;order:0!important}
+body.dl348-game-first .mapcol>.maphead{flex:0 0 auto!important;min-height:48px!important;padding:5px 12px!important;gap:7px!important;align-items:center!important;flex-wrap:nowrap!important;max-width:100%!important}
+body.dl348-game-first .mapcol>.maphead h1{font-size:16px!important;line-height:1.2!important;margin:0!important}
+body.dl348-game-first .mapcol>.maphead .eyebrow,body.dl348-game-first .mapcol>.maphead .hint{display:none!important}
+body.dl348-game-first .mapcol>.maphead .actions{display:flex!important;gap:4px!important;align-items:center!important;overflow:hidden!important;flex-wrap:nowrap!important;margin:0!important;justify-content:flex-end!important}
+body.dl348-game-first .mapcol>.maphead .actions>*:not(#siteSelect){display:none!important}
+body.dl348-game-first .mapcol>.maphead .actions #siteSelect{display:block!important;min-width:110px!important;max-width:190px!important}
+body.dl348-game-first .mapcol>.scene{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;width:100%!important}
+body.dl348-game-first .mapcol>.health-row{display:flex!important;flex:0 0 auto!important;padding:3px 13px!important;min-height:25px!important;max-height:33px!important;overflow:hidden!important}
+body.dl348-game-first .mapcol>.health-row #jumpTasks{display:none!important}
+body.dl348-game-first .mapcol>.bar,body.dl348-game-first .mapcol>.workflow-nav,body.dl348-game-first .mapcol>.flow-stats,body.dl348-game-first #dl205EasyActions{display:none!important}
+body.dl348-game-first #dl348Toolbar{display:flex!important;flex:0 0 auto!important;gap:6px;align-items:center;min-height:51px;height:51px;padding:6px 12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;background:#0d212c;border-bottom:1px solid #345764;box-shadow:0 2px 10px #0003;z-index:2}
+
+/* Keep the warehouse selector, not a second navigation/control row. */
+body.dl348-game-first .mapcol>.maphead #builderToggle{display:none!important}
+body.dl348-game-first .mapcol>.maphead>div:not(.actions){display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:nowrap!important;min-width:0!important;flex:1!important}
+body.dl348-game-first .mapcol>.maphead>div:not(.actions) .site-switch-label{display:none!important}
+body.dl348-game-first .mapcol>.maphead>div:not(.actions) #siteSelect{width:145px!important;max-width:145px!important;min-width:100px!important}
+body.dl348-game-first .mapcol>.maphead .actions{display:none!important}
+
+#dl348Toolbar button{flex:0 0 auto;min-height:36px;white-space:nowrap;padding:7px 11px;font-size:12px;color:#e8f7ee;background:#1a3543;border:1px solid #466779;border-radius:9px;font-weight:800}
+#dl348Toolbar button:hover,#dl348Toolbar button[aria-expanded=true]{background:#294f5c;border-color:#c3eb9d}
+#dl348Toolbar #dl348Run{background:#caf18f;color:#162919;border-color:#caf18f}
+#dl348Toolbar .dl348-group-end{margin-left:auto}
+#dl348Toolbar .dl348-title{color:#bdeba2;letter-spacing:.07em;font-size:11px;font-weight:850;margin-right:5px;white-space:nowrap}
+#dl348Toolbar button:focus-visible,#dl348DrawerHead button:focus-visible,#dl348Insights button:focus-visible{outline:3px solid #d1f69e;outline-offset:2px}
+/* This content remains functional in its original DOM instances, inside the on-demand Insights drawer. */
+body.dl348-game-first>#dl3Focus{display:none!important}
+body.dl348-game-first #dl348Scrim[hidden],body.dl348-game-first #dl348Insights[hidden]{display:none!important}
+#dl348Scrim{position:fixed;inset:var(--dl348-top) 0 0;background:#020d14ab;z-index:8000}
+body.dl348-game-first .layout>.right,body.dl348-game-first .layout>.sidebar{display:block!important;position:fixed!important;z-index:8003!important;top:var(--dl348-top)!important;bottom:0!important;right:0!important;left:auto!important;transform:translateX(105%);width:min(480px,96vw)!important;height:auto!important;min-width:0!important;max-width:none!important;max-height:none!important;visibility:hidden!important;overflow-y:auto!important;opacity:0!important;pointer-events:none!important;grid-column:auto!important;grid-row:auto!important;order:0!important;padding:57px 13px 26px!important;box-shadow:-16px 0 60px #000b!important;border:1px solid #4a6c78!important;border-radius:12px 0 0 12px!important;background:#102532!important;transition:transform .16s ease,opacity .16s ease!important}
+body.dl348-game-first.dl348-ops-open .layout>.right,body.dl348-game-first.dl348-build-open .layout>.sidebar{transform:translateX(0)!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+body.dl348-game-first .layout>.sidebar{left:0!important;right:auto!important;transform:translateX(-105%)!important;border-radius:0 12px 12px 0!important;box-shadow:16px 0 60px #000b!important}
+body.dl348-game-first.dl348-build-open .layout>.sidebar{transform:translateX(0)!important}
+body.dl348-game-first .layout>.sidebar.dl-manual-open{z-index:8003!important}
+body.dl348-game-first #dl348Insights{position:fixed;top:var(--dl348-top);right:0;bottom:0;z-index:8003;width:min(540px,96vw);overflow:hidden;display:flex;flex-direction:column;background:#102532;border:1px solid #4a6c78;border-radius:12px 0 0 12px;box-shadow:-18px 0 55px #000b;color:#edf8f6}
+#dl348InsightsContent{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;padding:12px 14px 36px}
+#dl348InsightsContent>.dl348-insight{margin-bottom:9px;background:#142f3d;border-radius:11px;border:1px solid #355869;overflow:hidden}
+#dl348InsightsContent>.dl348-insight>summary{cursor:pointer;list-style-position:inside;padding:14px;font-weight:850;min-height:45px;font-size:13px;color:#ecf8e6}
+#dl348InsightsContent>.dl348-insight[open]>summary{border-bottom:1px solid #355869}
+#dl348InsightsContent>.dl348-insight>*:not(summary){margin:9px!important;width:auto!important;max-height:none!important;min-height:0!important;position:static!important;transform:none!important}
+#dl348InsightsContent #dl3Focus{display:block!important;width:auto!important;margin:8px!important;padding:10px!important;min-height:0!important;height:auto!important;box-shadow:none!important;transform:none!important;position:static!important;border-radius:10px!important}
+body.dl348-game-first #dl348InsightsContent #dl202Advisor,body.dl348-game-first #dl348InsightsContent #dl203Layout,body.dl348-game-first #dl348InsightsContent #dl207Wizard,body.dl348-game-first #dl348InsightsContent #dl204Blueprints,body.dl348-game-first #dl348InsightsContent #dl221Router,body.dl348-game-first #dl348InsightsContent #dl220Throughput,body.dl348-game-first #dl348InsightsContent #dl210Workforce,body.dl348-game-first #dl348InsightsContent #dl209Cargo{display:block!important}
+#dl348InsightsContent .dl3-top,#dl348InsightsContent .dl3-next{gap:8px!important;flex-wrap:wrap!important}
+#dl348InsightsContent .dl3-next-text{min-width:0!important}
+#dl348DrawerHead{position:fixed;z-index:8004;right:0;top:var(--dl348-top);height:48px;width:min(480px,96vw);padding:6px 12px;display:none;align-items:center;justify-content:space-between;gap:12px;background:#153442;color:#ecfaec;border-bottom:1px solid #456778;box-shadow:0 3px 10px #0004}
+body.dl348-game-first.dl348-ops-open #dl348DrawerHead,body.dl348-game-first.dl348-build-open #dl348DrawerHead{display:flex}
+body.dl348-game-first.dl348-build-open #dl348DrawerHead{left:0;right:auto}
+#dl348DrawerHead strong,#dl348InsightsHead strong{font-size:14px;letter-spacing:.1px}
+#dl348DrawerHead button,#dl348InsightsHead button{min-height:34px;min-width:58px;border:1px solid #4b7b85;background:#1e4859;color:#fff;padding:5px 9px;border-radius:8px}
+#dl348InsightsHead{display:flex;flex:0 0 48px;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;background:#153442;border-bottom:1px solid #456778}
+body.dl348-game-first .layout .right .mobile-sheet-header{display:none!important}
+body.dl348-game-first .layout .right .tabs{position:sticky!important;top:-57px!important;z-index:4}
+body.dl348-game-first .layout .right .tabs button[data-tab]{display:block!important}
+body.dl348-game-first .layout .right .tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.dl348-game-first #mobileNav{display:none!important}
+body.dl348-game-first.dl348-focus-only>.header{display:none!important}
+body.dl348-game-first.dl348-focus-only{--dl348-top:0px}
+body.dl348-game-first.dl348-focus-only .layout{height:100dvh!important}
+body.dl348-game-first.dl348-focus-only .mapcol>.maphead{min-height:36px!important;padding:4px 9px!important}
+body.dl348-game-first.dl348-focus-only #dl348Toolbar{min-height:44px;height:44px;padding:4px 10px}
+@media(max-width:1050px){body.dl348-game-first>.header .stat:nth-child(n+3){display:none!important}#dl348Toolbar .dl348-title{display:none}}
+@media(max-width:700px){
+ body.dl348-game-first{--dl348-top:49px}
+ body.dl348-game-first>.header{padding:4px 9px!important}
+ body.dl348-game-first>.header .brand{min-width:85px}
+ body.dl348-game-first>.header .brand .logo{font-size:14px!important}
+ body.dl348-game-first>.header .stats{display:flex!important;flex:1;justify-content:flex-end}
+ body.dl348-game-first>.header .stat{min-width:0!important;padding:0 7px!important}
+ body.dl348-game-first>.header .stat span{font-size:8px!important}
+ body.dl348-game-first>.header .stat strong{font-size:13px!important}
+ body.dl348-game-first>.header .operating-status{display:none!important}
+ body.dl348-game-first>.header .header-right{display:none!important}
+ body.dl348-game-first .mapcol>.maphead{min-height:40px!important;padding:4px 7px!important}
+ body.dl348-game-first .mapcol>.maphead h1{font-size:13px!important}
+ body.dl348-game-first .mapcol>.maphead .actions #siteSelect{min-width:88px!important;max-width:135px!important;font-size:11px!important}
+ body.dl348-game-first #dl348Toolbar{height:48px;min-height:48px;padding:4px 7px;gap:5px}
+ #dl348Toolbar button{font-size:11px;padding:5px 9px;min-height:34px}
+ body.dl348-game-first .layout>.right,body.dl348-game-first .layout>.sidebar{width:min(100vw,480px)!important;top:var(--dl348-top)!important;padding-top:55px!important}
+ body.dl348-game-first #dl348Insights{width:100vw!important}
+ #dl348DrawerHead{width:100vw}
+ body.dl348-game-first .scene .maphelp{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){body.dl348-game-first .layout>.right,body.dl348-game-first .layout>.sidebar{transition:none!important}}
+
+/* Complete native time, speed, save, load and reset controls live in the optional menu. */
+body.dl348-game-first #dl348InsightsContent .bar{display:flex!important;flex-wrap:wrap!important;position:static!important;padding:12px!important;background:transparent!important;border:0!important;gap:10px!important}
+body.dl348-game-first #dl348InsightsContent .bar .playback-controls,body.dl348-game-first #dl348InsightsContent .bar .save-controls{display:flex!important;gap:7px!important;flex-wrap:wrap!important;margin:0!important}
+body.dl348-game-first #dl348InsightsContent .bar .mobile-playback{display:none!important}
+body.dl348-game-first #dl348InsightsContent .bar .grow{flex:1 1 100%!important}
+body.dl348-game-first #dl348InsightsContent .bar .save-controls{padding-top:7px;border-top:1px solid #4e6776;width:100%}
+
+/* Compact map camera controls replace navigation through the hidden builder. */
+#dl348Camera{position:absolute;z-index:42;top:11px;right:12px;display:flex;gap:4px;padding:5px;background:#092431e8;border:1px solid #3b6871;border-radius:12px;box-shadow:0 5px 22px #0005;pointer-events:auto}
+#dl348Camera button{min-height:34px;min-width:34px;padding:6px 8px;border:1px solid #4a6a79;background:#163c49;color:#ecf8f3;font-size:14px;font-weight:850}
+#dl348Camera button:hover{border-color:#cfec91}
+#dl348Replay{margin:8px 13px 13px;min-height:34px;padding:7px 12px;background:#1e4451;border:1px solid #5e818c;color:#ecf7f5;font-size:12px}
+@media(max-width:830px){#dl348Camera{display:none!important}}
+

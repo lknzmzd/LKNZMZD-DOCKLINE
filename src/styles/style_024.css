@@ -1,0 +1,26 @@
+
+/* Native recovery panel extension — no fixed overlay. */
+#dl278Coach{margin:14px 0 18px;padding:16px;border:1px solid #37516a;border-radius:15px;background:linear-gradient(145deg,#0e2435,#142e39);color:#e9f6fd;font:14px/1.45 system-ui,sans-serif}
+#dl278Coach .dl278-title{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:12px}
+#dl278Coach h3{font-size:19px;margin:3px 0}#dl278Coach h4{margin:16px 0 9px}
+#dl278Coach small,#dl278Coach p{color:#b9ccda}
+#dl278Coach .dl278-title label{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #415c6b;border-radius:10px}
+#dl278Coach .dl278-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:13px 0}
+#dl278Coach .dl278-metrics>div{background:#19394b;padding:10px;border-radius:10px;min-width:0}
+#dl278Coach .dl278-metrics strong{display:block;font-size:21px;color:#9df1dc}#dl278Coach .dl278-metrics span{font-size:12px;color:#cfdfeb}
+#dl278Coach .dl278-history{max-height:490px;overflow:auto;display:grid;gap:10px}
+#dl278Coach .dl278-case{border:1px solid #375364;border-radius:12px;padding:12px;background:#132c39}
+#dl278Coach .dl278-case-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#dl278Coach .dl278-status{color:#ffcd95;background:#422e29;border-radius:7px;padding:4px 8px;font-size:12px}
+#dl278Coach .dl278-recovery{border-left:3px solid #65bdab;padding:8px 10px;background:#183c4a;margin:9px 0}
+#dl278Coach .dl278-actions,#dl278Coach .dl278-practice{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin-top:9px}
+#dl278Coach .dl278-practice label{flex:1 1 240px;display:grid;gap:6px}
+#dl278Coach button,#dl278Coach select{min-height:42px;padding:9px 11px;border:1px solid #598ca4;border-radius:9px;background:#24465b;color:#fff;font-size:14px;max-width:100%}
+#dl278Coach button{cursor:pointer}#dl278Coach button:disabled,#dl278Coach select:disabled{opacity:.55;cursor:not-allowed}
+#dl278Coach button:focus-visible,#dl278Coach select:focus-visible{outline:3px solid #8debe0;outline-offset:2px}
+#dl278-feedback{min-height:20px;color:#aee9d6!important;font-weight:650}
+#dl278Coach .dl278-note{border-top:1px solid #385768;padding-top:10px}
+@media(max-width:700px){#dl278Coach{padding:11px;margin:10px 0}#dl278Coach .dl278-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#dl278Coach .dl278-title{display:block}#dl278Coach .dl278-title label{margin-top:9px}#dl278Coach .dl278-practice{display:grid;grid-template-columns:minmax(0,1fr)}#dl278Coach .dl278-practice select,#dl278Coach .dl278-practice button{width:100%}#dl278Coach button{min-height:46px}#dl278Coach .dl278-history{max-height:410px}}
+
+#dl278Coach .dl278-fix{margin:10px 0;padding:9px 10px;background:#163441;border-radius:8px}#dl278Coach .dl278-fix ol{margin:6px 0 0;padding-left:20px}#dl278Coach .dl278-fix li{padding:2px 0}
+

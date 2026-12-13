@@ -1,0 +1,23 @@
+
+/* 2.7.3 advanced instruments: isolated within existing cargo recovery overlay. */
+#dl271Overlay .dl273-tools{margin:12px 0;padding:15px;background:linear-gradient(140deg,#1c3548,#132937);border:1px solid #75bdb6;border-radius:15px;color:#e7f6f5}
+.dl273-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.dl273-top h3{font-size:19px;margin:4px 0}.dl273-top small{letter-spacing:.08em;color:#8ad9c6;font-weight:800}
+.dl273-policy{display:flex;gap:8px;align-items:center;max-width:260px;font-size:12px;line-height:1.45}.dl273-policy input{width:21px;height:21px;accent-color:#53d8be;flex-shrink:0}
+.dl273-note{font-size:12px;color:#b8cdd6;line-height:1.55;margin:10px 0}.dl273-condition{font-size:12px;background:#1a4a53;border-radius:8px;padding:9px;color:#b4f4db}
+.dl273-evidence{background:#243b4b;padding:10px 12px;border-radius:10px;margin:10px 0;font-size:12px;line-height:1.5}.dl273-evidence small{display:block;color:#aac4d0}
+.dl273-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dl273-instrument{background:#1c3748;border:1px solid #567b84;border-radius:11px;padding:11px;min-width:0;transition:box-shadow .2s}
+.dl273-instrument header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}.dl273-instrument header strong{font-size:14px}.dl273-instrument header span{font-size:11px;color:#9acbc4}
+.dl273-instrument p{font-size:12px;line-height:1.55;min-height:50px;color:#cfdddf;margin:8px 0}
+.dl273-instrument label{font-size:12px;display:block}.dl273-instrument select{display:block;width:100%;min-height:43px;margin:7px 0;background:#294b61;border:1px solid #72abae;border-radius:7px;color:white;padding:6px}
+.dl273-instrument input[type=range]{width:100%;min-height:42px;accent-color:#6fe6ca;cursor:pointer}.dl273-instrument input:disabled{opacity:.47}
+.dl273-instrument .dl273-range-label{display:flex;justify-content:space-between;align-items:center;gap:10px}.dl273-instrument output{font-weight:800;color:#b7f2d7;font-variant-numeric:tabular-nums}
+#dl271Overlay .dl273-instrument button{width:100%;margin-top:8px;min-height:44px;background:#256b63;border:1px solid #83dfc6;font-size:13px;font-weight:750}
+#dl271Overlay .dl273-instrument button:disabled{opacity:.52}.dl273-verified{border-color:#65cfa8;background:#234c49}.dl273-verified header span{color:#92edc1}
+.dl273-response{font-size:13px;min-height:22px;font-weight:600;color:#f3dfae}.dl273-crack{position:absolute;left:43%;top:13%;z-index:3;font-size:24px;color:#743b2b;font-weight:900;transform:rotate(-18deg);pointer-events:none;text-shadow:1px 1px #f0c28f}.dl273-crack span{display:block;transform:translate(4px,-11px)}
+.dl273-scene-mark{font-size:11px}.dl273-inspection-beam{pointer-events:none;position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#92f7de19 47%,transparent 58%);background-size:200% 100%;animation:dl273-sweep 3.6s ease-in-out infinite}
+.dl271-scene[data-impact-type=unstable-load] .dl271-crate{box-shadow:11px 10px 0 #0b1b28;filter:sepia(.2)}.dl271-scene[data-tools-verified=true] .dl271-crate{outline:2px solid #76e1b5;outline-offset:4px}
+.dl271-scene[data-phase=repairing] .dl273-crack{animation:dl273-fade 1.4s ease-in-out infinite}.dl271-scene[data-phase=resealing] .dl273-inspection-beam{background:linear-gradient(90deg,transparent 45%,#65e4b33c 55%,transparent 65%);background-size:200% 100%}
+@keyframes dl273-sweep{0%{background-position:180% 0}100%{background-position:-180% 0}}@keyframes dl273-fade{50%{opacity:.2;transform:rotate(-18deg) scale(.85)}}
+@media(max-width:760px){#dl271Overlay .dl273-tools{padding:11px}.dl273-grid{grid-template-columns:1fr}.dl273-top h3{font-size:17px}.dl273-instrument p{min-height:0}.dl273-instrument input[type=range]{min-height:51px}#dl271Overlay .dl273-instrument button{min-height:52px;font-size:14px}.dl273-policy{max-width:none}}
+@media(prefers-reduced-motion:reduce){.dl273-inspection-beam,.dl273-crack{animation:none!important}}
+

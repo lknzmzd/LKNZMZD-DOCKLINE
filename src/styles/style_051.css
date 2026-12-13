@@ -1,0 +1,17 @@
+
+#dl349Panel .dl352-progress{margin:10px 0 6px;background:#101f2acc;border:1px solid #4c7683;border-radius:10px;padding:9px;min-width:0;max-height:210px;overflow:auto;overscroll-behavior:contain}
+#dl349Panel .dl352-heading{margin:0 0 7px;font-size:11px;letter-spacing:.07em;color:#a6eede}
+#dl349Panel .dl352-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:5px 0;font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+#dl349Panel .dl352-key{color:#a8c3cc;flex:0 0 36%}
+#dl349Panel .dl352-value{font-weight:600;color:#f1f5ee;text-align:right;min-width:0;overflow-wrap:anywhere}
+#dl349Panel .dl352-warn .dl352-value{color:#ffc4a6}
+#dl349Panel .dl352-empty{font-size:11px;color:#d0ddd7}
+#dl349Panel .dl352-hold{padding:7px;margin-top:8px;border-left:3px solid #ffc68c;background:#533b1e66;font-size:11px;color:#ffe5bd}
+#dl349Panel .dl352-hold p{margin:5px 0;line-height:1.35}
+#dl349Panel .dl352-hold small{color:#f1d7b4}
+#dl349Panel .dl352-foot{display:block;color:#a4b9c3;font-size:10px;margin-top:8px}
+#dl349Panel .dl352-service{font-size:10px;color:#b4ddd3;margin:8px 0}
+#dl349Panel .dl352-bar{height:5px;background:#3a4f58;border-radius:6px;overflow:hidden;margin-top:4px}
+#dl349Panel .dl352-bar span{display:block;height:100%;background:#9be6b9}
+@media(max-width:620px){#dl349Panel .dl352-progress{max-height:142px;padding:7px}#dl349Panel .dl352-row{font-size:10px;margin:4px 0}}
+

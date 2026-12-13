@@ -1,0 +1,9 @@
+
+.r283-card{border:1px solid rgba(240,174,87,.3)!important}
+.r283-card h3{margin:.35rem 0 .7rem}
+.r283-coord{display:flex;gap:8px;flex-wrap:wrap}.r283-coord label{min-width:90px;flex:1;display:flex;flex-direction:column;gap:3px}.r283-coord input{width:100%;min-height:38px}
+.r283-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 12px}.r283-grid>div{padding:8px;border:1px solid rgba(130,166,175,.24);border-radius:9px;display:flex;flex-direction:column;min-width:0}.r283-grid small{font-size:10px;color:#becdd2}.r283-grid strong{font-size:14px;overflow-wrap:anywhere}
+.r283-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}.r283-buttons button{min-height:42px;white-space:normal;overflow-wrap:anywhere}.r283-buttons button:first-child:nth-last-child(3){grid-column:span 2}
+.r283-notice{font-size:12px;color:#ffd48b;min-height:24px}.r283-job{border-left:3px solid #ffba61;padding:6px;margin:4px 0;background:rgba(240,174,87,.07)}
+@media(max-width:580px){.r283-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.r283-buttons button{min-height:49px;touch-action:manipulation}}
+

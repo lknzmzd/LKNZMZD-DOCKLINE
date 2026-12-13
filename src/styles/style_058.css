@@ -1,0 +1,10 @@
+
+/* Dockline v2.6.1 — QC movement, state and queue progress */
+.dl261-person{border-left:3px solid #e9c16e!important;background:linear-gradient(100deg,#173d45,#142936)!important}
+.dl261-queue{border-left:3px solid #7dbaa8!important}
+.dl261-meter{height:6px;border-radius:99px;background:#193c46;overflow:hidden;margin:7px 0}
+.dl261-meter span{display:block;height:100%;background:linear-gradient(90deg,#e9c16e,#a8efa4);transition:width .2s}
+.dl261-position{color:#ffe2a7!important;font-weight:700}
+.dl261-person [data-focus-inspector]{border-color:#8cbab0;background:#224c48;min-height:33px}
+@media(max-width:580px){.dl261-person .dl260-actions{display:flex;flex-wrap:wrap}.dl261-person .dl260-actions>*{flex:1 1 110px}}
+

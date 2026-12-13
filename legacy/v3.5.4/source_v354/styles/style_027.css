@@ -1,0 +1,6 @@
+
+.road282-card{background:linear-gradient(135deg,rgba(35,67,79,.9),rgba(17,41,51,.92));border:1px solid #477580;margin:0 0 11px;padding:12px;border-radius:9px}
+.road282-card .road282-flex{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.road282-card button{flex:1 1 110px;min-height:38px;padding:8px 10px;line-height:1.3;white-space:normal}.road282-card input,.road282-card select{width:100%;min-width:0;box-sizing:border-box;min-height:38px;background:#112e3b;color:#eef7f8;border:1px solid #50818f;border-radius:6px;padding:6px}
+.road282-card .road282-flex input{flex:1 1 130px}.road282-card label{font-size:12px;font-weight:650}.road282-card .road282-coord{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:7px 0}.road282-card .road282-history{max-height:126px;overflow:auto;background:#173845;border-radius:6px;padding:10px 9px 10px 27px;font-size:12px}.road282-card .road282-quote{border:1px dashed #75a6b5;border-radius:6px;padding:9px;font-size:12px}
+@media(max-width:650px){.road282-card button,.road282-card input,.road282-card select{min-height:44px}.road282-card input{font-size:16px}}
+

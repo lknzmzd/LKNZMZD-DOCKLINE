@@ -1,0 +1,39 @@
+{
+  "version": "3.5.3",
+  "count": 17,
+  "status": "passed",
+  "checks": [
+    "Native export schema v:5",
+    "Game begins paused before start",
+    "Toolbar Start triggers original game running state",
+    "Toolbar Pause triggers original game pause state",
+    "Navigation label present for en",
+    "Original game locale is en",
+    "Navigation label present for de",
+    "Original game locale is de",
+    "Navigation label present for pl",
+    "Original game locale is pl",
+    "Navigation label present for az",
+    "Original game locale is az",
+    "Navigation label present for ru",
+    "Original game locale is ru",
+    "Top navigation opens native world map",
+    "Start/pause and translated navigation did not alter cargo, money, warehouse selection",
+    "No JS exceptions"
+  ],
+  "errors": [],
+  "readOnlyState": {
+    "before": {
+      "v": 5,
+      "cash": 68000,
+      "boxes": 0,
+      "site": 1
+    },
+    "after": {
+      "v": 5,
+      "cash": 68000,
+      "boxes": 0,
+      "site": 1
+    }
+  }
+}

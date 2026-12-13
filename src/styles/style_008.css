@@ -1,0 +1,28 @@
+
+/* v2.6.4 dispatch board, scoped to Quality Department */
+.dl264-panel{margin:13px 0;border:1px solid #6b9c9f;background:linear-gradient(135deg,#132c3c,#0e2330);border-radius:14px;padding:14px;color:#d8e9e7}
+.dl264-top{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.dl264-top small{display:block;font-size:9px;letter-spacing:1.5px;color:#a8dfa8;font-weight:900}
+.dl264-top h3{font-size:17px;color:#e3f7e9;margin:5px 0}
+.dl264-top p{font-size:11px;color:#b2cad3;max-width:650px;line-height:1.5}
+.dl264-state{font-size:10px;background:#4e3139;border:1px solid #98616b;color:#ffd4d1;border-radius:20px;padding:6px 10px;font-weight:800;white-space:nowrap}
+.dl264-state.enabled{background:#1e443b;color:#c5f5d1;border-color:#638c75}
+.dl264-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:9px;align-items:end;margin:14px 0}
+.dl264-panel label{font-size:11px;color:#bfd6d7;font-weight:750;display:flex;flex-direction:column;gap:4px;min-width:0}
+.dl264-panel select{min-width:0;width:100%;max-width:100%;border:1px solid #628390;border-radius:8px;padding:8px;background:#173a4b;color:#eef9f8;font-size:13px;min-height:39px}
+.dl264-panel button{padding:8px 11px;min-height:39px;background:#bde58a;color:#193023;border-color:#bde58a;border-radius:8px;white-space:normal}
+.dl264-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 13px}
+.dl264-kpis span{background:#1c3949;border:1px solid #35576a;border-radius:8px;padding:8px;font-size:11px;color:#c2d8dc;display:flex;flex-direction:column;gap:3px}
+.dl264-kpis b{font-size:17px;color:#d7efa9}
+.dl264-panel h4{font-size:12px;margin:13px 0 8px;color:#d6f2df}
+.dl264-benches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.dl264-benches>div{display:flex;flex-direction:column;gap:4px;border:1px solid #437564;background:#1a3b37;border-radius:8px;padding:9px}
+.dl264-benches>div.busy{border-color:#957549;background:#453629}
+.dl264-benches strong{font-size:12px}.dl264-benches span{font-size:10px;color:#c2d3d6}
+.dl264-case{background:#112937;border:1px solid #365868;border-radius:9px;padding:10px;margin:7px 0}
+.dl264-case>div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:center}.dl264-case strong{font-size:12px}
+.dl264-chip{padding:3px 7px;border-radius:12px;border:1px solid #728b5b;color:#e8f4cc;font-size:10px;font-weight:900}.dl264-chip.urgent{border-color:#e7a371;color:#ffdab6;background:#503626}
+.dl264-actions{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin-top:9px}.dl264-actions label{min-width:128px;flex:1}.dl264-actions small{color:#abd2d8;font-size:10px;flex:1 1 180px;padding:8px 0}.dl264-actions button{flex:1 1 140px}
+.dl264-empty{font-size:11px;color:#acc8d0}.dl264-result{min-height:17px;margin-top:9px;color:#bde99f;font-size:11px}
+@media(max-width:560px){.dl264-panel{padding:9px}.dl264-controls{grid-template-columns:1fr 1fr}.dl264-controls>button{grid-column:1/-1}.dl264-kpis{gap:4px}.dl264-kpis span{font-size:9px;padding:6px}.dl264-kpis b{font-size:14px}.dl264-top h3{font-size:15px}.dl264-actions label{flex:1 1 100%}.dl264-actions button{flex:1 1 100%}}
+

@@ -1,0 +1,18 @@
+
+/* One accessible navigation surface for EXISTING playable activities. */
+.dl301-hands{margin-top:12px;padding-top:11px;border-top:1px solid #3f6170}.dl301-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.dl301-head strong{font-size:13px;color:#eaffde}.dl301-head p{font-size:12px;color:#c0d8dd;margin:3px 0 10px;line-height:1.4}
+.dl301-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.dl301-grid button{min-width:0;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #567b88;border-radius:11px;background:#214454;color:#f0fbff;cursor:pointer;text-align:center;font:inherit;padding:8px 6px}.dl301-grid button:hover{background:#2b5667}.dl301-grid button:focus-visible{outline:3px solid #f6d675;outline-offset:2px}.dl301-icon{font-size:22px;line-height:1.1}.dl301-name{font-size:12px;font-weight:750;line-height:1.25}.dl301-count{font-size:10px;color:#c4e0e7}.dl301-help{font-size:11px;color:#aac8d0;margin:7px 0 0}.dl301-status{font-size:11px;color:#c3efcf;margin:0;min-height:0}.dl301-status:empty{display:none}
+body.dl3-junior .dl301-grid button{min-height:80px}.dl301-hands button:focus-visible{outline:3px solid #f5cd72}
+/* Native driver/forklift/packing/inspection overlays retain their controls; normalize small-screen reachability. */
+@media(max-width:780px){.dl301-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dl301-grid button{min-height:76px}.dl301-name{font-size:12px}}
+@media(max-width:430px){.dl301-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dl301-grid button{min-height:65px;flex-direction:row;text-align:left;justify-content:flex-start;padding:9px;gap:9px}.dl301-icon{font-size:22px}.dl301-count{margin-left:auto;font-size:10px}.dl301-name{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.dl301-grid button{scroll-behavior:auto}}
+/* Override older global button color rules so all presentation labels remain readable. */
+.dl3-mode-group button:not([aria-pressed="true"]){color:#ecf7ff!important;background:transparent!important}
+.dl3-mode-group button[aria-pressed="true"]{color:#172d26!important;background:#caf2ae!important}
+@media(max-width:430px){.dl301-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.dl301-grid button{min-height:66px;display:flex;flex-direction:column;text-align:center;justify-content:center;gap:2px;padding:6px 3px}.dl301-name{font-size:11px}.dl301-count{margin:0;font-size:9px}.dl301-icon{font-size:19px}.dl301-help{display:none}}
+/* In simple modes the single hands-on row replaces floating duplicate launchers.
+   Tycoon keeps old entry points, and all native panels remain available. */
+body.dl3-junior #dl250Open,body.dl3-classic #dl250Open,
+body.dl3-junior #dl260Open,body.dl3-classic #dl260Open{display:none!important}
+

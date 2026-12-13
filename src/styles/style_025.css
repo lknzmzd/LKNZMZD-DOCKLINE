@@ -1,0 +1,45 @@
+
+/* Responsive training-only extension inside the existing Cargo Recovery pane. */
+#dl279Academy{margin:10px 0 17px;color:#e7f7ff;font:14px/1.45 system-ui,sans-serif;background:#112a37;border:1px solid #3f6d7a;border-radius:15px;overflow:hidden}
+#dl279Academy summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:55px;padding:13px 16px;cursor:pointer;list-style:none;background:#193f4b}
+#dl279Academy summary::-webkit-details-marker{display:none}#dl279Academy summary span{font-size:12px;color:#a2dfe5}#dl279Academy .dl279-body{padding:14px}
+#dl279Academy .dl279-note{color:#b9d2df;font-size:12px;margin:7px 0 14px}
+#dl279Academy .dl279-scoreboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#dl279Academy .dl279-level{background:#1c3949;border:1px solid #335968;border-radius:10px;padding:10px;min-width:0}
+#dl279Academy .dl279-level b,#dl279Academy .dl279-level small{display:block}#dl279Academy .dl279-level small{color:#b8d4dc;font-size:11px}
+#dl279Academy .dl279-level div{display:grid;gap:2px;margin-top:9px}#dl279Academy .dl279-level span{font-size:11px;color:#c3dfe4}
+#dl279Academy .dl279-level strong{color:#90f0d9}#dl279Academy button,#dl279Academy select,#dl279Academy input[type=number]{font:inherit;color:#f5ffff;background:#20475b;border:1px solid #679aa6;border-radius:9px;min-height:43px;padding:9px;max-width:100%}
+#dl279Academy button{cursor:pointer}#dl279Academy button:focus-visible,#dl279Academy select:focus-visible,#dl279Academy input:focus-visible{outline:3px solid #96e6dd;outline-offset:2px}
+#dl279Academy .dl279-choices{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:13px 0}#dl279Academy label{display:grid;gap:5px;flex:1 1 190px}
+#dl279Academy .dl279-current{background:#153543;border-radius:12px;border:1px solid #3f6470;padding:13px;margin:12px 0}#dl279Academy h4{margin:3px 0 11px;font-size:16px}
+#dl279Academy .dl279-actions{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}#dl279Academy .dl279-actions button:first-child,#dl279Academy [data-279-start]{background:#137c75;border-color:#66a79d}
+#dl279Academy .dl279-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}#dl279Academy .dl279-controls label{min-width:0}
+#dl279Academy .dl279-controls input{width:100%}#dl279Academy .dl279-controls input[type=range]{accent-color:#5ce1c1;touch-action:pan-y;height:44px}
+#dl279Academy output{color:#94edc2;font-weight:750}#dl279Academy .dl279-gauge{background:#122932;border:1px solid #4c8591;padding:12px;border-radius:9px;color:#baf6e7}
+#dl279Academy .dl279-specimen{height:178px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#466271,#142e3a);border:1px solid #44616a;border-radius:13px;margin:12px 0;overflow:hidden}
+#dl279Academy .dl279-boxface{width:176px;height:120px;border:3px solid #a76c38;background:linear-gradient(135deg,#d6a66f,#bb8553);border-radius:8px;position:relative;transform:skew(-6deg);box-shadow:12px 15px 0 #5c3926,0 0 0 1px #ffddac inset}
+#dl279Academy .dl279-boxface::before{content:'';position:absolute;top:0;left:47%;width:17px;height:100%;background:#f2ce9b;border-left:1px dashed #785539;border-right:1px dashed #785539}
+#dl279Academy .dl279-boxface i,#dl279Academy .dl279-boxface b,#dl279Academy .dl279-boxface span{position:absolute;display:none}
+#dl279Academy [data-sign=impact] .dl279-boxface{border-radius:35% 7px 8px 8px;box-shadow:11px 14px 0 #4e2d24,inset 22px 15px 15px #825035}
+#dl279Academy [data-sign=impact] .dl279-boxface i{display:block;width:70px;height:55px;border:7px solid #72422f;transform:rotate(-18deg);border-radius:50%;left:5px;top:7px}
+#dl279Academy [data-sign=unstable] .dl279-boxface{transform:skew(-18deg) rotate(11deg);box-shadow:20px 21px 0 #5a3827}
+#dl279Academy [data-sign=unstable] .dl279-boxface b{display:block;top:47px;right:12px;border-style:solid;border-width:20px 10px 0;border-color:#8a4a2c transparent transparent;transform:rotate(-30deg)}
+#dl279Academy [data-sign=tear] .dl279-boxface i{display:block;width:65px;height:90px;top:12px;left:27px;background:#51342a;clip-path:polygon(35% 0,55% 23%,32% 45%,76% 60%,34% 88%,56% 100%,10% 79%,46% 58%,6% 42%,36% 20%)}
+#dl279Academy [data-sign=moisture] .dl279-boxface i{display:block;width:96px;height:78px;top:25px;left:10px;background:#598c8e99;filter:blur(5px);border-radius:38% 62% 66% 34%}
+#dl279Academy [data-sign=seal] .dl279-boxface span{display:block;top:-3px;left:44%;height:45px;width:30px;background:#9c3e38;transform:rotate(15deg);border:3px dashed #f5b0a7}
+#dl279Academy .dl279-pick{margin-top:10px}#dl279Academy .dl279-history{display:grid;gap:5px;max-height:145px;overflow:auto;color:#bbd7e5;font-size:12px}
+#dl279Academy .dl279-history>div{padding:5px 9px;background:#193947;border-radius:7px}#dl279Academy #dl279-feedback{min-height:20px;color:#91ebc9;font-weight:650}
+@media(max-width:680px){#dl279Academy summary{padding:12px}#dl279Academy .dl279-body{padding:10px}#dl279Academy .dl279-scoreboard{grid-template-columns:1fr}#dl279Academy .dl279-level div{display:flex;flex-wrap:wrap;gap:7px}#dl279Academy .dl279-choices{display:grid}#dl279Academy .dl279-choices button{width:100%;min-height:48px}#dl279Academy .dl279-controls{grid-template-columns:1fr}#dl279Academy .dl279-current button{min-height:48px}#dl279Academy .dl279-specimen{height:166px}}
+
+
+/* Dockline 2.9.9 road building interface */
+#worldOverlay:not(.hidden){z-index:10000!important;background:#061a24!important;}
+#worldOverlay:not(.hidden) .world-window{background:#0d202b!important;}
+.road280-card{border-left:3px solid #78c4b7;padding:12px!important;}
+.road280-card h3{color:#d9f7df!important;}
+.road280-card .road280-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+.road280-card button{min-height:36px;white-space:normal;overflow-wrap:anywhere;}
+.road280-card .road280-status{background:#092530;border:1px solid #367278;color:#c9ecdc;min-height:32px;padding:9px;border-radius:9px;}
+.road280-card select{width:100%;min-width:0;}
+.road280-card label{display:block;line-height:1.5;}
+@media(max-width:650px){.road280-card{padding:10px!important;}.road280-card button{min-height:44px;font-size:12px;}}

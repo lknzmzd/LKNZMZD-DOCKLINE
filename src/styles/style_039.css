@@ -1,0 +1,3 @@
+
+.r294-card .r294-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}.r294-stats>div{border:1px solid var(--line,#42536c);border-radius:9px;padding:9px;font-size:12px}.r294-stats b{display:block;font-size:21px}.r294-offer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;padding:7px 9px;border:1px solid var(--line,#42536c);border-radius:7px}.r294-offer span{overflow-wrap:anywhere}.r294-offer button{min-height:30px}.r294-card table{width:100%}.r294-card td{white-space:normal}@media(max-width:560px){.r294-card .r294-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.r294-offer{flex-wrap:wrap}.r294-offer button{width:100%}}
+

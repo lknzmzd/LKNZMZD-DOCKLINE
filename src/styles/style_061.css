@@ -1,0 +1,40 @@
+
+/* Dockline v3.0.6: consolidate existing controls without hiding their functionality. */
+body.dl304-unified .dl-quickbar{display:none!important}
+.dl304-disclosure{border:1px solid #496b7a;border-radius:10px;background:#122e3b;margin:8px 0 0;color:#e6f6fb;min-width:0}
+.dl304-disclosure summary{display:list-item;cursor:pointer;list-style-position:inside;min-height:44px;box-sizing:border-box;padding:12px 14px;font-size:12px;font-weight:750;line-height:20px}
+.dl304-disclosure summary::marker{color:#b3f0d1}
+.dl304-disclosure summary:hover{background:#20404d}
+.dl304-disclosure[open] summary{border-bottom:1px solid #466572}
+.dl304-disclosure .dl301-grid{padding:10px;gap:8px}
+.dl304-disclosure .dl301-help{padding:0 12px 10px;margin:0}
+.dl304-recommended{border-radius:10px;border:1px solid #a3dc99;background:#c9efb0;color:#142d25;min-height:45px;padding:10px 14px;cursor:pointer;font:inherit;font-size:13px;font-weight:800;white-space:normal;max-width:min(100%,320px);text-align:center}
+.dl304-recommended:hover{filter:brightness(1.05)}
+.dl304-toolgrid{display:flex;gap:8px;flex-wrap:wrap;padding:11px}
+.dl304-toolgrid button{font:inherit;font-size:12px;font-weight:700;border:1px solid #608698;border-radius:9px;background:#224858;color:#f5fcff;min-height:44px;padding:8px 12px;cursor:pointer}
+.dl304-note{color:#bad5df;font-size:11px;line-height:1.5;margin:7px 0 0}
+.dl304-update{color:#c5f0db;font-size:12px;line-height:1.4;margin:6px 0 0}
+.dl304-update:empty{display:none}
+#dl301Hands .dl301-head{align-items:center;gap:12px}
+#dl301Hands .dl301-head>div{min-width:0;flex:1 1 240px}
+#dl301Hands .dl301-head p{margin-bottom:0}
+#dl3Focus .dl3-actions{min-width:0}
+#dl3Focus .dl3-next{align-items:center}
+body.dl3-junior #dl3NextHeading{font-size:clamp(18px,2.2vw,24px)}
+body.dl3-junior .dl304-recommended{min-height:54px;font-size:14px}
+body.dl3-junior .dl304-disclosure summary{min-height:50px;font-size:14px}
+body.dl3-tycoon .dl304-tools{background:#163441}
+#dl3Focus .dl304-disclosure summary:focus-visible,#dl3Focus .dl304-recommended:focus-visible,#dl3Focus .dl304-toolgrid button:focus-visible{outline:3px solid #ffe18c;outline-offset:3px}
+@media(max-width:780px){#dl301Hands .dl301-head{flex-direction:column;align-items:stretch}#dl301Hands .dl301-head>div{flex:1 1 auto}#dl304Recommended{width:100%;max-width:none;min-height:52px}#dl3Focus .dl3-actions{display:flex;flex-wrap:wrap}#dl3Focus .dl3-actions .dl3-primary{flex:1 1 100%}#dl304ToolGrid button{flex:1 1 100px}}
+@media(max-width:390px){#dl304JobChooser .dl301-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#dl304JobChooser .dl301-grid button{min-height:68px}#dl3Focus{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){#dl3Focus .dl304-disclosure *,#dl3Focus .dl304-recommended{transition:none!important;animation:none!important}}
+/* Original floating quality/forklift entrances duplicate the consolidated job chooser.
+   Their native handlers and dialogs stay mounted and reachable from the chooser. */
+body.dl304-unified #dl250Open,body.dl304-unified #dl260Open{display:none!important}
+
+
+/* Dockline v3.1.3: virtualized painting, not virtualized records. All original worker cards
+   remain in the DOM for keyboard and assistive technology navigation. */
+.dl310-person{content-visibility:auto;contain-intrinsic-size:auto 165px}
+@media(max-width:700px){.dl310-person{contain-intrinsic-size:auto 210px}.dl310-floor{overscroll-behavior:contain}}
+@media(prefers-reduced-motion:reduce){.dl310-person,.dl311-stage-list,.dl310-progress span{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

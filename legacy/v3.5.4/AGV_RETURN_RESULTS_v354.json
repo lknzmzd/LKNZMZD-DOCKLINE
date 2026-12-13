@@ -1,0 +1,227 @@
+{
+  "status": "passed",
+  "count": 19,
+  "checks": [
+    "3.4.5 physically connected pickup lane supports AGV transport",
+    "3.4.5 original AGV is job owner on v:5",
+    "3.4.5 ghost request cannot trigger finances",
+    "3.4.5 reproduces ghost AGV hijacking waitingCarrierId",
+    "3.5.3 physically connected pickup lane supports AGV transport",
+    "3.5.3 original AGV is job owner on v:5",
+    "3.5.3 ghost request cannot trigger finances",
+    "3.5.3 ghost AGV cannot steal original carton",
+    "3.5.3 ghost released without moving original cargo",
+    "3.5.3 AGV remains under native waitingPick reservation",
+    "3.5.3 original carton delivered to picker exactly once",
+    "blocked AGV-only route preserves original partially picked carton",
+    "blocked route creates exactly one original package and return task",
+    "inaccessible AGV cannot falsely claim original return job",
+    "original AGV safely releases only after picking is completed",
+    "blocked return keeps v:5 and same financial balances",
+    "route restoration resumes original return task without duplicating cartons",
+    "route repair creates no new payment",
+    "no JavaScript page exceptions in AGV pickup and route-blockage scenario"
+  ],
+  "evidence": {
+    "3.4.5": {
+      "before": {
+        "step": 1,
+        "owner": 991304,
+        "waiting": null,
+        "waitingBox": null,
+        "carton": {
+          "id": 991300,
+          "status": "lowered",
+          "qty": 3
+        },
+        "real": {
+          "work": 991301,
+          "phase": "service",
+          "route": 0
+        },
+        "ghost": {
+          "work": 991301,
+          "phase": "service"
+        },
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "v": 5
+      },
+      "after": {
+        "step": 2,
+        "owner": null,
+        "waiting": 991305,
+        "waitingBox": 991300,
+        "carton": {
+          "id": 991300,
+          "status": "atPick",
+          "qty": 3
+        },
+        "real": {
+          "work": 991301,
+          "phase": "service",
+          "route": 0
+        },
+        "ghost": {
+          "work": 991301,
+          "phase": "waitingPick"
+        },
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "v": 5
+      },
+      "setup": {
+        "roles": [
+          "worker",
+          "agv"
+        ],
+        "site": 1,
+        "finance": [
+          68000,
+          0,
+          0
+        ]
+      }
+    },
+    "3.5.3": {
+      "before": {
+        "step": 1,
+        "owner": 991304,
+        "waiting": null,
+        "waitingBox": null,
+        "carton": {
+          "id": 991300,
+          "status": "lowered",
+          "qty": 3
+        },
+        "real": {
+          "work": 991301,
+          "phase": "service",
+          "route": 0
+        },
+        "ghost": {
+          "work": 991301,
+          "phase": "service"
+        },
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "v": 5
+      },
+      "after": {
+        "step": 1,
+        "owner": 991304,
+        "waiting": null,
+        "waitingBox": null,
+        "carton": {
+          "id": 991300,
+          "status": "lowered",
+          "qty": 3
+        },
+        "real": {
+          "work": 991301,
+          "phase": "service",
+          "route": 0
+        },
+        "ghost": {
+          "work": null,
+          "phase": "idle"
+        },
+        "finance": [
+          68000,
+          0,
+          0
+        ],
+        "v": 5
+      },
+      "setup": {
+        "roles": [
+          "worker",
+          "agv"
+        ],
+        "site": 1,
+        "finance": [
+          68000,
+          0,
+          0
+        ]
+      }
+    },
+    "legitimate_agv_park": {
+      "step": 2,
+      "owner": null,
+      "waiting": 991304,
+      "waitingBox": 991300,
+      "carton": {
+        "id": 991300,
+        "status": "atPick",
+        "qty": 3
+      },
+      "real": {
+        "work": 991301,
+        "phase": "waitingPick",
+        "route": 1
+      },
+      "ghost": {
+        "work": null,
+        "phase": "idle"
+      },
+      "finance": [
+        68000,
+        0,
+        0
+      ],
+      "v": 5
+    },
+    "blocked_route": {
+      "original": {
+        "id": 991300,
+        "qty": 2,
+        "status": "returning"
+      },
+      "packages": [
+        7
+      ],
+      "returnJobs": [
+        {
+          "id": 8,
+          "agent": null,
+          "roles": [
+            "worker"
+          ]
+        }
+      ],
+      "carrier": {
+        "work": null,
+        "phase": "idle"
+      },
+      "finance": [
+        68000,
+        0,
+        0
+      ],
+      "v": 5
+    },
+    "unblocked": {
+      "qty": 2,
+      "stage": "returning",
+      "ret": 1,
+      "packages": 1,
+      "money": [
+        68000,
+        0,
+        0
+      ],
+      "v": 5
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,508 @@
+{
+  "status": "passed",
+  "count": 39,
+  "checks": [
+    "original retrieve leg uses native carrier",
+    "unauthorized retrieval callback rejected; original waitingCarrierId retained",
+    "source partial pick stays crossPicked until ORIGINAL outbound carrier completes",
+    "one original partially picked carton and one return job assigned to original waiting carrier",
+    "waiting carrier released into return job; no early fee",
+    "blocked outbound door prevents physical job route; restoration reopens same job",
+    "blocked route cannot stage package or create shipment",
+    "fresh-page source import preserves original outbound package and v:5",
+    "fresh-page import retains original waiting carrier on the return job",
+    "native cross-warehouse outbound job can be carried by worker/AGV",
+    "stale outbound callback cannot physically stage original package",
+    "stale outbound worker released without finance mutation",
+    "only authorized crossOut carrier stages original package at outbound",
+    "real native outbound transfer schedules one truck with original dock load job",
+    "repeated callback cannot stage or ship same package twice",
+    "original physical dock-loading job ships source package once",
+    "native world shipment references original picked package ID",
+    "source shipping does not settle cross-warehouse revenue before destination completion",
+    "source residual original carton retains one return job during cross-site loading",
+    "destination receipt and repeated callback both native; active warehouse preserved",
+    "repeated destination receiving produces one order, one original destination carton and one receipt",
+    "destination original carton waits on physical truck; no premature money",
+    "original receiving worker creates exactly one real destination crossPackage job",
+    "source package and residual carton survive cross-site interrupted import",
+    "destination crossPackage original job persists without cloning",
+    "stale destination worker cannot steal original receiving handoff",
+    "only invalid destination actor released; rightful owner retained",
+    "true destination worker moves real carton to packing exactly once",
+    "native destination packer completes original crossPackage station stage",
+    "destination stale outbound callback cannot pre-ship original package",
+    "legitimate destination outbound worker stages original package exactly once",
+    "native destination dock loads and ships exactly one package",
+    "destination completed actual original source order",
+    "duplicate callback after destination payment cannot settle cross contract again",
+    "company clock crosses midnight with three native cash ledgers and v:5 unchanged",
+    "midnight keeps original residual return plus one destination physical receipt",
+    "fresh-page midnight import preserves source/destination cargo, jobs, cash and completion timestamp",
+    "midnight receipt/settlement retries are idempotent and no stock recreated",
+    "no uncaught Chromium page errors across cross-warehouse native callback audit"
+  ],
+  "evidence": {
+    "originalPicking": {
+      "ghostBefore": {
+        "step": 1,
+        "waiting": null
+      },
+      "waiting": 801004,
+      "kind": "crossOut",
+      "step": 0,
+      "packageId": 7,
+      "packageStatus": "crossPicked",
+      "original": 2,
+      "returns": [
+        {
+          "id": 8,
+          "owner": 801004
+        }
+      ],
+      "waitingAfter": null,
+      "order": {
+        "id": 801001,
+        "qty": 1,
+        "shipped": 0,
+        "fee": 250,
+        "lines": [
+          {
+            "sku": "HOM",
+            "qty": 1
+          }
+        ],
+        "itemPicking": true,
+        "worldDestination": 2,
+        "worldSource": 1,
+        "crossPackSiteId": 2,
+        "crossCompletedAt": null,
+        "due": 1,
+        "packedAt": null,
+        "pickedAt": 0,
+        "pickDoneJobs": 1,
+        "pickTotalJobs": 1,
+        "packDoneJobs": 0,
+        "deadlineVersion": 1,
+        "acceptedAt": 0,
+        "pickDeadlineAt": 2400,
+        "packDeadlineAt": 4800,
+        "pickPenaltyCharged": false,
+        "packPenaltyCharged": false,
+        "pickPenaltyAmount": 100,
+        "packPenaltyAmount": 100
+      },
+      "finance": [
+        68000,
+        0,
+        0
+      ]
+    },
+    "physicalBlock": {
+      "prior": "outbound",
+      "noLeg": 0,
+      "resumed": 1,
+      "unchanged": {
+        "status": "crossPicked",
+        "step": 0,
+        "owner": null
+      },
+      "worldShipments": 0
+    },
+    "sourceImported": {
+      "v": 5,
+      "site": 1,
+      "kind": "crossOut",
+      "step": 0,
+      "package": 7,
+      "status": "crossPicked",
+      "returnJob": 8,
+      "returnOwner": 801004,
+      "sourceQty": 2,
+      "fin": [
+        68000,
+        0,
+        0
+      ]
+    },
+    "staleOutbound": {
+      "before": {
+        "job": 801003,
+        "owner": 801007,
+        "box": "crossPicked",
+        "step": 0,
+        "finance": [
+          68000,
+          0,
+          0
+        ]
+      },
+      "after": {
+        "job": true,
+        "box": "crossPicked",
+        "step": 0,
+        "workerWork": null,
+        "finance": [
+          68000,
+          0,
+          0
+        ]
+      }
+    },
+    "realOutbound": {
+      "jobRemaining": false,
+      "packageId": 7,
+      "status": "atOutbound",
+      "trucks": [
+        {
+          "id": 9,
+          "phase": "arriving"
+        }
+      ],
+      "dockJobs": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "shipments": 0,
+      "fin": [
+        68000,
+        0,
+        0
+      ],
+      "afterRepeat": {
+        "status": "atOutbound",
+        "shipments": 0,
+        "fin": [
+          68000,
+          0,
+          0
+        ]
+      }
+    },
+    "originLoaded": {
+      "order": {
+        "id": 801001,
+        "shipped": 1,
+        "qty": 1,
+        "paid": null
+      },
+      "manifest": {
+        "id": 2,
+        "from": 1,
+        "to": 2,
+        "qty": 1,
+        "method": "truck",
+        "lines": [
+          {
+            "sku": "HOM",
+            "qty": 1
+          }
+        ],
+        "cartons": [
+          {
+            "sku": "HOM",
+            "qty": 1,
+            "boxId": 7
+          }
+        ]
+      },
+      "box": {
+        "id": 7,
+        "status": "shipped",
+        "qty": 1
+      },
+      "finance": [
+        67996,
+        0,
+        4
+      ],
+      "sourceReturn": 1
+    },
+    "destinationReceipt": {
+      "a": {
+        "ok": true,
+        "cartons": 1,
+        "orderId": 7
+      },
+      "b": {
+        "ok": true,
+        "cartons": 1,
+        "orderId": 7,
+        "duplicate": true
+      },
+      "site": 1,
+      "dest": {
+        "delivery": [
+          {
+            "id": 6,
+            "cartons": [
+              8
+            ],
+            "step": "truck"
+          }
+        ],
+        "boxes": [
+          {
+            "id": 8,
+            "qty": 1,
+            "status": "truck",
+            "order": 7,
+            "delivery": 6
+          }
+        ],
+        "orders": [
+          {
+            "id": 7,
+            "source": 801001
+          }
+        ],
+        "money": [
+          67996,
+          0,
+          4
+        ]
+      }
+    },
+    "destinationUnloaded": {
+      "b": "crossDock",
+      "job": {
+        "id": 9,
+        "step": 0,
+        "boxId": 8,
+        "roles": [
+          "worker",
+          "agv"
+        ]
+      },
+      "delivery": 6,
+      "order": 7
+    },
+    "interruptedImport": {
+      "v": 5,
+      "site": 1,
+      "sourcePackage": "shipped",
+      "originalQty": 2,
+      "destination": {
+        "boxId": 8,
+        "status": "crossDock",
+        "job": {
+          "id": 9,
+          "step": 0,
+          "owner": null
+        },
+        "orders": 1
+      },
+      "finance": [
+        67996,
+        0,
+        4
+      ]
+    },
+    "staleDest": {
+      "before": {
+        "status": "crossDock",
+        "step": 0,
+        "owner": 801060,
+        "finance": [
+          67996,
+          0,
+          4
+        ]
+      },
+      "after": {
+        "status": "crossDock",
+        "step": 0,
+        "owner": 801060,
+        "ghost": null,
+        "real": 9,
+        "finance": [
+          67996,
+          0,
+          4
+        ]
+      }
+    },
+    "destTransport": {
+      "status": "atPack",
+      "step": 1,
+      "owner": null,
+      "finance": [
+        67996,
+        0,
+        4
+      ]
+    },
+    "destPack": {
+      "step": 2,
+      "status": "packing",
+      "finance": [
+        67996,
+        0,
+        4
+      ],
+      "station": "21,11"
+    },
+    "destOutbound": {
+      "before": {
+        "step": 2,
+        "status": "packing"
+      },
+      "afterGhost": {
+        "step": 2,
+        "status": "packing",
+        "ghost": null
+      },
+      "afterReal": {
+        "status": "atOutbound",
+        "step": 3,
+        "jobRemaining": false,
+        "trucks": 1
+      },
+      "finance": [
+        67996,
+        0,
+        4
+      ]
+    },
+    "destinationLoaded": {
+      "shipped": 1,
+      "box": "shipped",
+      "finance": [
+        68246,
+        250,
+        4
+      ],
+      "source": {
+        "id": 801001,
+        "qty": 1,
+        "shipped": 1,
+        "fee": 250,
+        "lines": [
+          {
+            "sku": "HOM",
+            "qty": 1
+          }
+        ],
+        "itemPicking": true,
+        "worldDestination": 2,
+        "worldSource": 1,
+        "crossPackSiteId": 2,
+        "crossCompletedAt": 0,
+        "due": 1,
+        "packedAt": 0,
+        "pickedAt": 0,
+        "pickDoneJobs": 1,
+        "pickTotalJobs": 1,
+        "packDoneJobs": 1,
+        "deadlineVersion": 1,
+        "acceptedAt": 0,
+        "pickDeadlineAt": 2400,
+        "packDeadlineAt": 4800,
+        "pickPenaltyCharged": false,
+        "packPenaltyCharged": false,
+        "pickPenaltyAmount": 100,
+        "packPenaltyAmount": 100
+      }
+    },
+    "settlementReplay": {
+      "before": [
+        68246,
+        250,
+        4
+      ],
+      "again": false,
+      "after": [
+        68246,
+        250,
+        4
+      ],
+      "completed": 0,
+      "v": 5
+    },
+    "midnight": {
+      "v": 5,
+      "day": 2,
+      "time": 0.010000000000218279,
+      "site": 1,
+      "finance": [
+        67413.82999999999,
+        250,
+        836.1700000000001
+      ],
+      "sourceCarton": {
+        "id": 801002,
+        "qty": 2,
+        "status": "returning"
+      },
+      "sourcePackage": {
+        "id": 7,
+        "status": "shipped"
+      },
+      "returns": 1,
+      "complete": 0,
+      "receipts": 1,
+      "destCartons": [
+        {
+          "id": 8,
+          "status": "shipped",
+          "qty": 1
+        }
+      ]
+    },
+    "freshMidnight": {
+      "v": 5,
+      "day": 2,
+      "time": 0.010000000000218279,
+      "site": 1,
+      "finance": [
+        67413.82999999999,
+        250,
+        836.1700000000001
+      ],
+      "sourceCarton": {
+        "id": 801002,
+        "qty": 2,
+        "status": "returning"
+      },
+      "sourcePackage": {
+        "id": 7,
+        "status": "shipped"
+      },
+      "returns": 1,
+      "complete": 0,
+      "receipts": 1,
+      "destCartons": [
+        {
+          "id": 8,
+          "status": "shipped",
+          "qty": 1
+        }
+      ]
+    },
+    "repeatedPostImport": {
+      "a": {
+        "ok": true,
+        "cartons": 1,
+        "orderId": 7,
+        "duplicate": true
+      },
+      "z": false,
+      "sameIds": true,
+      "money": [
+        67413.82999999999,
+        250,
+        836.1700000000001
+      ],
+      "after": [
+        67413.82999999999,
+        250,
+        836.1700000000001
+      ]
+    }
+  },
+  "errors": [],
+  "parent_sha256": "03a2b8b06e0c444efb15f8cece0ba79d8f5255eb7613a87d66cfbde162c1121e",
+  "release_sha256": "69d063eb6d582762e2429c12fee0e00bfdd025e22b5eaa168eea45020deab739"
+}

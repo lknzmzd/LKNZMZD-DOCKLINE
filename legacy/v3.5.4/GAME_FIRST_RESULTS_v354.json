@@ -1,0 +1,513 @@
+{
+  "version": "3.5.3",
+  "result": "pass",
+  "passed": 84,
+  "total": 84,
+  "checks": [
+    {
+      "name": "desktop cinematic auto-dismissed",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop game-first mode",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop map starts on screen",
+      "pass": true,
+      "data": {
+        "x": 0,
+        "y": 193,
+        "width": 1440,
+        "height": 707
+      }
+    },
+    {
+      "name": "desktop map width",
+      "pass": true,
+      "data": {
+        "x": 0,
+        "y": 193,
+        "width": 1440,
+        "height": 707
+      }
+    },
+    {
+      "name": "desktop map height",
+      "pass": true,
+      "data": {
+        "x": 0,
+        "y": 193,
+        "width": 1440,
+        "height": 707
+      }
+    },
+    {
+      "name": "desktop header compact",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop camera controls responsive",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop original guidance out of default flow",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop right initially hidden",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop native info collapsed",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop operations drawer opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop operations native tab preserved",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop operations closes",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop orders opens native dispatch",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop insights opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop native save controls accessible",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop informational modules moved intact",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop insights closes",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop guide disclosure opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop original gameplay explanation accessible",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop Escape closes guide",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop native builder opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop construction tools reachable",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop builder closes",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop focus mode toggles",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop focus reversible",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "desktop no native cargo/cash mutations from UI navigation",
+      "pass": true,
+      "data": {
+        "before": {
+          "v": 5,
+          "cash": null,
+          "site": 1,
+          "boxes": 0
+        },
+        "after": {
+          "v": 5,
+          "cash": null,
+          "site": 1,
+          "boxes": 0
+        }
+      }
+    },
+    {
+      "name": "desktop no browser JS exceptions",
+      "pass": true,
+      "data": []
+    },
+    {
+      "name": "tablet cinematic auto-dismissed",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet game-first mode",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet map starts on screen",
+      "pass": true,
+      "data": {
+        "x": 0,
+        "y": 193,
+        "width": 1024,
+        "height": 575
+      }
+    },
+    {
+      "name": "tablet map width",
+      "pass": true,
+      "data": {
+        "x": 0,
+        "y": 193,
+        "width": 1024,
+        "height": 575
+      }
+    },
+    {
+      "name": "tablet map height",
+      "pass": true,
+      "data": {
+        "x": 0,
+        "y": 193,
+        "width": 1024,
+        "height": 575
+      }
+    },
+    {
+      "name": "tablet header compact",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet camera controls responsive",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet original guidance out of default flow",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet right initially hidden",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet native info collapsed",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet operations drawer opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet operations native tab preserved",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet operations closes",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet orders opens native dispatch",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet insights opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet native save controls accessible",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet informational modules moved intact",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet insights closes",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet guide disclosure opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet original gameplay explanation accessible",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet Escape closes guide",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet native builder opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet construction tools reachable",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet builder closes",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet focus mode toggles",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet focus reversible",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "tablet no native cargo/cash mutations from UI navigation",
+      "pass": true,
+      "data": {
+        "before": {
+          "v": 5,
+          "cash": null,
+          "site": 1,
+          "boxes": 0
+        },
+        "after": {
+          "v": 5,
+          "cash": null,
+          "site": 1,
+          "boxes": 0
+        }
+      }
+    },
+    {
+      "name": "tablet no browser JS exceptions",
+      "pass": true,
+      "data": []
+    },
+    {
+      "name": "mobile cinematic auto-dismissed",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile game-first mode",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile map starts on screen",
+      "pass": true,
+      "data": {
+        "x": 0,
+        "y": 183,
+        "width": 390,
+        "height": 661
+      }
+    },
+    {
+      "name": "mobile map width",
+      "pass": true,
+      "data": {
+        "x": 0,
+        "y": 183,
+        "width": 390,
+        "height": 661
+      }
+    },
+    {
+      "name": "mobile map height",
+      "pass": true,
+      "data": {
+        "x": 0,
+        "y": 183,
+        "width": 390,
+        "height": 661
+      }
+    },
+    {
+      "name": "mobile header compact",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile camera controls responsive",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile original guidance out of default flow",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile right initially hidden",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile native info collapsed",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile operations drawer opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile operations native tab preserved",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile operations closes",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile orders opens native dispatch",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile insights opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile native save controls accessible",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile informational modules moved intact",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile insights closes",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile guide disclosure opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile original gameplay explanation accessible",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile Escape closes guide",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile native builder opens",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile construction tools reachable",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile builder closes",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile focus mode toggles",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile focus reversible",
+      "pass": true,
+      "data": null
+    },
+    {
+      "name": "mobile no native cargo/cash mutations from UI navigation",
+      "pass": true,
+      "data": {
+        "before": {
+          "v": 5,
+          "cash": null,
+          "site": 1,
+          "boxes": 0
+        },
+        "after": {
+          "v": 5,
+          "cash": null,
+          "site": 1,
+          "boxes": 0
+        }
+      }
+    },
+    {
+      "name": "mobile no browser JS exceptions",
+      "pass": true,
+      "data": []
+    }
+  ],
+  "environment": "Chromium document injection via page.set_content; no file:// navigation"
+}

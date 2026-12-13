@@ -1,0 +1,26 @@
+
+/* v3.5.3: compact, accessible map-first diagnosis, no changes to game geometry. */
+#scene{position:relative}
+#dl353Toggle{position:absolute;z-index:62;left:16px;bottom:16px;max-width:min(52%,235px);padding:8px 11px;border:1px solid #cc986f;border-radius:8px;background:#192735ee;color:#ffe3b5;font:600 12px system-ui;cursor:pointer;box-shadow:0 3px 12px #0007}
+#dl353Toggle:hover,#dl353Toggle:focus-visible{outline:2px solid #f2bc8c}
+#dl353Markers{position:absolute;inset:0;pointer-events:none;z-index:56}
+#dl353Markers .dl353-pin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);width:23px;height:23px;line-height:20px;border-radius:50%;border:2px solid #fff1bd;background:#c75732e8;color:white;font:bold 14px system-ui;cursor:pointer;box-shadow:0 0 0 4px #cf765544}
+#dl353Markers .dl353-pin:hover,#dl353Markers .dl353-pin:focus-visible{outline:2px solid white;z-index:3}
+#dl353List{position:absolute;bottom:52px;left:16px;width:min(305px,calc(100% - 32px));max-height:min(330px,48vh);overflow:auto;z-index:65;padding:10px;background:#122432f2;border:1px solid #b88563;color:#f6e9da;border-radius:9px;box-shadow:0 10px 32px #0008}
+#dl353List h4{margin:3px 0 8px;font:bold 12px system-ui}
+#dl353List p{font:12px system-ui;color:#e7e5db}
+#dl353List .dl353-item{display:block;width:100%;margin-bottom:5px;padding:8px 9px;color:#e9eff1;text-align:left;line-height:1.4;font:12px system-ui;border:1px solid #557080;background:#203b4a;border-radius:5px;cursor:pointer}
+#dl353List .dl353-item:hover,#dl353List .dl353-item:focus-visible{outline:1px solid #c9f1e0;background:#295266}
+#dl353Panel{position:absolute;right:16px;bottom:16px;width:min(320px,calc(100% - 32px));max-height:min(420px,70vh);overflow:auto;z-index:66;padding:12px;border-radius:10px;border:1px solid #da9c7e;background:#152734f6;color:#f4f3ef;font:12px system-ui;box-shadow:0 9px 30px #000a}
+.dl353-inline{padding:9px 10px;background:#182b34;border:1px solid #ab7963;border-radius:8px;margin:7px 0}
+.dl353-title{display:block;letter-spacing:.04em;font:700 12px system-ui;color:#f6caab;margin:1px 0 8px}
+.dl353-row{display:grid;grid-template-columns:42% minmax(0,1fr);gap:8px;align-items:start;margin:5px 0;line-height:1.4;overflow-wrap:anywhere}
+.dl353-row>span{color:#b9ced2}.dl353-row>strong{font-weight:600;color:#faf4e6}
+.dl353-source{display:block;color:#b2c9cc;font:10px/1.4 system-ui;margin:7px 0}
+.dl353-controls{display:flex;gap:6px;margin-top:10px}
+.dl353-controls button{background:#2c5360;border:1px solid #7bb2b9;color:white;padding:7px 8px;font:600 11px system-ui;border-radius:5px;cursor:pointer}
+.dl353-controls button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:720px){#dl353Toggle{left:8px;bottom:9px;max-width:60%;padding:7px;font-size:11px}#dl353List{left:8px;bottom:48px;max-width:calc(100% - 16px);max-height:34vh}#dl353Panel{right:8px;bottom:50px;max-width:calc(100% - 16px);max-height:50vh;width:285px;padding:9px}#dl353Markers .dl353-pin{width:26px;height:26px}}
+.dl353-brief{font:12px/1.4 system-ui;margin:4px 0;color:#e9e5d9}
+.dl353-open{background:#305762;color:#fff1da;border:1px solid #79b7a9;border-radius:5px;padding:6px 11px;font:600 11px system-ui;cursor:pointer}
+

@@ -1,0 +1,136 @@
+{
+  "version": "3.5.4",
+  "passed": 56,
+  "checks": [
+    "release version in document title",
+    "map shortcut present",
+    "no obstruction panel until click",
+    "no synthetic initial holds",
+    "v:5 format",
+    "map list opens",
+    "honest no-evidence message",
+    "map list collapses",
+    "confirmed traffic blocker",
+    "reciprocal original station occupancy",
+    "station contention diagnosed",
+    "native reason is stationBusy",
+    "two clickable map highlights",
+    "real waiting and blocking agent IDs",
+    "original held job ID",
+    "original station owners",
+    "actual queued job linked to station",
+    "traffic click opens inspector",
+    "traffic inspector shows actual job",
+    "camera uses native focus",
+    "inspector leaves finance cargo jobs agents untouched",
+    "real blocking agent selected",
+    "affected queued job shown in station popup",
+    "linked job opens existing blockage inspector",
+    "original job remains matched",
+    "visibility toggle disabled",
+    "off hides markers",
+    "visibility toggle restored",
+    "locale de usable",
+    "locale de text",
+    "locale pl usable",
+    "locale pl text",
+    "locale az usable",
+    "locale az text",
+    "locale ru usable",
+    "locale ru text",
+    "locale en usable",
+    "locale en text",
+    "orphaned station claim is not physical occupancy",
+    "old blocker ID at wrong tile is not physical obstruction",
+    "idle native giving-way agent can be inspected",
+    "no browser runtime errors desktop",
+    "mobile map control",
+    "mobile physical blocker marker",
+    "mobile inspector opens",
+    "no mobile JS errors",
+    "direct v353 import preserves v",
+    "direct v353 import preserves cash",
+    "direct v353 import preserves earned",
+    "direct v353 import preserves expenses",
+    "direct v353 import preserves boxes",
+    "direct v353 import preserves jobs",
+    "direct v353 import preserves agents",
+    "direct v353 import preserves site",
+    "new inspector creates no saved synthetic obstruction",
+    "no browser errors on direct import"
+  ],
+  "parent_company": {
+    "before": {
+      "v": 5,
+      "cash": 42000,
+      "earned": 0,
+      "expenses": 26000,
+      "boxes": [],
+      "jobs": [],
+      "agents": [
+        [
+          1,
+          "worker",
+          null
+        ],
+        [
+          2,
+          "worker",
+          null
+        ],
+        [
+          3,
+          "packer",
+          null
+        ],
+        [
+          6,
+          "picker",
+          null
+        ],
+        [
+          7,
+          "forklift",
+          null
+        ]
+      ],
+      "site": 1
+    },
+    "after": {
+      "v": 5,
+      "cash": 42000,
+      "earned": 0,
+      "expenses": 26000,
+      "boxes": [],
+      "jobs": [],
+      "agents": [
+        [
+          1,
+          "worker",
+          null
+        ],
+        [
+          2,
+          "worker",
+          null
+        ],
+        [
+          3,
+          "packer",
+          null
+        ],
+        [
+          6,
+          "picker",
+          null
+        ],
+        [
+          7,
+          "forklift",
+          null
+        ]
+      ],
+      "site": 1
+    }
+  }
+}

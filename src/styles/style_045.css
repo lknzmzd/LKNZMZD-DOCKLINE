@@ -1,0 +1,13 @@
+
+/* v3.1.9: readable worker diagnoses; strictly read-only native observation */
+.dl315-summary{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 10px;color:#eaf6ed;font-size:12px}
+.dl315-summary span{border:1px solid #4b7b85;border-radius:8px;background:#153741;padding:7px 10px}
+.dl315-summary b{font-variant-numeric:tabular-nums;color:#f7d895}
+.dl315-diagnostic{border:1px solid #517b82;border-left:3px solid #f4d48a;border-radius:8px;padding:8px;background:#173441;font-size:12px;line-height:1.45;color:#ecf8ef;overflow-wrap:anywhere}
+.dl315-diagnostic small{display:block;margin-top:4px;font-size:11px;line-height:1.45;color:#c1dbe1}
+.dl315-why{font-weight:750}
+.dl315-queue-reason{display:block;border-left:2px solid #f4d48a;padding:4px 7px;margin:5px 0 9px;background:#193541}
+.dl315-queue-reason small{display:block;margin-top:3px;color:#c9e0e5}
+.dl315-queue-count{font-size:11px;color:#c2dbe2;padding:3px 0}
+@media(max-width:700px){.dl315-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.dl315-summary span{padding:6px}.dl315-diagnostic{padding:9px}}
+@media(prefers-reduced-motion:reduce){.dl315-diagnostic,.dl315-summary *{transition:none!important;animation:none!important}}

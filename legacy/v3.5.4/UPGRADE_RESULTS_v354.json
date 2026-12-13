@@ -1,0 +1,287 @@
+{
+  "status": "passed",
+  "count": 30,
+  "checks": [
+    "baseline v3.3.9 v:5 company save",
+    "three native independent site states exist",
+    "exact v3.3.9 company save restores original site, cargo, jobs, finances and shipment state",
+    "exactly three constructed playable receiving sites; no duplicate rows",
+    "incoming truck/rail shipments attributed only to correct destination",
+    "mixed truck and rail queue attribution",
+    "all three warehouses report native inbound dock capacity",
+    "company receiving dashboard opens in the existing regional UI",
+    "opening, refreshing, rendering and snapshotting cause no cargo/worker/finance mutations",
+    "all three receiving sites rendered as selectable rows",
+    "per-site capacity read from native inbound dock tiles",
+    "cross-site shipment spoofing rejected by destination validation",
+    "invalid preferred receiving dock rejected",
+    "invalid priority value rejected",
+    "invalid mutations leave original cargo and shipment unchanged",
+    "valid remote priority command accepted",
+    "valid local dock preference accepted for remote rail arrival",
+    "remote operator edits do not switch active site",
+    "commands do not create, steal or transfer workers/cargo/jobs",
+    "remote commands do not create payments or expenses",
+    "operator decisions persisted on original shipment records",
+    "remote site navigation shows local capacity and queue",
+    "dashboard selection alone never switches the active warehouse",
+    "five new translations render all three warehouses",
+    "fresh-page v:5 import preserves company site, cargo, worker jobs, finances and remote edits",
+    "fresh-page receiving dashboard preserves every original queue",
+    "native midnight rollover advances shared company clock without changing save schema",
+    "midnight preserves original site-specific carton identities",
+    "repeated midnight import preserves cargo, finances and shipment preferences",
+    "no page JavaScript exceptions during overview, mutations, translations and imports"
+  ],
+  "evidence": {
+    "setup": {
+      "fixture": {
+        "ids": [
+          901,
+          902,
+          903
+        ],
+        "site2Dock": "0,11",
+        "site3Dock": "0,11",
+        "site1Dock": "0,11",
+        "boxes": [
+          0,
+          0,
+          0
+        ]
+      },
+      "company": {
+        "site": 1,
+        "day": 1,
+        "time": 0,
+        "v": 5,
+        "cash": 68000,
+        "earned": 0,
+        "expenses": 0,
+        "shipments": [
+          {
+            "id": 901,
+            "status": "waiting_dock",
+            "priority": 0,
+            "dock": null
+          },
+          {
+            "id": 902,
+            "status": "waiting_dock",
+            "priority": 2,
+            "dock": null
+          },
+          {
+            "id": 903,
+            "status": "transit",
+            "priority": 1,
+            "dock": null
+          }
+        ],
+        "active": 1
+      }
+    },
+    "upgrade": {
+      "before": {
+        "site": 1,
+        "day": 1,
+        "time": 0,
+        "v": 5,
+        "cash": 68000,
+        "earned": 0,
+        "expenses": 0,
+        "shipments": [
+          {
+            "id": 901,
+            "status": "waiting_dock",
+            "priority": 0,
+            "dock": null
+          },
+          {
+            "id": 902,
+            "status": "waiting_dock",
+            "priority": 2,
+            "dock": null
+          },
+          {
+            "id": 903,
+            "status": "transit",
+            "priority": 1,
+            "dock": null
+          }
+        ],
+        "active": 1
+      },
+      "after": {
+        "site": 1,
+        "day": 1,
+        "time": 0,
+        "v": 5,
+        "cash": 68000,
+        "earned": 0,
+        "expenses": 0,
+        "shipments": [
+          {
+            "id": 901,
+            "status": "waiting_dock",
+            "priority": 0,
+            "dock": null
+          },
+          {
+            "id": 902,
+            "status": "waiting_dock",
+            "priority": 2,
+            "dock": null
+          },
+          {
+            "id": 903,
+            "status": "transit",
+            "priority": 1,
+            "dock": null
+          }
+        ],
+        "active": 1
+      }
+    },
+    "sites": [
+      {
+        "id": 1,
+        "name": "Dockline HQ Warehouse",
+        "available": true,
+        "status": "normal",
+        "docks": [
+          {
+            "key": "0,11",
+            "used": 0,
+            "capacity": 75,
+            "free": 75
+          }
+        ],
+        "used": 0,
+        "capacity": 75,
+        "free": 75,
+        "blocked": 0,
+        "workers": 2,
+        "idle": 2,
+        "ready": 2,
+        "breaks": 0,
+        "activeJobs": 0,
+        "stationClaims": 0,
+        "trafficHeld": 0,
+        "reservedWorkers": 0
+      },
+      {
+        "id": 2,
+        "name": "Regional Warehouse #2",
+        "available": true,
+        "status": "attention",
+        "docks": [
+          {
+            "key": "0,11",
+            "used": 0,
+            "capacity": 75,
+            "free": 75
+          }
+        ],
+        "used": 0,
+        "capacity": 75,
+        "free": 75,
+        "blocked": 0,
+        "workers": 0,
+        "idle": 0,
+        "ready": 0,
+        "breaks": 0,
+        "activeJobs": 0,
+        "stationClaims": 0,
+        "trafficHeld": 0,
+        "reservedWorkers": 0
+      },
+      {
+        "id": 3,
+        "name": "Regional Packing #3",
+        "available": true,
+        "status": "attention",
+        "docks": [
+          {
+            "key": "0,11",
+            "used": 0,
+            "capacity": 75,
+            "free": 75
+          }
+        ],
+        "used": 0,
+        "capacity": 75,
+        "free": 75,
+        "blocked": 0,
+        "workers": 0,
+        "idle": 0,
+        "ready": 0,
+        "breaks": 0,
+        "activeJobs": 0,
+        "stationClaims": 0,
+        "trafficHeld": 0,
+        "reservedWorkers": 0
+      }
+    ],
+    "languages": {
+      "en": {
+        "lang": "en",
+        "title": "\ud83c\udfe2 Company Receiving Coordination \u00b7 v3.4.7",
+        "rows": 3
+      },
+      "de": {
+        "lang": "de",
+        "title": "\ud83c\udfe2 Standort\u00fcbergreifender Wareneingang \u00b7 v3.4.7",
+        "rows": 3
+      },
+      "pl": {
+        "lang": "pl",
+        "title": "\ud83c\udfe2 Koordynacja przyj\u0119\u0107 mi\u0119dzy magazynami \u00b7 v3.4.7",
+        "rows": 3
+      },
+      "az": {
+        "lang": "az",
+        "title": "\ud83c\udfe2 Anbarlararas\u0131 Q\u0259bul Koordinasiyas\u0131 \u00b7 v3.4.7",
+        "rows": 3
+      },
+      "ru": {
+        "lang": "ru",
+        "title": "\ud83c\udfe2 \u041c\u0435\u0436\u0441\u043a\u043b\u0430\u0434\u0441\u043a\u0430\u044f \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0446\u0438\u044f \u043f\u0440\u0438\u0451\u043c\u043a\u0438 \u00b7 v3.4.7",
+        "rows": 3
+      }
+    },
+    "midnight": {
+      "site": 1,
+      "day": 2,
+      "time": 0.009999999999308784,
+      "v": 5,
+      "cash": 66751.95,
+      "earned": 0,
+      "expenses": 1248.05,
+      "shipments": [
+        {
+          "id": 901,
+          "status": "waiting_dock",
+          "priority": 2,
+          "dock": null
+        },
+        {
+          "id": 902,
+          "status": "waiting_dock",
+          "priority": 2,
+          "dock": "0,11"
+        },
+        {
+          "id": 903,
+          "status": "transit",
+          "priority": 1,
+          "dock": null
+        }
+      ],
+      "active": 1
+    }
+  },
+  "errors": [],
+  "parent_sha256": "e615b9d53a49e64b721a5ba8d41da5f4e5e713dbd8744edc34f956225959adca",
+  "release_sha256": "69d063eb6d582762e2429c12fee0e00bfdd025e22b5eaa168eea45020deab739"
+}
