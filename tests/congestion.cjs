@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync(process.argv[2],'utf8'),{window,document});
+const api=window.DocklineV360, t=api.createTracker();
+const a={id:'traffic:1:9',type:'traffic',blockerId:9,position:[1,2]},b={...a,id:'traffic:2:9'},s={id:'station:3,4',type:'station',position:[3,4],affected:3},idle={...s,id:'station:0,0',affected:0},yielding={id:'yield:2:3',type:'yield'};
+const sample=(now,rows=[a,b,s,idle,yielding],running=true,site=1)=>t.sample({site,now,running,rows});
+let v=sample(0);assert.equal(v.active,3);assert.equal(v.traffic,2);assert.equal(v.stations,1);assert.equal(v.ranked[0].affected,3);assert.equal(v.ranked[1].affected,2);
+v=sample(1000);assert.equal(v.ranked[0].seconds,1);
+v=sample(2000,undefined,false);assert.equal(v.ranked[0].seconds,1);
+v=sample(3000);assert.equal(v.ranked[0].seconds,1);
+v=sample(4000);assert.equal(v.ranked[0].seconds,2);
+v=sample(10000);assert.equal(v.ranked[0].seconds,0);
+v=sample(11000,[a]);assert.equal(v.active,1);assert.equal(v.peak,3);
+v=sample(12000,[a,a],true,2);assert.equal(v.active,1);assert.equal(v.peak,1);assert.equal(v.ranked[0].seconds,0);
+t.reset();v=sample(13000,[]);assert.equal(v.active,0);assert.equal(v.peak,0);
+console.log('PASS: verified cases, grouping, ranking, timing, pause, sampling gaps, clearing, site isolation and duplicate IDs');

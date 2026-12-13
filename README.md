@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.5.9 — Automated Build & Release Pipeline**
+**v3.6.0 — Warehouse Traffic & Congestion Intelligence**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -12,6 +12,8 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 - Verify: `python scripts/build.py --verify`
 - Syntax check: `python scripts/check_syntax.py` (requires Node.js).
 - Selection regression: `node tests/selection.cjs src/scripts/script_131.js`.
+- Congestion regression: `node tests/congestion.cjs src/scripts/script_132.js`.
+- In-game: open Traffic / stations for ranked verified bottlenecks, observed running-time duration and session peak. The summary uses native obstruction/station evidence; it does not change routing, jobs or save data.
 
 Python 3.11+ and Node.js 18+ are recommended for development. The game itself is a standalone HTML file.
 
@@ -31,7 +33,7 @@ Edit source blocks, rebuild the HTML, verify byte equality, check JavaScript syn
 
 ## Automated builds and releases
 
-GitHub Actions rebuilds the offline game, checks source equality and JavaScript syntax, and runs the selection regression on pull requests and main. Successful main builds synchronize `index.html` using a normal fast-forward push, then publish the HTML and SHA-256 checksum under a version tag. Releases are not overwritten; increment VERSION and the game title before changing released HTML. The selection module retains its own v3.5.8 API version. If publishing is blocked by repository permissions, download the validated workflow artifact or rebuild locally. The first run must succeed before the current generated game is considered synchronized.
+GitHub Actions rebuilds the offline game, checks source equality and JavaScript syntax, and runs the selection regression on pull requests and main. Successful main builds synchronize `index.html` using a normal fast-forward push, then publish the HTML and SHA-256 checksum under a version tag. Releases are not overwritten; increment VERSION and the game title before changing released HTML. The selection module retains its own v3.5.8 API version. If publishing is blocked by repository permissions, download the validated workflow artifact or rebuild locally. Each new run must succeed before the generated game is considered synchronized.
 
 ## Repository policy
 

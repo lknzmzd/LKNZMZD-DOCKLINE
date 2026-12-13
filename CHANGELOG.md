@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.0 — Warehouse Traffic & Congestion Intelligence
+
+- Add a ranked congestion summary inside the existing Traffic / stations list.
+- Group verified traffic holds by blocking agent and rank alongside confirmed station queues by affected count and observed duration.
+- Track session peak and observed running-time persistence; exclude pauses and sampling gaps, reset on site change/import/hidden tab.
+- Link ranked cases to the existing native inspector. No dispatch, routing or save-schema changes.
+- Add congestion regression to CI. Browser gameplay validation remains pending.
+
 ## 3.5.9 — Automated Build & Release Pipeline
 
 - Add GitHub Actions validation for main and pull requests.

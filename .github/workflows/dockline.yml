@@ -33,6 +33,7 @@ jobs:
           python scripts/build.py --verify
           python scripts/check_syntax.py
           node tests/selection.cjs src/scripts/script_131.js
+          node tests/congestion.cjs src/scripts/script_132.js
           python scripts/package_release.py
       - name: Report generated HTML drift
         run: |
@@ -92,5 +93,5 @@ jobs:
           if [ "$existing" = false ]; then
             gh release create "$tag" release-output/index.html release-output/SHA256SUMS.txt \
               --target "$(git rev-parse HEAD)" --title "Dockline $tag" \
-              --notes "Automated offline build. Source reconstruction, JavaScript syntax and mocked selection regression checks passed. Full browser gameplay testing is not included."
+              --notes "Automated offline build. Source reconstruction, JavaScript syntax and mocked selection and congestion regression checks passed. Full browser gameplay testing is not included."
           fi
