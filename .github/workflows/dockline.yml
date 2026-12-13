@@ -40,6 +40,7 @@ jobs:
           node tests/workforce_intelligence.cjs src/scripts/script_136.js
           node tests/digital_twin.cjs src/scripts/script_137.js
           node tests/inventory_intelligence.cjs src/scripts/script_138.js
+          node tests/resource_planning.cjs src/scripts/script_139.js
           python scripts/package_release.py
       - name: Report generated HTML drift
         run: |
@@ -99,5 +100,5 @@ jobs:
           if [ "$existing" = false ]; then
             gh release create "$tag" release-output/index.html release-output/SHA256SUMS.txt \
               --target "$(git rev-parse HEAD)" --title "Dockline $tag" \
-              --notes "Automated offline build. Source reconstruction, JavaScript syntax and mocked selection, congestion, routing, analytics, maintenance, workforce, digital twin and inventory regression checks passed. Full browser gameplay testing is not included."
+              --notes "Automated offline build. Source reconstruction, JavaScript syntax and mocked selection, congestion, routing, analytics, maintenance, workforce, digital twin, inventory and resource planning regression checks passed. Full browser gameplay testing is not included."
           fi

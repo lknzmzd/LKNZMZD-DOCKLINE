@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.6.6 — Advanced Inventory Intelligence**
+**v3.6.7 — Intelligent Warehouse Resource Planning**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -19,6 +19,8 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 - Workforce regression: `node tests/workforce_intelligence.cjs src/scripts/script_136.js`.
 - Digital twin regression: `node tests/digital_twin.cjs src/scripts/script_137.js`.
 - Inventory regression: `node tests/inventory_intelligence.cjs src/scripts/script_138.js`.
+- Resource planning regression: `node tests/resource_planning.cjs src/scripts/script_139.js`.
+- Resource planning: Tasks → Resource planning → Analyze now. Review prioritized capacity, accessibility, inventory, workforce, maintenance, queue and persistent traffic constraints with shortcuts to native controls. Findings are a manually refreshed site-specific snapshot, not an ROI or demand forecast. No automated purchases, hiring or dispatch changes.
 - Inventory intelligence: Storage → Inventory intelligence. Search SKU-level available, held, inbound and package units, review native base-rack capacity and individual offer shortfalls, and inspect data-quality flags. Held quantities represent carton contents rather than exact reservations; unknown cartons are excluded from SKU totals. No automatic purchases or inventory changes.
 - Digital twin: Tasks → Warehouse digital twin. Interactive native base-grid map with independent agent, maintenance and congestion layers, physical shelf carton counts and inventory flow totals. Select cells by pointer or coordinates, inspect native records and focus the main warehouse map. The twin is read-only and does not reconstruct upper floors or external truck positions.
 - Workforce intelligence: Workers → Workforce intelligence. Inspect roster coverage by game hour, current duty and readiness, verified job assignments, trained available employees and fatigue priorities. Roster gaps are advisory, not a demand forecast; recorded active share excludes untracked idle/training time. Native employee assignment, shift and purchase rules remain unchanged.

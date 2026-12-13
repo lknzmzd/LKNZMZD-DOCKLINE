@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync(process.argv[2],'utf8'),{window,document});
+const api=window.DocklineV367;
+const data={inventory:{slots:{total:20,assignable:10},issues:{duplicateIds:1,unknownCartons:2},rows:[{sku:'APP',maxOfferShortfall:5,inbound:4}]},workforce:{high:[{id:1}],roles:[{role:'worker',total:1,gapHours:[0,1]},{role:'packer',total:0,gapHours:[0]}]},maintenance:{counts:{failed:1},assets:[{status:'due'},{status:'due',plan:{}},{status:'due',job:{}}]},operations:{unclaimed:3},reach:{ready:0,noLift:5,noHandler:2,noPath:3},traffic:{ranked:[{caseId:'a',seconds:10,affected:2},{caseId:'b',seconds:9,affected:1}]},sorted:8,cash:100};
+const before=JSON.stringify(data),v=api.plan(data),ids=v.findings.map(f=>f.id);
+assert.equal(JSON.stringify(data),before);assert.equal(v.missing.length,0);assert.equal(v.cash,100);
+for(const id of ['quality','failed','route','lift','handler','fatigue','service','unidentified','offerGap','queue','traffic','roster:worker'])assert.ok(ids.includes(id),id);
+assert.ok(!ids.includes('capacityFull'));assert.ok(!ids.includes('roster:packer'));assert.equal(v.findings.find(f=>f.id==='service').count,1);assert.equal(v.findings.find(f=>f.id==='traffic').count,1);
+assert.ok(v.findings.every((f,i)=>i===0||f.priority>=v.findings[i-1].priority));
+const full=api.plan({...data,inventory:{slots:{total:20,assignable:0},issues:{},rows:[]}});assert.ok(full.findings.some(f=>f.id==='capacityFull'));assert.ok(!full.findings.some(f=>f.id==='lift'));
+const noDemand=api.plan({...data,sorted:0});assert.ok(!noDemand.findings.some(f=>['lift','handler','route','capacityFull'].includes(f.id)));
+const absent=api.plan({});assert.equal(absent.findings.length,0);assert.ok(absent.missing.includes('traffic'));assert.equal(absent.cash,null);
+const c={site:'1',sampledAt:1000,ranked:[]};assert.equal(api.freshTraffic(c,1,3500),c);assert.equal(api.freshTraffic(c,2,1100),null);assert.equal(api.freshTraffic(c,1,3501),null);assert.equal(api.freshTraffic(c,1,999),null);
+console.log('PASS: priority ordering, capacity vs access constraints, advisory demand, maintenance deduplication, stale traffic, unknown data and read-only state');

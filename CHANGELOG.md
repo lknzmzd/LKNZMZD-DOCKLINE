@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.7 — Intelligent Warehouse Resource Planning
+
+- Add a manually refreshed, selected-site resource planning panel in Tasks with five-language labels.
+- Prioritize inventory data problems, equipment faults, capacity gaps, native storage accessibility, fatigue, roster gaps, outstanding offer shortages and job queues.
+- Distinguish lack of storage capacity from missing lift/handler access or disconnected routes; only assess storage pressure when scanned cartons await assignment.
+- Reject stale or wrong-site congestion observations and highlight persistent holds; mark missing inputs explicitly.
+- Link to native controls without executing purchases, hiring, repairs or dispatch changes. No save-schema mutation.
+- Add isolated resource planning regression coverage to CI. Browser gameplay validation remains pending.
+
 ## 3.6.6 — Advanced Inventory Intelligence
 
 - Add a searchable inventory panel in Storage, with five-language labels.

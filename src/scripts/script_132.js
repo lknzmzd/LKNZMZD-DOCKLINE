@@ -40,7 +40,7 @@ ru:['Анализ заторов','Помехи движению','Конфли�
 };
 const engine=tracker();let latest=null;
 function reset(){engine.reset();latest=null;}
-function observe(site,running,rows,now=performance.now()){if(document.hidden)return null;latest=engine.sample({site,running,rows,now});return latest;}
+function observe(site,running,rows,now=performance.now()){if(document.hidden)return null;latest={...engine.sample({site,running,rows,now}),sampledAt:now};return latest;}
 function render(list){
  if(!latest||!list)return;
  const t=L[window.DocklineI18n?.getLanguage?.()]||L.en;
