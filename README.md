@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.6.3 — Equipment Failures & Preventive Maintenance**
+**v3.6.4 — Intelligent Workforce Management**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -16,6 +16,8 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 - Routing regression: `node tests/route_optimization.cjs src/scripts/script_133.js`.
 - Analytics regression: `node tests/operational_analytics.cjs src/scripts/script_134.js`.
 - Maintenance regression: `node tests/maintenance_intelligence.cjs src/scripts/script_135.js`.
+- Workforce regression: `node tests/workforce_intelligence.cjs src/scripts/script_136.js`.
+- Workforce intelligence: Workers → Workforce intelligence. Inspect roster coverage by game hour, current duty and readiness, verified job assignments, trained available employees and fatigue priorities. Roster gaps are advisory, not a demand forecast; recorded active share excludes untracked idle/training time. Native employee assignment, shift and purchase rules remain unchanged.
 - Maintenance intelligence: expand the panel immediately above Warehouse Equipment Reliability. Inspect installed equipment and robots, native wear and condition, incidents, technician jobs and preventive plans. Advisory robot thresholds are 65% (due) and 80% (watch). Missing records remain unknown. Downtime counters for different native systems are separate. Service requests require native confirmation; existing budgets, scheduling and repair rules remain authoritative.
 - In-game: Tasks → Operational analytics. Selected-site job custody, physical storage occupancy, AGV assignments, verified traffic and station contention, and observed assignment share. Company-wide shipped count and observed counter rate are separate; the native counter mixes cargo units and is not an order count. Sampling is session-only and excludes paused intervals and large gaps.
 - AGV routing: new job legs and native recovery paths prefer equally short routes with lower nearby robot traffic pressure. Native movement, reservations and give-way rules remain authoritative. No extra-length detours or save-schema changes.

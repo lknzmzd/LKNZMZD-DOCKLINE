@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.4 — Intelligent Workforce Management
+
+- Add a collapsible workforce intelligence panel in Workers, with five-language labels.
+- Show a 24-hour roster coverage matrix by human role, including enabled overtime, and highlight uncovered hours.
+- Report on-duty, ready, verified assigned and trained-ready staffing, recorded active/rest share, and fatigue priorities.
+- Distinguish stale/non-owned jobs, maintenance, breaks, training and other native availability restrictions. Provide map focus for fatigue cases.
+- Add isolated workforce regression tests to CI; native dispatch, staffing transactions and save schema remain unchanged. Browser gameplay validation remains pending.
+
 ## 3.6.3 — Equipment Failures & Preventive Maintenance
 
 - Consolidate existing equipment wear, robot condition, open incidents, technician jobs and preventive maintenance plans in a prioritized panel.

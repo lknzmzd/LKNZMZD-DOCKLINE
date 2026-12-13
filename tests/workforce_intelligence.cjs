@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync(process.argv[2],'utf8'),{window,document});
+const api=window.DocklineV364;
+assert.equal(api.scheduled({shift:'night'},0),true);assert.equal(api.scheduled({shift:'night'},6),false);
+assert.equal(api.duty({shift:'night',overtime:true},7),true);assert.equal(api.duty({shift:'night',overtime:true},8),false);
+assert.equal(api.duty({shift:'evening',overtime:true},23),true);assert.equal(api.duty({shift:'evening',overtime:true},0),false);
+assert.equal(api.scheduled({},13),true);
+const s={time:7*300,agents:[{id:1,kind:'worker',work:10,human:{shift:'morning',fatigue:90,activeSeconds:20,restSeconds:10}},{id:2,kind:'worker',human:{shift:'night',overtime:true,fatigue:70,skills:{handling:4}}},{id:3,kind:'picker',human:{shift:'flex',breakRemaining:2,fatigue:30}},{id:4,kind:'packer',human:{shift:'evening',fatigue:20}},{id:5,kind:'agv'},{id:6,kind:'worker',work:99,human:{shift:'morning',fatigue:40}},{id:7,kind:'picker',human:{shift:'flex',maintenance226:true}},{id:8,kind:'packer',human:{shift:'morning',fatigue:96}}],jobs:[{id:10,agentId:1}]};
+const before=JSON.stringify(s),v=api.snapshotState(s);
+assert.equal(JSON.stringify(s),before);assert.equal(v.total,7);assert.equal(v.on,6);assert.equal(v.ready,1);assert.equal(v.assigned,1);assert.equal(v.high.length,2);assert.equal(v.warn.length,1);
+assert.equal(v.roles[0].trainedReady,1);assert.equal(v.recordedActiveShare,2/3);
+assert.equal(v.coverage[7].worker,3);assert.equal(v.coverage[15].worker,0);
+assert.equal(v.people.find(p=>p.id===6).status,'busyOther');assert.equal(v.people.find(p=>p.id===7).status,'maintenance');assert.equal(v.people.find(p=>p.id===8).ready,false);
+assert.equal(api.snapshotState({agents:[],jobs:[]}).recordedActiveShare,null);
+console.log('PASS: roster boundaries, overtime, custody, fatigue, skills, availability, coverage and read-only state');
