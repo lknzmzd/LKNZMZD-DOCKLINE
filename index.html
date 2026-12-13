@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Dockline v3.6.7 — Intelligent Warehouse Resource Planning</title><meta content="#07121b" name="theme-color"/><style>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Dockline v3.6.8 — Warehouse Performance Benchmarking</title><meta content="#07121b" name="theme-color"/><style>
 
 :root{--bg:#07121b;--panel:#102331;--panel2:#142c3a;--stroke:#294554;--txt:#e6f3f3;--dim:#92aebb;--lime:#c9f682;--blue:#71d6eb;--amber:#ffc17a;--red:#ff8a89;--ok:#8ae7b7}
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{color:var(--txt);background:var(--bg);font:13px/1.4 Inter,system-ui,Arial,sans-serif}button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}h1,h2,h3,p{margin:0}button{border:1px solid var(--stroke);background:#1a3241;border-radius:9px;padding:9px 11px;font-weight:750}button:hover:not(:disabled){border-color:var(--lime)}button.primary{background:var(--lime);border-color:var(--lime);color:#1c3016}button.blue{background:#214756;border-color:#4c8192}button.selected{background:#c9f682;color:#14271c}button.small{font-size:11px;padding:6px 9px}button.warn{color:#ffd39e}button.bad{color:var(--red)}.eyebrow{color:var(--lime);font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:900}.muted,.hint{color:var(--dim)}.hint{font-size:11px}.logo{font-size:20px;font-weight:900;letter-spacing:-.9px}.logo b{color:var(--lime)}.header{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:#0d1d28;border-bottom:1px solid var(--stroke);gap:16px}.brand small{display:block;color:var(--dim);font-size:9px;letter-spacing:1.4px}.stats{display:flex;gap:18px;flex-wrap:wrap}.stat span{display:block;font-size:9px;color:var(--dim);letter-spacing:1.5px;font-weight:800}.stat strong{font-size:19px}.layout{display:grid;grid-template-columns:214px minmax(350px,1fr) 380px;height:calc(100vh - 74px);min-height:650px}.sidebar,.right{background:#0e202d;overflow:auto;border-right:1px solid var(--stroke);padding:13px}.right{border-right:0;border-left:1px solid var(--stroke)}.sidebar h2{font-size:18px;margin:6px 0}.sidebar .help{font-size:11px;color:var(--dim);margin:8px 0 14px}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tool{padding:10px 5px;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;background:#152b39}.tool .symbol{font-size:20px}.tool strong{font-size:11px}.tool small{font-size:10px;opacity:.72}.sub{margin-top:14px;background:#0c1b27;border:1px solid #25404e;border-radius:12px;padding:12px}.sub h3{font-size:13px;margin-bottom:9px}.sub .row{margin:6px 0}.mapcol{display:flex;flex-direction:column;min-width:0;overflow:hidden}.maphead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid var(--stroke);background:#112531;flex-wrap:wrap}.maphead h1{font-size:20px}.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.scene{position:relative;flex:1;min-height:370px;background:#122936;overflow:hidden;cursor:crosshair;touch-action:none}.scene canvas#floor{display:block;width:100%;height:100%}.badge-map{position:absolute;top:10px;left:10px;background:#0d2530de;border:1px solid #3c6268;padding:7px 10px;border-radius:9px;pointer-events:none;font-size:11px}.maphelp{position:absolute;bottom:10px;left:10px;background:#091c2bdc;padding:7px 9px;border-radius:7px;color:#b3ccd4;pointer-events:none;font-size:10px;max-width:70%}.scene .minimap{position:absolute;right:10px;bottom:12px;background:#0a1d29e8;border:1px solid #325061;border-radius:9px;width:160px;height:115px}.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:11px 14px;border-top:1px solid var(--stroke);background:#101f2b}.bar .grow{flex:1;min-width:120px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:sticky;top:-13px;background:#0e202d;padding:2px 0 10px;z-index:3}.tabs button{font-size:11px;padding:9px 3px}.tabs button.active{background:var(--lime);border-color:var(--lime);color:#132318}.pane{display:block}.pane.hidden{display:none}.panehead{margin:4px 0 13px}.panehead h2{font-size:20px}.panehead p{color:var(--dim);font-size:11px;margin-top:5px}.card{background:#142b39;border:1px solid #2a4755;border-radius:12px;padding:12px;margin-bottom:9px}.card h3{font-size:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.row.wrap{flex-wrap:wrap}.item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1px solid #26414c;padding:8px 0}.item:last-child{border-bottom:0}.subtext{font-size:11px;color:var(--dim);margin-top:3px}.chip{font-size:10px;font-weight:800;border-radius:999px;padding:3px 7px;background:#204352;color:var(--blue);white-space:nowrap}.chip.good{background:#204134;color:var(--ok)}.chip.warn{background:#413322;color:var(--amber)}.chip.bad{background:#48242a;color:var(--red)}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:9px 0}.flow>div{background:#14303a;border:1px solid #28515a;text-align:center;padding:7px 3px;font-size:9px;border-radius:7px;color:#b0c8ce}.flow b{display:block;font-size:14px;color:var(--lime)}.split{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #24404b}.split:last-child{border-bottom:0}.split strong{color:var(--txt)}.meter{height:7px;border-radius:999px;background:#1d3b47;overflow:hidden;margin-top:6px}.meter b{display:block;height:100%;background:var(--lime)}.address-list{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}.address-list button{padding:7px 2px;font-size:10px}.address-list .full{border-color:#6c4949;color:#ffb0ab}.address-list .tall{border-color:#56749d;color:#a8d8ff}.boxline{padding:9px 0;border-bottom:1px solid #2a4651}.boxline:last-child{border:0}.boxline.active{background:#1c3b41;border-radius:6px;padding:9px}.quick{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.note{color:#bed6de;background:#142e3a;border:1px solid #2c5058;border-radius:10px;padding:10px;margin-bottom:9px;font-size:11px}.note.warn{color:#ffdbac;background:#302718;border-color:#684b27}.event{padding:9px 0;border-bottom:1px solid #243c4b}.event strong{font-size:11px}.event p{font-size:11px;color:var(--dim);margin-top:4px}.feed{max-height:240px;overflow:auto}.toastbox{position:fixed;bottom:14px;right:14px;display:grid;gap:6px;z-index:30}.toast{background:#1e3c4a;padding:11px 14px;border:1px solid #6a94a2;border-radius:10px;max-width:340px;box-shadow:0 10px 24px #071017}.toast.bad{border-color:#c86666}.actions .small{padding:6px 8px}.foot{margin-top:14px;color:#7594a4;font-size:10px;line-height:1.65}.lineheight{line-height:1.6}
@@ -2823,7 +2823,7 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
 #dl357Chooser .dl357-foot{font-size:10px;color:#9fbbc0}
 @media(max-width:700px){#dl357Chooser{width:min(310px,calc(100% - 10px));max-height:min(300px,44%);padding:8px;gap:5px}#dl357Chooser .dl357-choice{min-height:48px}#dl357Chooser .dl357-list{gap:4px}}
 </style></head><body>
-<header class="header"><div class="brand"><div class="logo">DOCKLINE <b>WAREHOUSE</b></div><small>YOUR LOGISTICS COMPANY / V3.6.7</small></div><div class="stats"><div class="stat primary-stat"><span>DAY &amp; TIME</span><strong id="statDay">01 · 00:00</strong></div><div class="stat secondary-stat"><span>HOURLY WAGES</span><strong id="statPayroll">€75</strong></div><div class="stat primary-stat"><span>CASH BALANCE</span><strong id="statCash">€0</strong></div><div class="stat primary-stat"><span>BOXES ON RACKS</span><strong id="statStored">0</strong></div><div class="stat secondary-stat"><span>STORED ITEMS</span><strong id="statItems">0</strong></div><div class="stat primary-stat"><span>EMPTY / CAPACITY</span><strong id="statSlots" title="Physically empty / total permanent shelf spaces; many empty slots may be reserved">0 / 0</strong></div><div class="stat secondary-stat"><span>AGV / LIFT</span><strong id="statFleet">1 / 0</strong></div><div class="stat secondary-stat"><span>INBOUND BUFFER</span><strong id="statDocks">0/75</strong></div><div class="stat secondary-stat"><span>SHIPPED ITEMS</span><strong id="statShipped">0</strong></div></div><div class="header-right"><div aria-live="polite" class="operating-status" id="operationStatus" role="status">● Warehouse paused</div><button class="dl-header-button" id="dlCommandOpen" type="button">🏠 Company home</button><button aria-label="Open help and controls" class="help-button" id="openGuide" type="button">?  Help</button></div></header>
+<header class="header"><div class="brand"><div class="logo">DOCKLINE <b>WAREHOUSE</b></div><small>YOUR LOGISTICS COMPANY / V3.6.8</small></div><div class="stats"><div class="stat primary-stat"><span>DAY &amp; TIME</span><strong id="statDay">01 · 00:00</strong></div><div class="stat secondary-stat"><span>HOURLY WAGES</span><strong id="statPayroll">€75</strong></div><div class="stat primary-stat"><span>CASH BALANCE</span><strong id="statCash">€0</strong></div><div class="stat primary-stat"><span>BOXES ON RACKS</span><strong id="statStored">0</strong></div><div class="stat secondary-stat"><span>STORED ITEMS</span><strong id="statItems">0</strong></div><div class="stat primary-stat"><span>EMPTY / CAPACITY</span><strong id="statSlots" title="Physically empty / total permanent shelf spaces; many empty slots may be reserved">0 / 0</strong></div><div class="stat secondary-stat"><span>AGV / LIFT</span><strong id="statFleet">1 / 0</strong></div><div class="stat secondary-stat"><span>INBOUND BUFFER</span><strong id="statDocks">0/75</strong></div><div class="stat secondary-stat"><span>SHIPPED ITEMS</span><strong id="statShipped">0</strong></div></div><div class="header-right"><div aria-live="polite" class="operating-status" id="operationStatus" role="status">● Warehouse paused</div><button class="dl-header-button" id="dlCommandOpen" type="button">🏠 Company home</button><button aria-label="Open help and controls" class="help-button" id="openGuide" type="button">?  Help</button></div></header>
 <section class="dl-quickbar" aria-label="Beginner dashboard"><strong>YOUR NEXT STEP</strong><p>Start the simulation, receive products and deliver customer orders. All other systems are optional.</p><button id="dl257Open" type="button" class="dl-quiet">📦 Packing station</button><button id="dlQuickOpen" type="button">🏠 What should I do?</button><button id="dlGoNext" type="button" class="dl-quiet">Guide me →</button><button id="dlAssistantOpen" type="button" class="dl-quiet">🔧 Assistant</button><button id="dlTutorialOpen" type="button" class="dl-quiet">🎓 Tutorial</button><button id="dlModeQuick" type="button" class="dl-quiet">⚙ Advanced</button><small id="dlQuickStatus" aria-live="polite">Checking your company…</small></section><section class="dl240-hub" id="dl240Hub" aria-label="Warehouse hub"></section><section class="dla-wrap" id="dlAssistantWrap" aria-label="Smart warehouse assistant"><div id="dlAssistantBoard" aria-live="off"></div></section><section class="dlt-wrap" id="dlTutorialWrap" aria-label="Interactive beginner tutorial"><div id="dlTutorialPanel" aria-live="off"></div></section><section class="dlp-wrap" id="dlProgressionWrap" aria-label="Business profits and progression"><div id="dlProgressionBoard" aria-live="off"></div></section><section class="dlb-board" id="dlBeginnerBoard" aria-label="Beginner warehouse actions"><div id="dlBeginnerInner" aria-live="off"><p>Easy warehouse controls loading…</p></div></section><div class="layout"><aside class="sidebar" id="constructionPane"><div class="builder-title"><div class="eyebrow">BUILD &amp; DESIGN</div><h2>Construction tools</h2><button aria-label="Close construction tools" class="drawer-close" id="closeBuilder" type="button">✕ Close</button></div><details class="help-accordion"><summary>Where can I build?  ·  Rules</summary><p>Inbound and outbound docks MUST be built on exterior walls; trucks stay in the yard. Manage live. Industrial conveyors cost €2,800 per tile and can connect inbound → scale, picking → packing, and packing → outbound. A full dock rejects new trucks until 25 spaces are free. Forklifts unload up to 10 cartons per trip ONLY onto dedicated conveyor drop-off points (€4,800). If that drop-off is connected to a scale, the full batch can ride the conveyor together. Workers unload and load outbound one carton per action; forklifts cannot load outbound.</p></details><div class="tool-filters"><label for="toolSearch">Find a tool</label><input aria-label="Filter construction tools" autocomplete="off" id="toolSearch" placeholder="Search racks, conveyors, docks…" type="search"/></div><div class="sub interior-editor"><h3>🏗️ Interior editor · v6.51</h3><div id="interiorEditor"></div></div><div class="tools" id="tools"></div><div class="sub"><h3>Selected tile &amp; rack details</h3><div class="hint" id="selectionPanel">Select a rack on the map to inspect it.</div></div><div class="sub"><h3>New expansion</h3><p class="hint">Buy separate land on the World Map; your original warehouse stays in operation.</p><button class="primary small" type="button" id="worldOpenSide">Open World Map</button></div><div class="sub"><h3>Real estate &amp; facility construction · v6.17</h3><div id="facilityControls" class="facility-controls"></div></div><div class="sub"><h3>Warehouse footprint</h3><p class="hint" id="sizeText"></p><div class="quick"><button class="small" id="expand">+ Warehouse land</button></div><details class="help-accordion camera-accordion"><summary>Camera &amp; map controls</summary><div class="quick"><button class="small" id="fit">Fit map</button><button class="small" id="plus">Zoom +</button><button class="small" id="minus">Zoom −</button><button class="small" id="findAgv">Find AGV</button><button class="small" id="findTruck">Find Truck</button><button class="small" id="view">Top / 3D</button></div></details></div><div class="foot">Tip: Inspect = select or drag to pan. Mouse wheel = zoom. Shift + drag = pan with any tool. Right-click drag = pan.</div></aside>
 <main class="mapcol"><div class="maphead"><button aria-controls="constructionPane" aria-expanded="true" class="builder-toggle" id="builderToggle" type="button">☷  Build tools</button><div><div class="eyebrow">Live warehouse floor · multi-site</div><h1 id="currentSiteName">HQ warehouse</h1><label class="site-switch-label" for="siteSelect">Active warehouse</label><select id="siteSelect" class="site-switch" aria-label="Choose active warehouse"><option value="1">01 · HQ</option></select><p class="hint">Live simulation · inspect stations, follow vehicles, build or expand while work continues.</p></div><div class="actions"><button type="button" id="dlVisualToggle" class="dl-visual-button" aria-pressed="true">🎨 Colorful view</button><button type="button" id="dlDecorToggle" class="dl-visual-button" aria-pressed="true" title="Toggle warehouse decorations">✦ Decorations on</button><button type="button" id="dlRackTheme" class="dl-visual-button" title="Change rack color without changing game mechanics">▤ Gold racks</button><button type="button" id="dlRoofToggle" class="dl-visual-button" aria-pressed="true" title="Cycle cutaway roof mode">🏗 Roof: auto</button><button type="button" id="dlFlowToggle" class="dl-visual-button" aria-pressed="true" title="Toggle live flow overlay">📈 Flow: on</button><button class="contract-open-button" type="button" id="contractsOpen">📋 Contracts</button><button id="marketOpen" class="world-open-button" type="button" aria-label="Open supermarket" title="Open supermarket">🛒</button><button class="fleet-open-button" type="button" id="fleetOpen">🚚 Fleet</button><button class="world-open-button" type="button" id="worldOpen">🌍 World map · Land &amp; City</button><span class="chip" id="network">● AGV STATUS</span><span class="chip" id="liftBadge">● LIFT STATUS</span><span class="chip" id="rackStatus">● HEIGHT</span></div></div><nav class="dl205-easy-actions" id="dl205EasyActions" aria-label="Beginner warehouse controls"><span id="dl205EasyTitle">YOUR WAREHOUSE</span><button id="dl205QuickRun" type="button">▶ Start</button><button id="dl205QuickReceive" type="button">🚚 Receive</button><button id="dl205QuickOrders" type="button">📦 Orders</button><button id="dl205QuickPlan" type="button">🏗 Build & ROI</button><button id="dl205QuickMore" type="button">⚙ More options</button><span id="dl205EasyHelp">Start → Receive → Store → Ship</span></nav><div class="health-row"><div aria-live="polite" class="health-pill" id="healthSummary" role="status">Warehouse ready</div><button class="quick-link" id="jumpTasks" type="button">Inspect bottlenecks</button></div><section class="dl202-advisor" id="dl202Advisor" aria-label="Smart recommendations" data-expanded="false"><div class="dl202-top"><div><span class="dl202-kicker" id="dl202Kicker">💡 LIVE OPERATIONS ADVISOR</span><strong id="dl202Headline">Checking station workloads…</strong></div><button type="button" id="dl202Expand" aria-expanded="false" aria-controls="dl202Cards">Show recommendations</button></div><p class="dl202-note" id="dl202Summary">Advice uses actual station queues and worker assignments. Nothing is purchased automatically.</p><div id="dl202Cards" class="dl202-cards" hidden></div><p id="dl202Message" class="dl202-message" role="status" aria-live="polite"></p></section><section class="dl203-layout" id="dl203Layout" aria-label="Intelligent warehouse layout assistant"><div class="dl203-top"><div><span id="dl203Tag" class="dl203-tag">🏗 BUILDING ASSISTANT</span><strong id="dl203Headline">Where should I build next?</strong></div><button type="button" id="dl203Expand" aria-controls="dl203Panel" aria-expanded="false">Show suggestions</button></div><p id="dl203Intro" class="dl203-intro">Check suggested locations and construction costs before spending money.</p><div id="dl203Panel" hidden><div class="dl203-toolbar"><select id="dl203Tool" aria-label="Equipment to plan"><option value="pack">Packing station</option><option value="pick">Picking station</option><option value="sort">Weighing station</option><option value="conveyor">Conveyor</option><option value="rack">Rack</option></select><button id="dl203Refresh" type="button">Refresh locations</button></div><div class="dl203-info"><span id="dl203Cost"></span><span id="dl203Safe"></span></div><p class="dl203-intro" id="dl203Hint"></p><div id="dl203Choices" class="dl203-choices" aria-live="polite"></div><div class="dl203-footer"><span id="dl203Message" role="status" aria-live="polite"></span><button id="dl203Dismiss" type="button">Clear preview</button></div></div></section><section class="dl207-wizard" id="dl207Wizard" aria-label="Multi-floor setup wizard"><div class="dl207-head"><strong id="dl207Title">🏗 ONE-CLICK UPPER FLOOR</strong><button id="dl207Open" type="button" aria-expanded="false">Plan floor budget</button></div><div id="dl207Body" hidden><p id="dl207Intro">Preview stairs, storage and freight routes before spending.</p><section class="dl208-budget" id="dl208Budget" aria-label="Budget-aware warehouse expansion planner">
  <div class="dl208-top"><strong id="dl208Heading">💶 Expansion budget & next steps</strong><label class="dl208-reserve"><span id="dl208ReserveLabel">Keep for operations</span><input id="dl208Reserve" type="number" min="0" max="1000000" step="1000" value="20000" inputmode="numeric"/></label></div>
@@ -3303,6 +3303,7 @@ function dockActionDone(j,role){
    }
   }
   qc268DockCommitted(j,role,batch);
+  window.DocklineV368?.event?.(activeSiteId,state,'inbound',{cartons:batch.length});
   j.processed=(j.processed||0)+batch.length;j.agentId=null;j.activeRole=null;j.dropPoint=null;j.dropReserved=0;
   if(v)v.load=Math.max(0,(v.load||0)-batch.length);
   log('Truck unloading',`${role==='forklift'?'Forklift to conveyor drop-off':'Worker to inbound buffer'} moved ${batch.length} carton(s) at ${rackName(d.dock)}${isFork&&dest?' via '+rackName(dest):''}; ${deliveryBoxes(d).filter(b=>b.status==='truck').length} still aboard.${isFork&&dest&&batch.length?` Conveyor batch released toward scale.`:''}`);
@@ -3314,10 +3315,12 @@ function dockActionDone(j,role){
   if(role==='forklift')return false; // Outbound operation is explicitly human-only.
   const batch=state.boxes.filter(b=>b.orderId===o.id&&b.status==='atOutbound'&&!cargoQualityHeld259(b)&&!qc2610Quarantined(b)).slice(0,1);
   if(!batch.length)return false;
+  const dl368ShippedBefore=o.shipped;
   for(const b of batch){qc267Trace(b,'loaded',{stage:'outbound',role:'worker',from:'atOutbound',to:'shipped'});b.status='shipped';const items=o.itemPicking?(b.qty||1):1;o.shipped+=items;
    if(!o.crossPackSiteId)state.shipped+=items;
   }
   qc268DockCommitted(j,role,batch);
+  window.DocklineV368?.event?.(activeSiteId,state,'outbound',{loads:batch.length,units:o.shipped-dl368ShippedBefore,itemPicking:!!o.itemPicking,transfer:!!o.crossPackSiteId,completed:dl368ShippedBefore<o.qty&&o.shipped>=o.qty,acceptedAt:o.acceptedAt});
   j.agentId=null;if(v)v.load=(v.load||0)+batch.length;
   log('Outbound truck loading',`Worker loaded ${batch.length} package(s) for order #${o.id} · ${o.shipped}/${o.qty}.`);
   if(o.shipped>=o.qty){
@@ -6554,6 +6557,7 @@ function finishLeg(a){
   if(finished===(j.flow===2?1:0)){b.scaleBuffered=false;b.status='cached';log('Transfer cache loaded',`#${b.id} ${b.gross} kg arrived at rack ${rackName(b.target.rack)}-C01 by ${role==='agv'?'small AGV':'warehouse handler'}.`);}
   else if(finished===(j.flow===2?2:1)){
    b.location=b.target;b.target=null;b.cacheRack=null;b.status='stored';b.scaleBuffered=false;
+   window.DocklineV368?.event?.(activeSiteId,state,'putaway',{cartons:1});
    log('Box stored',`#${b.id} → ${addr(b.location)} (${role==='lift'?'big lift':'worker'}, ${b.gross} kg).`);
    const d=state.deliveries.find(x=>x.id===b.deliveryId);
    if(d&&!d.paid&&deliveryBoxes(d).every(x=>['stored','reserved','retrieving','lowered','atPick','atPack','packing','shipped'].includes(x.status))){
@@ -6654,7 +6658,7 @@ function agvTileOccupied(a,target){return !!robotOccupier(a,target);}
 function trafficGoal(a){return a.phase==='toStart'?a.from:a.to;}
 // Prefer equal-length low-pressure routes; native traversability and reservations remain authoritative.
 function trafficAwarePath(a,r,blocked=null){
- if(!r||a.kind!=='agv'||!window.DocklineV361)return r;
+ if(!r||a.kind!=='agv'||!window.DocklineV361||window.DocklineV368?.allowOptimizedRouting?.(activeSiteId,state)===false)return r;
  try{return window.DocklineV361.choose({baseline:r,width:state.w,height:state.h,weights:window.DocklineV361.pressure(state.agents,a),passable:p=>inside(...p)&&(!blocked||!blocked.has(K(...p)))&&traversable(tile(...p),a.kind,...p)});}catch(_){return r;}
 }
 function trafficAlternative(a){
@@ -6929,6 +6933,7 @@ function settlePayroll(){
 function simulate(dt){
  if(!state.running)return;
  dt=Math.min(dt,.15);
+ window.DocklineV368?.before?.(activeSiteId,state,gameTimeAbsolute(),dt,storageSummary);
  dl332ReleaseStaleFlags();
  dl330ApplyCrew();
  const oldHour=Math.floor((state.time+1e-6)/HOUR);
@@ -6962,6 +6967,7 @@ function simulate(dt){
   log('Hourly payroll settled',`${headcount} employees · ${MONEY(staffExpenseRate())} / game hour including grade, overtime and supervisors.`);
  }
  if(state.time>=SHIFT)endDay();
+ window.DocklineV368?.after?.(activeSiteId,state,gameTimeAbsolute());
 }
 function dailyCost(){let kinds=agentKinds();return 320+kinds.agvs*145+kinds.lifts*360+kinds.packbots*260+state.agents.filter(a=>a.kind==='forklift').length*190+state.agents.filter(a=>a.kind==='packMachine').length*140+state.agents.filter(a=>a.kind==='pickArm').length*90+Object.keys(state.racks).length*12;}
 function endDay(){state.time=Math.max(0,state.time-SHIFT);let cost=dailyCost();state.cash-=cost;state.expenses+=cost;window.DocklineFinance?.tagExpense(cost,activeSiteId,'warehouse.facility','Daily warehouse facility overhead');for(const o of state.orders){if(o.deadlineVersion!==1&&o.shipped<o.qty&&o.due<state.day&&!o.late){o.late=true;state.failed++;const penalty=Math.round(o.fee*.07);state.cash-=penalty;state.expenses+=penalty;window.DocklineFinance?.tagExpense?.(penalty,activeSiteId,'warehouse.late_penalty','One-time overdue order penalty');state.rep=cap(state.rep-2,0,100);log('Outbound late','Order #'+o.id+' ('+offerLines(o).length+' product lines) is late; contract remains active.');}}
@@ -28803,7 +28809,7 @@ function init(){if($('dl348Toolbar'))return;const host=document.querySelector('.
  if($('dl206Toggle')?.getAttribute('aria-expanded')==='true')$('dl206Toggle').click();
  // First launch goes straight to playable operations. Cinematic is available in More.
  if($('docklineIntro')&&!$('docklineIntro').classList.contains('closing'))$('skipIntro')?.click();
- document.title='Dockline v3.6.7 — Intelligent Warehouse Resource Planning';
+ document.title='Dockline v3.6.8 — Warehouse Performance Benchmarking';
  labels();window.addEventListener('dockline:languagechanged',labels);
  setInterval(()=>{if(!document.hidden){if(locale()!==langOld)labels();syncRun();}},1800);
  recalc();}
@@ -28975,7 +28981,7 @@ function init(){const scene=$('scene'),floor=$('floor');if(!scene||!floor||!QA()
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.body.classList.contains('dl348-ops-open')&&!document.body.classList.contains('dl348-build-open')&&$('dl348Insights')?.hidden){clear();}});
  floor.addEventListener('pointerenter',()=>{floor.style.cursor=status()?.tool==='inspect'?'crosshair':'';});
  document.addEventListener('dockline:languagechanged',()=>{hint.textContent=t('hint');drawPanel(true);});
- document.title='Dockline v3.6.7 — Intelligent Warehouse Resource Planning';
+ document.title='Dockline v3.6.8 — Warehouse Performance Benchmarking';
  requestAnimationFrame(frame);
 }
 window.DocklineV349={version:'3.4.9',tap:tapped,select:(type,id)=>select({type,id,site:currentSite()}),close:clear,current:()=>selected?{...selected}:null,route:()=>selected?routeOf(selected,entity(selected)):[],candidates:screenCandidates,project,entityWorld,showPanel:drawPanel,follow:()=>selected&&nativeSelect(selected,true),get lastError(){return this._lastError;},set lastError(v){this._lastError=v;}};
@@ -30606,6 +30612,162 @@ function init(){
  setInterval(()=>{if(root.open&&latest){const q=window.DocklineQA;if(String(q?.currentSiteId?.())!==latest.site||q?.state?.()!==identity||q?.gameTimeAbsolute?.()<latest.clock)render();}},1000);
 }
 window.DocklineV367={version:'3.6.7',plan,freshTraffic,snapshot:()=>latest?JSON.parse(JSON.stringify(latest)):null};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script><script id="dockline-v368-benchmark">/* Dockline 3.6.8 — fixed game-time observation windows, native event telemetry. */
+(()=>{'use strict';
+const HOUR=300,SAMPLE=5,VERSION='3.6.8',HUMANS=new Set(['worker','picker','packer']);
+const finite=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
+const count=n=>Number.isSafeInteger(n)&&n>=0;
+const ratio=(a,b)=>b>0?a/b:null;
+function fingerprint(data){let h=2166136261;for(let i=0;i<data.length;i++){h^=data.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0');}
+function config(s){
+ const racks=Object.entries(s.racks||{}).sort(([a],[b])=>a.localeCompare(b)).map(([k,r])=>[k,r.levels]);
+ const agents=(s.agents||[]).map(a=>[String(a.id),a.kind,a.stationKey??null,a.homeDock??null,a.human?.shift??null,a.human?.overtime??false,a.human?.focus??null,a.human?.skills??null]).sort((a,b)=>a[0].localeCompare(b[0]));
+ const data=JSON.stringify([s.w,s.h,s.grid,racks,agents,s.robotTarget,s.putawayMode,s.automation?.mode,s.automation?.enabled]);
+ return fingerprint(data);
+}
+function sample(s,storage,maintenance){
+ const jobs=s.jobs||[],agents=s.agents||[],byId=new Map(jobs.map(j=>[String(j.id),j])),owned=new Set();
+ const assigned=a=>{const j=a.work==null?null:byId.get(String(a.work));return !!j&&j.agentId!=null&&String(j.agentId)===String(a.id);};
+ for(const a of agents)if(assigned(a))owned.add(String(a.work));
+ const agvs=agents.filter(a=>a.kind==='agv'),humans=agents.filter(a=>HUMANS.has(a.kind));
+ const m=maintenance?.counts,known=m&&['failed','repairing','due','watch','healthy'].every(k=>count(m[k]))?m.failed+m.repairing+m.due+m.watch+m.healthy:null;
+ return {jobs:jobs.length,unclaimed:jobs.filter(j=>!owned.has(String(j.id))&&j.conveyorActive!==true&&j.beltActive!==true).length,agvs:agvs.length,assignedAgvs:agvs.filter(assigned).length,agvWaiting:agvs.filter(a=>finite(a.trafficWait)&&a.trafficWait>0).length,humans:humans.length,assignedHumans:humans.filter(assigned).length,knownAssets:known,unavailableAssets:known==null?null:m.failed+m.repairing,slots:finite(storage?.total)&&finite(storage?.occupied)&&storage.occupied<=storage.total?storage.total:null,occupied:finite(storage?.total)&&finite(storage?.occupied)&&storage.occupied<=storage.total?storage.occupied:null};
+}
+const metricKeys=['jobs','unclaimed','agvs','assignedAgvs','agvWaiting','humans','assignedHumans','knownAssets','unavailableAssets','slots','occupied'];
+function createRecorder({collect=sample}={}){
+ let run=null,identity=null,tick=null,held=null,nextSample=0;
+ function active(){return !!run&&['warmup','measuring'].includes(run.status);}
+ function invalidate(reason){if(active()){run.status='invalid';run.reason=reason;}tick=null;}
+ function start({site,state,clock,hours,warmupHours=0,label='',replication='',routing='optimized'}){
+  if(active()||!state||!finite(clock)||!finite(hours)||hours*HOUR<1||hours>24||!finite(warmupHours)||warmupHours>24||!['optimized','native'].includes(routing))return false;
+  identity=state;tick=null;held=null;nextSample=0;
+  run={schema:1,version:VERSION,routing,site:String(site),label:String(label).slice(0,100),replication:String(replication).slice(0,100),status:warmupHours>0?'warmup':'measuring',reason:null,initialClock:clock,initialSeed:state.seed??null,maintenanceSeed:state.maintenance?.seed??null,initialScenario:fingerprint(JSON.stringify(state)),initialConfig:config(state),endConfig:null,measureConfig:null,requestedHours:hours,warmupHours,startClock:warmupHours>0?null:clock,endClock:null,expectedClock:clock,elapsed:0,samples:0,counts:{inboundCartons:0,basePutawayCartons:0,outboundLoads:0,transferLoads:0,customerItemUnits:0,customerLegacyCartons:0,customerOrdersLoaded:0,cycleOrders:0,cycleSeconds:0},integrals:Object.fromEntries(metricKeys.map(k=>[k,0])),coverage:Object.fromEntries(metricKeys.map(k=>[k,0]))};
+  if(run.status==='measuring')run.measureConfig=run.initialConfig;
+  return true;
+ }
+ function before(site,s,clock,dt,read){
+  if(!active()||String(site)!==run.site)return false;
+  if(s!==identity||tick||!finite(clock)||!finite(dt)||dt<=0||dt>.150001||Math.abs(clock-run.expectedClock)>1e-4){invalidate('clock-or-state-discontinuity');return false;}
+  if(run.status==='warmup'&&clock-run.initialClock+1e-7>=run.warmupHours*HOUR){run.status='measuring';run.startClock=clock;run.measureConfig=config(s);}
+  const measuring=run.status==='measuring';
+  if(measuring&&(!held||clock>=nextSample-1e-7)){
+   const data=read?.()||{};held=collect(s,data.storage,data.maintenance);
+   nextSample=clock+SAMPLE;run.samples++;
+  }
+  tick={clock,dt,measuring};return true;
+ }
+ function event(site,s,type,payload={}){
+  if(!active()||String(site)!==run.site)return;
+  if(s!==identity||!tick){invalidate('out-of-tick-cargo-event');return;}
+  if(!tick.measuring)return;
+  const c=run.counts;
+  if(type==='inbound'||type==='putaway'){
+   if(!count(payload.cartons)){invalidate('invalid-event-count');return;}
+   c[type==='inbound'?'inboundCartons':'basePutawayCartons']+=payload.cartons;return;
+  }
+  if(type!=='outbound'||!count(payload.loads)||!count(payload.units)){invalidate('invalid-event-count');return;}
+  c.outboundLoads+=payload.loads;
+  if(payload.transfer){c.transferLoads+=payload.loads;return;}
+  c[payload.itemPicking?'customerItemUnits':'customerLegacyCartons']+=payload.units;
+  if(payload.completed){
+   c.customerOrdersLoaded++;
+   if(finite(payload.acceptedAt)&&payload.acceptedAt>=run.startClock&&payload.acceptedAt<=tick.clock){
+    c.cycleOrders++;c.cycleSeconds+=tick.clock-payload.acceptedAt;
+   }
+  }
+ }
+ function after(site,s,clock){
+  if(!active()||String(site)!==run.site)return;
+  if(s!==identity||!tick||!finite(clock)||Math.abs(clock-tick.clock-tick.dt)>1e-4){invalidate('clock-or-state-discontinuity');return;}
+  if(tick.measuring){
+   const dt=clock-tick.clock;run.elapsed+=dt;
+   for(const k of metricKeys)if(finite(held?.[k])){run.integrals[k]+=held[k]*dt;run.coverage[k]+=dt;}
+  }
+  run.expectedClock=clock;tick=null;
+  if(run.status==='measuring'&&run.elapsed+1e-7>=run.requestedHours*HOUR){
+   run.status='complete';run.endClock=clock;run.endConfig=config(s);return true;
+  }
+ }
+ function report(){
+  if(!run)return null;
+  const r=JSON.parse(JSON.stringify(run)),a=r.integrals,c=r.counts,h=r.elapsed/HOUR;
+  const complete=k=>r.elapsed>0&&Math.abs(r.coverage[k]-r.elapsed)<1e-4;
+  const mean=k=>complete(k)?ratio(a[k],r.elapsed):null;
+  const share=(n,d)=>complete(n)&&complete(d)?ratio(a[n],a[d]):null;
+  r.measuredHours=h;r.configEndpointMatch=r.endConfig==null?null:r.initialConfig===r.measureConfig&&r.measureConfig===r.endConfig;
+  r.metrics={inboundCartonsPerHour:ratio(c.inboundCartons,h),basePutawayCartonsPerHour:ratio(c.basePutawayCartons,h),outboundLoadsPerHour:ratio(c.outboundLoads,h),customerItemsPerHour:ratio(c.customerItemUnits,h),customerLegacyCartonsPerHour:ratio(c.customerLegacyCartons,h),customerOrdersLoadedPerHour:ratio(c.customerOrdersLoaded,h),meanLoadedOrderCycleHours:ratio(c.cycleSeconds,c.cycleOrders*HOUR),meanJobs:mean('jobs'),meanUnclaimedJobs:mean('unclaimed'),agvAssignmentShare:share('assignedAgvs','agvs'),agvTrafficWaitShare:share('agvWaiting','agvs'),humanAssignmentShare:share('assignedHumans','humans'),knownAssetUnavailableShare:share('unavailableAssets','knownAssets'),baseSlotOccupancyShare:share('occupied','slots')};
+  return r;
+ }
+ return {start,before,event,after,report,active,invalidate,allowOptimizedRouting:(site,s)=>!(active()&&String(site)===run.site&&s===identity&&run.routing==='native'),cancel:()=>invalidate('cancelled')};
+}
+function comparable(a,b){return !!a&&!!b&&a.status==='complete'&&b.status==='complete'&&a.schema===b.schema&&a.site===b.site&&a.requestedHours===b.requestedHours&&a.warmupHours===b.warmupHours&&Math.abs(a.elapsed-b.elapsed)<=.15001;}
+function compare(a,b){
+ if(!comparable(a,b))return null;
+ return Object.fromEntries(Object.keys(b.metrics).map(k=>[k,finite(a.metrics[k])&&finite(b.metrics[k])?b.metrics[k]-a.metrics[k]:null]));
+}
+const labels={inboundCartonsPerHour:'Inbound cartons unloaded / game h',basePutawayCartonsPerHour:'Base-rack putaway cartons / game h',outboundLoadsPerHour:'Outbound packages/cartons loaded / game h',customerItemsPerHour:'Non-transfer item-order units loaded / game h',customerLegacyCartonsPerHour:'Non-transfer legacy carton units / game h',customerOrdersLoadedPerHour:'Non-transfer orders fully loaded / game h',meanLoadedOrderCycleHours:'Mean accepted-to-loaded cycle (game h)',meanJobs:'Mean open jobs',meanUnclaimedJobs:'Mean unclaimed jobs',agvAssignmentShare:'AGV assignment share',agvTrafficWaitShare:'AGV native traffic-wait share',humanAssignmentShare:'Human assignment share',knownAssetUnavailableShare:'Known asset unavailable share',baseSlotOccupancyShare:'Base-rack slot occupancy'};
+const recorder=createRecorder();const history=[];let root,body,button,cancel,exportButton,duration,warmup,label,replication,routing,baseline,last='',stateRef=null;
+const el=(tag,val)=>{const n=document.createElement(tag);if(val!=null)n.textContent=String(val);return n;};
+function protect(fn){try{return fn();}catch(_){recorder.invalidate('telemetry-error');return false;}}
+function before(site,s,clock,dt,readStorage){return protect(()=>recorder.before(site,s,clock,dt,()=>({storage:readStorage?.(),maintenance:window.DocklineV363?.snapshotState?.(s)})));}
+function event(site,s,type,payload){return protect(()=>recorder.event(site,s,type,payload));}
+function after(site,s,clock){if(!recorder.active())return;return protect(()=>{if(recorder.after(site,s,clock)){history.push(recorder.report());if(history.length>20){history.shift();if(baseline)baseline.value='';}if(baseline)baseline.replaceChildren(new Option('No baseline',''));last='';}});}
+function start(opts){
+ const q=window.DocklineQA,s=q?.state?.();if(!s)return false;
+ const ok=recorder.start({...opts,site:q.currentSiteId(),state:s,clock:q.gameTimeAbsolute()});
+ if(ok){stateRef=s;last='';render();}return ok;
+}
+function checkIdentity(){
+ if(!recorder.active())return;
+ const q=window.DocklineQA,r=recorder.report();
+ if(String(q?.currentSiteId?.())!==r.site||q?.state?.()!==stateRef||Math.abs(q.gameTimeAbsolute()-r.expectedClock)>1e-4)recorder.invalidate('warehouse-or-save-changed');
+}
+function download(){
+ const r=recorder.report();if(!r||r.status!=='complete')return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify({report:r,history},null,2)],{type:'application/json'}));
+ const a=el('a');a.href=url;a.download='Dockline-benchmark-'+r.site+'-'+r.initialClock.toFixed(0)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function format(k,v){if(v==null)return '—';return k.endsWith('Share')?(v*100).toFixed(2)+'%':v.toFixed(2);}
+function render(){
+ if(!root)return;
+ checkIdentity();const r=recorder.report(),active=recorder.active();
+ button.disabled=active;cancel.disabled=!active;exportButton.disabled=r?.status!=='complete';
+ for(const c of [duration,warmup,label,replication,routing])c.disabled=active;
+ if(!root.open)return;
+ const sig=JSON.stringify([r,history.length,baseline.value]);if(sig===last)return;last=sig;
+ body.replaceChildren();
+ if(!r){body.append(el('p','Choose an observation window, start the benchmark, then run the native simulation.'));return;}
+ body.append(el('p',r.status.toUpperCase()+' · '+r.routing+' routing · site '+r.site+' · '+r.measuredHours.toFixed(3)+' / '+r.requestedHours+' game h · '+r.samples+' state samples'+(r.reason?' · '+r.reason:'')));
+ if(r.status==='warmup')body.append(el('p','Warm-up: '+((r.expectedClock-r.initialClock)/HOUR).toFixed(3)+' / '+r.warmupHours+' game h'));
+ if(r.status==='complete')body.append(el('p','Configuration fingerprints at window endpoints: '+(r.configEndpointMatch?'match (not proof of no intervening changes)':'changed')+' · seed '+(r.initialSeed??'unknown')));
+ const selected=history[Number(baseline.value)],delta=selected&&baseline.value!==''?compare(selected,r):null;
+ const dl=el('dl');dl.style.cssText='display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px';
+ for(const [k,v] of Object.entries(r.metrics)){const d=el('dd',format(k,v)+(delta&&delta[k]!=null?' (Δ '+format(k,delta[k])+')':''));d.style.cssText='margin:0;text-align:right;font-weight:700';dl.append(el('dt',labels[k]),d);}
+ body.append(dl,el('small','Cycle sample: '+r.counts.cycleOrders+' completed orders accepted inside this window. Transfer loads: '+r.counts.transferLoads+'. Counts are native physical events; shares use 5 simulated-second left-held samples. No delivery, steady-state, ROI or causality claim. Native baseline disables only the v3.6.1 tie-break while this site benchmark runs.'));
+ if(selected&&baseline.value!==''&&!delta)body.append(el('p','Baseline comparison unavailable: complete runs must share site, requested duration and warm-up.'));
+ if(baseline.options.length!==history.length+1){const chosen=baseline.value;baseline.replaceChildren(new Option('No baseline',''));history.forEach((v,i)=>baseline.append(new Option((v.label||'Run '+(i+1))+' · '+v.replication+' · site '+v.site+' · '+v.requestedHours+'h',String(i))));baseline.value=[...baseline.options].some(o=>o.value===chosen)?chosen:'';}
+}
+function init(){
+ const pane=document.getElementById('tasksPane');if(!pane||document.getElementById('dl368Benchmark'))return;
+ root=el('details');root.id='dl368Benchmark';root.className='dl222-box';const summary=el('summary','Performance benchmarking');summary.style.cursor='pointer';
+ const controls=el('div');controls.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0';
+ const select=(title,opts)=>{const l=el('label',title+' '),s=el('select');for(const [v,n] of opts)s.append(new Option(n,v));l.append(s);controls.append(l);return s;};
+ duration=select('Measurement',[['0.25','15 game min'],['1','1 game h'],['4','4 game h'],['8','8 game h']]);duration.value='1';
+ warmup=select('Warm-up',[['0','None'],['0.25','15 game min'],['1','1 game h'],['2','2 game h']]);
+ label=el('input');label.placeholder='Scenario label';label.setAttribute('aria-label','Scenario label');label.maxLength=100;
+ replication=el('input');replication.placeholder='Replication ID';replication.setAttribute('aria-label','Replication ID');replication.maxLength=100;
+ routing=select('AGV routing',[['optimized','Current congestion-aware'],['native','Native shortest path (A/B baseline)']]);controls.append(label,replication);
+ button=el('button','Start benchmark');button.type='button';button.onclick=()=>start({hours:Number(duration.value),warmupHours:Number(warmup.value),label:label.value,replication:replication.value,routing:routing.value});
+ cancel=el('button','Cancel');cancel.type='button';cancel.onclick=()=>{recorder.cancel();render();};
+ exportButton=el('button','Export JSON');exportButton.type='button';exportButton.onclick=download;
+ baseline=select('Compare with',[['','No baseline']]);baseline.onchange=()=>{last='';render();};
+ controls.append(button,cancel,exportButton);body=el('div');root.append(summary,controls,body);pane.querySelector('.panehead')?.after(root);
+ root.addEventListener('toggle',render);document.getElementById('saveFile')?.addEventListener('change',()=>{recorder.invalidate('save-import');render();},{capture:true});
+ setInterval(render,700);render();
+}
+window.DocklineV368={version:VERSION,createRecorder,sample,compare,comparable,config,start,before,event,after,report:()=>recorder.report(),history:()=>JSON.parse(JSON.stringify(history)),allowOptimizedRouting:recorder.allowOptimizedRouting,cancel:()=>recorder.cancel()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script></body></html>
