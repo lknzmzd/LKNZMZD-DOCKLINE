@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.5 — Warehouse Digital Twin
+
+- Add a collapsible interactive top-down native base-grid view in Tasks, with five-language labels.
+- Map live base-coordinate agents, rack carton density, installed equipment and verified native maintenance/congestion markers.
+- Integrate inventory flow totals and selectable agent, maintenance and congestion layers.
+- Inspect cells by pointer or coordinates and focus the existing main map, guarded by current warehouse identity.
+- Add isolated digital twin regression coverage to CI. No simulation or save-schema mutations; upper floors and exterior truck positions are not reconstructed. Full browser validation remains pending.
+
 ## 3.6.4 — Intelligent Workforce Management
 
 - Add a collapsible workforce intelligence panel in Workers, with five-language labels.

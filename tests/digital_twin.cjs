@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync(process.argv[2],'utf8'),{window,document});
+const api=window.DocklineV365;
+const s={w:3,h:2,grid:[['road','rack','sort'],['floor','conveyor','floor']],racks:{'1,0':{levels:2}},agents:[{id:1,kind:'agv',x:0.2,y:0,work:5},{id:2,kind:'worker',x:1,y:1},{id:3,kind:'lift',x:8,y:8}],boxes:[{status:'stored',location:{rack:'1,0',level:1}},{status:'tallying',auditPosition:'rack',location:{rack:'1,0',level:2}},{status:'tallying',auditPosition:'moving',location:{rack:'1,0',level:1}},{status:'stored',location:{rack:'1,0',level:3}},{status:'stored',isPickPackage:true,location:{rack:'1,0',level:1}}]};
+const maintenance={assets:[{key:'robot:1',kind:'robot',agentId:1,type:'agv',status:'failed'},{key:'conveyor:1,1',kind:'equipment',pos:'1,1',type:'conveyor',status:'watch'},{key:'sort:0,1',kind:'equipment',pos:'0,1',type:'sort',status:'failed'}]};
+const congestion={site:'2',ranked:[{position:[1,1],caseId:'station:1,1',type:'station',affected:2,seconds:12}]};
+const before=JSON.stringify(s),v=api.snapshotState(s,{site:2,maintenance,congestion,flow:{occupied:2,assignable:7}});
+assert.equal(JSON.stringify(s),before);assert.equal(v.agents.length,2);assert.equal(v.unmapped.length,1);assert.equal(v.mappedShelf,2);assert.equal(v.flow.assignable,7);
+assert.equal(api.cellAt(v,1,0).shelf,2);assert.equal(api.cellAt(v,0,0).faults[0].key,'robot:1');assert.equal(api.cellAt(v,1,1).holds.length,1);assert.equal(api.cellAt(v,0,1).faults.length,0);
+assert.equal(api.cellAt(v,-1,0),null);assert.equal(api.cellAt(v,3,0),null);assert.equal(api.pixelCell(v,300,0,300,200),null);assert.equal(JSON.stringify(api.pixelCell(v,250,150,300,200)),'[2,1]');
+assert.equal(api.cellAt(api.snapshotState(s,{site:3,congestion}),1,1).holds.length,0);
+assert.equal(api.snapshotState({...s,w:100001}),null);
+console.log('PASS: geometry, agent mapping, rack custody, native maintenance markers, site isolation, coordinate selection and read-only state');
