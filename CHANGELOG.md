@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.3 — Equipment Failures & Preventive Maintenance
+
+- Consolidate existing equipment wear, robot condition, open incidents, technician jobs and preventive maintenance plans in a prioritized panel.
+- Filter installed assets and ignore stale equipment serials; combine overlapping conveyor fault indicators without summing downtime from distinct native systems.
+- Add priority filtering, map focus, native equipment/planner shortcuts and explicitly confirmed preventive service requests.
+- Provide five-language labels; robot condition thresholds are advisory, not new failure rules.
+- Add isolated maintenance regression tests to CI. Native failure rates, repair transactions, technician movement and save schema remain unchanged; full browser validation remains pending.
+
 ## 3.6.2 — Warehouse Operational Analytics
 
 - Add a collapsible operational analytics panel under Tasks, in five interface languages.
