@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.2 — Warehouse Operational Analytics
+
+- Add a collapsible operational analytics panel under Tasks, in five interface languages.
+- Report active job custody, conveyor activity, unclaimed jobs, AGV assignment, lift fleet, physical storage occupancy and assignable capacity.
+- Show verified traffic holds and station contention from the existing congestion monitor.
+- Estimate time-weighted AGV assignment share and observed native company shipped-counter rate per game hour, with explicit scope and limitations.
+- Reset transient observations on site changes, save imports, counter rollback, hidden tabs or explicit reset; exclude pauses and large sampling gaps.
+- Add isolated analytics regression tests to CI. No simulation or save-schema mutations; browser validation remains pending.
+
 ## 3.6.1 — Advanced AGV Route Optimization
 
 - Prefer lower-pressure equal-length AGV routes on new job legs and native route recovery.

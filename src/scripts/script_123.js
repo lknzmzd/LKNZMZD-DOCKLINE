@@ -162,7 +162,7 @@ function init(){const scene=$('scene'),floor=$('floor');if(!scene||!floor||!QA()
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected&&!document.body.classList.contains('dl348-ops-open')&&!document.body.classList.contains('dl348-build-open')&&$('dl348Insights')?.hidden){clear();}});
  floor.addEventListener('pointerenter',()=>{floor.style.cursor=status()?.tool==='inspect'?'crosshair':'';});
  document.addEventListener('dockline:languagechanged',()=>{hint.textContent=t('hint');drawPanel(true);});
- document.title='Dockline v3.6.1 — Advanced AGV Route Optimization';
+ document.title='Dockline v3.6.2 — Warehouse Operational Analytics';
  requestAnimationFrame(frame);
 }
 window.DocklineV349={version:'3.4.9',tap:tapped,select:(type,id)=>select({type,id,site:currentSite()}),close:clear,current:()=>selected?{...selected}:null,route:()=>selected?routeOf(selected,entity(selected)):[],candidates:screenCandidates,project,entityWorld,showPanel:drawPanel,follow:()=>selected&&nativeSelect(selected,true),get lastError(){return this._lastError;},set lastError(v){this._lastError=v;}};
