@@ -81,7 +81,7 @@ function init(){if($('dl348Toolbar'))return;const host=document.querySelector('.
  if($('dl206Toggle')?.getAttribute('aria-expanded')==='true')$('dl206Toggle').click();
  // First launch goes straight to playable operations. Cinematic is available in More.
  if($('docklineIntro')&&!$('docklineIntro').classList.contains('closing'))$('skipIntro')?.click();
- document.title='Dockline v3.5.8 — Faster Object Selection & Keyboard Access';
+ document.title='Dockline v3.5.9 — Automated Build & Release Pipeline';
  labels();window.addEventListener('dockline:languagechanged',labels);
  setInterval(()=>{if(!document.hidden){if(locale()!==langOld)labels();syncRun();}},1800);
  recalc();}

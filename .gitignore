@@ -22,3 +22,6 @@ test-results/
 .DS_Store
 Thumbs.db
 *.zip
+
+# Generated release artifacts
+release-output/

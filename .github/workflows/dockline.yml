@@ -1,0 +1,96 @@
+name: Dockline build and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dockline-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild and validate
+        run: |
+          python scripts/build.py
+          python scripts/build.py --verify
+          python scripts/check_syntax.py
+          node tests/selection.cjs src/scripts/script_131.js
+          python scripts/package_release.py
+      - name: Report generated HTML drift
+        run: |
+          if ! git diff --quiet -- index.html; then
+            echo "::notice::Checked-in HTML differs from the rebuilt game. Publishing from main will synchronize it."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dockline-offline
+          path: release-output/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: dockline-offline
+          path: release-output
+      - name: Synchronize main and publish immutable version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(cat VERSION)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$version"
+          (cd release-output && sha256sum --check SHA256SUMS.txt)
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          existing=false
+          if gh release view "$tag" >/dev/null 2>&1; then
+            existing=true
+            mkdir -p "$RUNNER_TEMP/existing"
+            gh release download "$tag" --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP/existing"
+            cmp release-output/SHA256SUMS.txt "$RUNNER_TEMP/existing/SHA256SUMS.txt" || {
+              echo "::error::This version already has a different release. Bump VERSION and title before publishing."
+              exit 1
+            }
+          fi
+          cp release-output/index.html index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- index.html; then
+            git add -- index.html
+            git commit -m "Build Dockline $tag playable HTML"
+            git push origin HEAD:refs/heads/main
+          fi
+          if [ "$existing" = false ]; then
+            gh release create "$tag" release-output/index.html release-output/SHA256SUMS.txt \
+              --target "$(git rev-parse HEAD)" --title "Dockline $tag" \
+              --notes "Automated offline build. Source reconstruction, JavaScript syntax and mocked selection regression checks passed. Full browser gameplay testing is not included."
+          fi

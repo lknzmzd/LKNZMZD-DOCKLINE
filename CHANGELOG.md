@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.5.9 — Automated Build & Release Pipeline
+
+- Add GitHub Actions validation for main and pull requests.
+- Rebuild standalone HTML and run syntax and selection checks before publishing.
+- Synchronize generated HTML on main with a non-forced push; publish offline HTML and SHA-256 checksum as versioned release assets.
+- Prevent replacing an existing release with different HTML under the same version.
+- No gameplay or save-schema changes. Full browser validation remains pending.
+
 ## 3.5.8 — Faster Object Selection & Keyboard Access
 
 - Avoid repeated entity-list lookups during contextual hit testing.

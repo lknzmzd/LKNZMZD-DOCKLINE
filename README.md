@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.5.8 — Faster Object Selection & Keyboard Access**
+**v3.5.9 — Automated Build & Release Pipeline**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -28,6 +28,10 @@ Python 3.11+ and Node.js 18+ are recommended for development. The game itself is
 ## Development workflow
 
 Edit source blocks, rebuild the HTML, verify byte equality, check JavaScript syntax, then run gameplay tests before release. Older regression tests target v3.5.4 and do not establish current gameplay correctness. The selection regression uses mocked browser APIs; real browser keyboard and mobile testing remain necessary.
+
+## Automated builds and releases
+
+GitHub Actions rebuilds the offline game, checks source equality and JavaScript syntax, and runs the selection regression on pull requests and main. Successful main builds synchronize `index.html` using a normal fast-forward push, then publish the HTML and SHA-256 checksum under a version tag. Releases are not overwritten; increment VERSION and the game title before changing released HTML. The selection module retains its own v3.5.8 API version. If publishing is blocked by repository permissions, download the validated workflow artifact or rebuild locally. The first run must succeed before the current generated game is considered synchronized.
 
 ## Repository policy
 
