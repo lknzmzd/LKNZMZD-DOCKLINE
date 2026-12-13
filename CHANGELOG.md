@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.1 — Advanced AGV Route Optimization
+
+- Prefer lower-pressure equal-length AGV routes on new job legs and native route recovery.
+- Score other AGVs/lifts' current tiles, reserved tiles and next four route tiles.
+- Retain native traversability, recovery exclusions, movement arbitration and give-way rules.
+- Keep the original route when no strictly lower-pressure equal-length route exists; bound extra search work and fall back on errors.
+- Add isolated routing regression tests to CI. Actual throughput improvement and full browser gameplay remain unverified.
+
 ## 3.6.0 — Warehouse Traffic & Congestion Intelligence
 
 - Add a ranked congestion summary inside the existing Traffic / stations list.

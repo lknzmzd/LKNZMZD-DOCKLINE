@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.6.0 — Warehouse Traffic & Congestion Intelligence**
+**v3.6.1 — Advanced AGV Route Optimization**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -13,6 +13,8 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 - Syntax check: `python scripts/check_syntax.py` (requires Node.js).
 - Selection regression: `node tests/selection.cjs src/scripts/script_131.js`.
 - Congestion regression: `node tests/congestion.cjs src/scripts/script_132.js`.
+- Routing regression: `node tests/route_optimization.cjs src/scripts/script_133.js`.
+- AGV routing: new job legs and native recovery paths prefer equally short routes with lower nearby robot traffic pressure. Native movement, reservations and give-way rules remain authoritative. No extra-length detours or save-schema changes.
 - In-game: open Traffic / stations for ranked verified bottlenecks, observed running-time duration and session peak. The summary uses native obstruction/station evidence; it does not change routing, jobs or save data.
 
 Python 3.11+ and Node.js 18+ are recommended for development. The game itself is a standalone HTML file.

@@ -3432,7 +3432,7 @@ function assignTasks(){
   const {a,route:r}=selected;
   if(j.kind==='receive'){b.status='toScale';b.scaleTarget=K(...leg.to);}
   j.agentId=a.id;a.work=j.id;a.phase='toStart';a.from=leg.from;a.to=leg.to;
-  a.route=r.slice(1);a.service=leg.service*(a.kind==='worker'?1.3:a.kind==='pickArm'?1/(2.5+.65*(a.autoLevel||1)+.15*rdLevel('sensors')):a.kind==='packMachine'?1/3:['lift','packbot'].includes(a.kind)?1/(a.speedLevel||1):1)*rdServiceMultiplier(a)/staffEfficiency(a,leg.stage);a.wait=0;a.carrying=false;
+  a.route=trafficAwarePath(a,r).slice(1);a.service=leg.service*(a.kind==='worker'?1.3:a.kind==='pickArm'?1/(2.5+.65*(a.autoLevel||1)+.15*rdLevel('sensors')):a.kind==='packMachine'?1/3:['lift','packbot'].includes(a.kind)?1/(a.speedLevel||1):1)*rdServiceMultiplier(a)/staffEfficiency(a,leg.stage);a.wait=0;a.carrying=false;
   if(j.kind==='liftTest')continue;
   if(j.kind==='auditCarry'&&((j.direction==='in'&&j.step===0)||(j.direction==='out'&&j.step===1)))b.cacheRack=b.location.rack;
   j.activeRole=a.kind;j.activeStage=leg.stage;j.activeStation=leg.stationKey||null;
@@ -3713,6 +3713,11 @@ function robotOccupier(a,target){
 }
 function agvTileOccupied(a,target){return !!robotOccupier(a,target);}
 function trafficGoal(a){return a.phase==='toStart'?a.from:a.to;}
+// Prefer equal-length low-pressure routes; native traversability and reservations remain authoritative.
+function trafficAwarePath(a,r,blocked=null){
+ if(!r||a.kind!=='agv'||!window.DocklineV361)return r;
+ try{return window.DocklineV361.choose({baseline:r,width:state.w,height:state.h,weights:window.DocklineV361.pressure(state.agents,a),passable:p=>inside(...p)&&(!blocked||!blocked.has(K(...p)))&&traversable(tile(...p),a.kind,...p)});}catch(_){return r;}
+}
 function trafficAlternative(a){
  const start=[Math.round(a.x),Math.round(a.y)],goal=trafficGoal(a);
  if(!goal)return null;
@@ -3721,7 +3726,7 @@ function trafficAlternative(a){
  if(blocked.has(end))return null;
  for(let i=0;i<q.length;i++){
   const p=q[i],k=K(...p);
-  if(k===end){const out=[];for(let t=k;t!==null;t=prev.get(t))out.push(t.split(',').map(Number));return out.reverse().slice(1);}
+  if(k===end){const out=[];for(let t=k;t!==null;t=prev.get(t))out.push(t.split(',').map(Number));return trafficAwarePath(a,out.reverse(),blocked).slice(1);}
   for(const n of nbr(...p)){
    const nk=K(...n);
    if(prev.has(nk)||blocked.has(nk)||!traversable(tile(...n),a.kind,...n))continue;
@@ -3822,7 +3827,7 @@ function advanceAgent(a,dt){
   const target=a.blockedPhase==='toStart'?a.from:a.to;
   const recovered=target&&path([a.x,a.y],target,a.kind);
   if(!recovered)return; // keep original job and carton reserved until clear
-  a.route=recovered.slice(1);a.phase=a.blockedPhase||'toEnd';
+  a.route=trafficAwarePath(a,recovered).slice(1);a.phase=a.blockedPhase||'toEnd';
   delete a.blockedPhase;
  }
  if(a.trafficYield&&a.trafficYield.stage==='parked'){
@@ -3841,7 +3846,7 @@ function advanceAgent(a,dt){
    }
    const nextLeg=path([a.x,a.y],a.to,a.kind);
    if(!nextLeg){a.phase='routeBlocked';a.blockedPhase='toEnd';a.route=[];return;}
-   a.route=nextLeg.slice(1);
+   a.route=trafficAwarePath(a,nextLeg).slice(1);
    if(!a.route.length){a.phase='service';a.wait=a.service;}
   }else if(a.phase==='toEnd'){a.phase='service';a.wait=a.service;}
   return;
