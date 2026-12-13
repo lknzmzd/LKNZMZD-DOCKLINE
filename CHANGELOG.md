@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.8 — Warehouse Performance Benchmarking
+
+- Add fixed game-time observation windows, optional warm-up, explicit site/clock provenance, bounded session report history and JSON export.
+- Instrument native physical unload, base-rack putaway and outbound load commits; separate transfer loads, item-order units, legacy carton units and completed loading rather than using the mixed company counter.
+- Integrate sampled job, assignment, native traffic wait, known asset availability and base-rack occupancy exposure; absent denominators remain unknown.
+- Add explicit benchmark-only native routing baseline versus current v3.6.1 tie-break, with automatic restoration when the window ends or is invalidated.
+- Add descriptive comparisons, matched-pair analysis CLI, documented experimental protocol and regression coverage. No measured improvement or real-world calibration claim.
+- Add pinned Chromium desktop/mobile integration as a release gate; validate on a separate branch before publishing. No save-schema changes. Benchmark interface is English for this initial release.
+
 ## 3.6.7 — Intelligent Warehouse Resource Planning
 
 - Add a manually refreshed, selected-site resource planning panel in Tasks with five-language labels.

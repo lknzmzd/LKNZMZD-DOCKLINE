@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.6.7 — Intelligent Warehouse Resource Planning**
+**v3.6.8 — Warehouse Performance Benchmarking**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -20,6 +20,10 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 - Digital twin regression: `node tests/digital_twin.cjs src/scripts/script_137.js`.
 - Inventory regression: `node tests/inventory_intelligence.cjs src/scripts/script_138.js`.
 - Resource planning regression: `node tests/resource_planning.cjs src/scripts/script_139.js`.
+- Performance regression: `node tests/performance_benchmark.cjs src/scripts/script_140.js`.
+- Paired analysis regression: `python -m unittest discover -s tests -p test_compare_benchmarks.py`.
+- Browser integration: install `playwright==1.51.0` and Chromium, then `python tests/browser_benchmark.py` after rebuilding.
+- Performance benchmarking: Tasks → Performance benchmarking. Set game-time window, optional warm-up and routing A/B policy, then run or fast-forward the simulation. Native physical counts and sampled exposure are reported separately, with bounded session history and JSON export. See [experiment protocol and metric definitions](docs/BENCHMARK_PROTOCOL.md). No performance gain has been demonstrated.
 - Resource planning: Tasks → Resource planning → Analyze now. Review prioritized capacity, accessibility, inventory, workforce, maintenance, queue and persistent traffic constraints with shortcuts to native controls. Findings are a manually refreshed site-specific snapshot, not an ROI or demand forecast. No automated purchases, hiring or dispatch changes.
 - Inventory intelligence: Storage → Inventory intelligence. Search SKU-level available, held, inbound and package units, review native base-rack capacity and individual offer shortfalls, and inspect data-quality flags. Held quantities represent carton contents rather than exact reservations; unknown cartons are excluded from SKU totals. No automatic purchases or inventory changes.
 - Digital twin: Tasks → Warehouse digital twin. Interactive native base-grid map with independent agent, maintenance and congestion layers, physical shelf carton counts and inventory flow totals. Select cells by pointer or coordinates, inspect native records and focus the main warehouse map. The twin is read-only and does not reconstruct upper floors or external truck positions.
@@ -47,7 +51,7 @@ Edit source blocks, rebuild the HTML, verify byte equality, check JavaScript syn
 
 ## Automated builds and releases
 
-GitHub Actions rebuilds the offline game, checks source equality and JavaScript syntax, and runs the selection regression on pull requests and main. Successful main builds synchronize `index.html` using a normal fast-forward push, then publish the HTML and SHA-256 checksum under a version tag. Releases are not overwritten; increment VERSION and the game title before changing released HTML. The selection module retains its own v3.5.8 API version. If publishing is blocked by repository permissions, download the validated workflow artifact or rebuild locally. Each new run must succeed before the generated game is considered synchronized.
+GitHub Actions rebuilds the offline game, checks source equality and JavaScript syntax, and runs regression and targeted Chromium integration on pull requests, main and validation branches. Successful main builds synchronize `index.html` using a normal fast-forward push, then publish the HTML and SHA-256 checksum under a version tag. Releases are not overwritten; increment VERSION and the game title before changing released HTML. The selection module retains its own v3.5.8 API version. If publishing is blocked by repository permissions, download the validated workflow artifact or rebuild locally. Each new run must succeed before the generated game is considered synchronized.
 
 ## Repository policy
 

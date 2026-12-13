@@ -25,3 +25,6 @@ Thumbs.db
 
 # Generated release artifacts
 release-output/
+
+# Locally exported benchmark reports
+Dockline-benchmark-*.json

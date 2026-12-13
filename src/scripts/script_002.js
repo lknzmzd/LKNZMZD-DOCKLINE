@@ -364,6 +364,7 @@ function dockActionDone(j,role){
    }
   }
   qc268DockCommitted(j,role,batch);
+  window.DocklineV368?.event?.(activeSiteId,state,'inbound',{cartons:batch.length});
   j.processed=(j.processed||0)+batch.length;j.agentId=null;j.activeRole=null;j.dropPoint=null;j.dropReserved=0;
   if(v)v.load=Math.max(0,(v.load||0)-batch.length);
   log('Truck unloading',`${role==='forklift'?'Forklift to conveyor drop-off':'Worker to inbound buffer'} moved ${batch.length} carton(s) at ${rackName(d.dock)}${isFork&&dest?' via '+rackName(dest):''}; ${deliveryBoxes(d).filter(b=>b.status==='truck').length} still aboard.${isFork&&dest&&batch.length?` Conveyor batch released toward scale.`:''}`);
@@ -375,10 +376,12 @@ function dockActionDone(j,role){
   if(role==='forklift')return false; // Outbound operation is explicitly human-only.
   const batch=state.boxes.filter(b=>b.orderId===o.id&&b.status==='atOutbound'&&!cargoQualityHeld259(b)&&!qc2610Quarantined(b)).slice(0,1);
   if(!batch.length)return false;
+  const dl368ShippedBefore=o.shipped;
   for(const b of batch){qc267Trace(b,'loaded',{stage:'outbound',role:'worker',from:'atOutbound',to:'shipped'});b.status='shipped';const items=o.itemPicking?(b.qty||1):1;o.shipped+=items;
    if(!o.crossPackSiteId)state.shipped+=items;
   }
   qc268DockCommitted(j,role,batch);
+  window.DocklineV368?.event?.(activeSiteId,state,'outbound',{loads:batch.length,units:o.shipped-dl368ShippedBefore,itemPicking:!!o.itemPicking,transfer:!!o.crossPackSiteId,completed:dl368ShippedBefore<o.qty&&o.shipped>=o.qty,acceptedAt:o.acceptedAt});
   j.agentId=null;if(v)v.load=(v.load||0)+batch.length;
   log('Outbound truck loading',`Worker loaded ${batch.length} package(s) for order #${o.id} · ${o.shipped}/${o.qty}.`);
   if(o.shipped>=o.qty){
@@ -3615,6 +3618,7 @@ function finishLeg(a){
   if(finished===(j.flow===2?1:0)){b.scaleBuffered=false;b.status='cached';log('Transfer cache loaded',`#${b.id} ${b.gross} kg arrived at rack ${rackName(b.target.rack)}-C01 by ${role==='agv'?'small AGV':'warehouse handler'}.`);}
   else if(finished===(j.flow===2?2:1)){
    b.location=b.target;b.target=null;b.cacheRack=null;b.status='stored';b.scaleBuffered=false;
+   window.DocklineV368?.event?.(activeSiteId,state,'putaway',{cartons:1});
    log('Box stored',`#${b.id} → ${addr(b.location)} (${role==='lift'?'big lift':'worker'}, ${b.gross} kg).`);
    const d=state.deliveries.find(x=>x.id===b.deliveryId);
    if(d&&!d.paid&&deliveryBoxes(d).every(x=>['stored','reserved','retrieving','lowered','atPick','atPack','packing','shipped'].includes(x.status))){
@@ -3715,7 +3719,7 @@ function agvTileOccupied(a,target){return !!robotOccupier(a,target);}
 function trafficGoal(a){return a.phase==='toStart'?a.from:a.to;}
 // Prefer equal-length low-pressure routes; native traversability and reservations remain authoritative.
 function trafficAwarePath(a,r,blocked=null){
- if(!r||a.kind!=='agv'||!window.DocklineV361)return r;
+ if(!r||a.kind!=='agv'||!window.DocklineV361||window.DocklineV368?.allowOptimizedRouting?.(activeSiteId,state)===false)return r;
  try{return window.DocklineV361.choose({baseline:r,width:state.w,height:state.h,weights:window.DocklineV361.pressure(state.agents,a),passable:p=>inside(...p)&&(!blocked||!blocked.has(K(...p)))&&traversable(tile(...p),a.kind,...p)});}catch(_){return r;}
 }
 function trafficAlternative(a){
@@ -3990,6 +3994,7 @@ function settlePayroll(){
 function simulate(dt){
  if(!state.running)return;
  dt=Math.min(dt,.15);
+ window.DocklineV368?.before?.(activeSiteId,state,gameTimeAbsolute(),dt,storageSummary);
  dl332ReleaseStaleFlags();
  dl330ApplyCrew();
  const oldHour=Math.floor((state.time+1e-6)/HOUR);
@@ -4023,6 +4028,7 @@ function simulate(dt){
   log('Hourly payroll settled',`${headcount} employees · ${MONEY(staffExpenseRate())} / game hour including grade, overtime and supervisors.`);
  }
  if(state.time>=SHIFT)endDay();
+ window.DocklineV368?.after?.(activeSiteId,state,gameTimeAbsolute());
 }
 function dailyCost(){let kinds=agentKinds();return 320+kinds.agvs*145+kinds.lifts*360+kinds.packbots*260+state.agents.filter(a=>a.kind==='forklift').length*190+state.agents.filter(a=>a.kind==='packMachine').length*140+state.agents.filter(a=>a.kind==='pickArm').length*90+Object.keys(state.racks).length*12;}
 function endDay(){state.time=Math.max(0,state.time-SHIFT);let cost=dailyCost();state.cash-=cost;state.expenses+=cost;window.DocklineFinance?.tagExpense(cost,activeSiteId,'warehouse.facility','Daily warehouse facility overhead');for(const o of state.orders){if(o.deadlineVersion!==1&&o.shipped<o.qty&&o.due<state.day&&!o.late){o.late=true;state.failed++;const penalty=Math.round(o.fee*.07);state.cash-=penalty;state.expenses+=penalty;window.DocklineFinance?.tagExpense?.(penalty,activeSiteId,'warehouse.late_penalty','One-time overdue order penalty');state.rep=cap(state.rep-2,0,100);log('Outbound late','Order #'+o.id+' ('+offerLines(o).length+' product lines) is late; contract remains active.');}}

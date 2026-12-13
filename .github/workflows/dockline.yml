@@ -2,7 +2,7 @@ name: Dockline build and release
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'validation/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -17,6 +17,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,7 +42,15 @@ jobs:
           node tests/digital_twin.cjs src/scripts/script_137.js
           node tests/inventory_intelligence.cjs src/scripts/script_138.js
           node tests/resource_planning.cjs src/scripts/script_139.js
+          node tests/performance_benchmark.cjs src/scripts/script_140.js
+          python -m unittest discover -s tests -p test_compare_benchmarks.py
           python scripts/package_release.py
+      - name: Install pinned Chromium test dependency
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Real offline browser integration
+        run: python tests/browser_benchmark.py
       - name: Report generated HTML drift
         run: |
           if ! git diff --quiet -- index.html; then
@@ -100,5 +109,5 @@ jobs:
           if [ "$existing" = false ]; then
             gh release create "$tag" release-output/index.html release-output/SHA256SUMS.txt \
               --target "$(git rev-parse HEAD)" --title "Dockline $tag" \
-              --notes "Automated offline build. Source reconstruction, JavaScript syntax and mocked selection, congestion, routing, analytics, maintenance, workforce, digital twin, inventory and resource planning regression checks passed. Full browser gameplay testing is not included."
+              --notes "Automated offline build. Source reconstruction, JavaScript syntax, module and paired-analysis regression checks, and targeted Chromium desktop/mobile integration passed. Full gameplay coverage and operational improvement claims are not included."
           fi
