@@ -2039,7 +2039,7 @@ function stockBySku(){
 function offerLines(o){return Array.isArray(o.lines)?o.lines:(o.sku?[{sku:o.sku,qty:o.qty}]:[]);}
 function orderLabel(o){return offerLines(o).map(l=>`${l.qty}× ${PRODUCTS[l.sku]?.name||l.sku}`).join(' · ');}
 function offerStockCheck(o){
- const stock=stockBySku();return offerLines(o).every(l=>(stock[l.sku]||0)>=l.qty);
+ const stock=stockBySku(), lines=window.DocklineWMS?.normalize(offerLines(o));return !!lines&&lines.every(l=>(stock[l.sku]||0)>=l.qty);
 }
 // Stage deadlines are absolute simulated seconds, not real-world timers.
 // Five real minutes = one game hour at 1×, and there are 24 game hours/day.
@@ -2160,7 +2160,7 @@ function allocatePickLines(lines,orderId){
 function takeOrder(id){
  const offer=state.outOffers.find(o=>o.id===id);if(!offer)return;
  if(!offerStockCheck(offer))return toast('Not enough stored, unreserved items for every SKU in this order.',true);
- const lines=offerLines(offer),alloc=allocatePickLines(lines,offer.id);if(!alloc)return toast('Insufficient available units for this order.',true);
+ const lines=window.DocklineWMS.normalize(offerLines(offer)),alloc=allocatePickLines(lines,offer.id);if(!alloc)return toast('Insufficient available units for this order.',true);
  for(const {b,pickQty} of alloc)if(b.status==='upperStored'){const ready=window.DocklineVertical?.preparePick?.(b,pickQty);if(!ready?.ok)return toast(ready?.error||'Upper-floor freight system unavailable.',true);}
  const order={...offer,lines,shipped:0,itemPicking:true};applyOrderDeadlines(order,alloc.length);state.orders.push(order);
  for(const {b,pickQty} of alloc){

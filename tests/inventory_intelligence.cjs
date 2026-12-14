@@ -11,3 +11,5 @@ assert.equal(v.shortOffers,3);assert.equal(v.checkedOffers,3);assert.equal(v.inv
 assert.equal(v.issues.unknownCartons,1);assert.equal(v.issues.unknownOnShelf,1);assert.equal(v.issues.duplicateIds,1);assert.equal(v.issues.missingIds,1);assert.equal(v.issues.invalidQty,1);assert.equal(v.slots.assignable,10);
 assert.equal(api.snapshotState({boxes:[]}).slots.total,null);
 console.log('PASS: SKU availability, upper-floor stock, held cartons, packages, unidentified stock, individual offer gaps, data quality and read-only state');
+
+require('./wms.cjs');

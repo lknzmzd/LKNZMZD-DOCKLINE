@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync('src/scripts/script_141.js','utf8'),{window,document});
+const w=window.DocklineWMS,plain=x=>JSON.parse(JSON.stringify(x));
+assert.deepEqual(plain(w.normalize([{sku:'APP',qty:2},{sku:'APP',qty:3}])),[{sku:'APP',qty:5}]);
+assert.equal(w.normalize([{sku:'APP',qty:-1}]),null);
+const offers=[{id:1,sku:'APP',qty:5,pickHours:8},{id:2,sku:'APP',qty:4,pickHours:2},{id:3,lines:[{sku:'APP',qty:2},{sku:'APP',qty:2}],pickHours:4}];
+assert.deepEqual(plain(w.plan(offers,{APP:8})).selected,[2,3]);
+assert.deepEqual(plain(w.plan(offers,{APP:8})).blocked,[1]);
+assert.deepEqual(plain(w.plan(offers,{APP:8},1)).selected,[2]);
+const s={outOffers:offers.slice(),orders:[]};let calls=[];
+const q={state:()=>s,currentSiteId:()=>1,worldStock:()=>({APP:8}),takeOrder(id){calls.push(id);if(id===2){s.orders.push({id});s.outOffers=s.outOffers.filter(o=>o.id!==id);}}};
+assert.deepEqual(plain(w.release(q)),{released:[2],failed:[3],blocked:[1]});
+assert.deepEqual(calls,[2,3]);q.operationBusy=()=>true;assert.equal(w.release(q).busy,true);
+console.log('PASS: WMS aggregated demand, cumulative allocation, wave limit and native acceptance verification');

@@ -164,6 +164,23 @@ def legacy(browser):
     ctx.close()
     print("PASS: original v3.4.8 native export imported into current v5 schema",flush=True)
 
+def wms(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),w=DocklineWMS;
+      const rack=Object.keys(s.racks)[0];
+      if(!rack)throw Error('No rack');
+      const boxId=s.nextId++,orderId=s.nextId++;
+      s.boxes.push({id:boxId,sku:'APP',qty:5,gross:10,status:'stored',location:{rack,level:1,column:2},target:null,unknown:false});
+      s.outOffers=[{id:orderId,lines:[{sku:'APP',qty:2},{sku:'APP',qty:3}],qty:5,fee:1000,pickHours:8,packHours:16}];
+      const r=w.release(q,1),jobs=s.jobs.filter(j=>j.boxId===boxId&&j.kind==='retrieve');
+      return {r,jobs:jobs.map(j=>j.pickQty),status:s.boxes.find(b=>b.id===boxId).status,lines:s.orders.find(o=>o.id===orderId)?.lines,panel:!!document.getElementById('dl370WMS')};
+    }""")
+    assert len(v["r"]["released"])==1 and v["jobs"]==[5] and v["status"]=="reserved" and v["lines"]==[{"sku":"APP","qty":5}] and v["panel"],v
+    assert not errors,errors
+    ctx.close()
+    print("PASS: WMS wave creates one native carton reservation for repeated SKU lines",flush=True)
+
 if __name__=="__main__":
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
@@ -175,4 +192,5 @@ if __name__=="__main__":
         assert not errors,errors
         ctx.close()
         legacy(browser)
+        wms(browser)
         browser.close()

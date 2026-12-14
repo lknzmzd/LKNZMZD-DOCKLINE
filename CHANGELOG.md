@@ -1,3 +1,8 @@
+## v3.7.0 — Advanced WMS (initial operational increment)
+
+- Native wave release, cumulative stock feasibility and repeated SKU allocation fix.
+- Receiving and putaway controls; WMS regression tests. Dedicated replenishment and persistent wave lifecycle remain future work.
+
 # Changelog
 
 ## 3.6.9 — System Integration & Production Stabilization
