@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.6.8 — Warehouse Performance Benchmarking**
+**v3.6.9 — System Integration & Production Stabilization**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -22,7 +22,8 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 - Resource planning regression: `node tests/resource_planning.cjs src/scripts/script_139.js`.
 - Performance regression: `node tests/performance_benchmark.cjs src/scripts/script_140.js`.
 - Paired analysis regression: `python -m unittest discover -s tests -p test_compare_benchmarks.py`.
-- Browser integration: install `playwright==1.51.0` and Chromium, then `python tests/browser_benchmark.py` after rebuilding.
+- Browser integration: install `playwright==1.51.0` and Chromium, then `python tests/browser_benchmark.py` and `python tests/browser_stabilization.py` after rebuilding.
+- Stabilization: see [risk register and validation scope](docs/STABILIZATION_369.md). Native simulation ticks, save validation, operation serialization and backup write diagnostics were hardened; the v:5 save format remains unchanged.
 - Performance benchmarking: Tasks → Performance benchmarking. Set game-time window, optional warm-up and routing A/B policy, then run or fast-forward the simulation. Native physical counts and sampled exposure are reported separately, with bounded session history and JSON export. See [experiment protocol and metric definitions](docs/BENCHMARK_PROTOCOL.md). No performance gain has been demonstrated.
 - Resource planning: Tasks → Resource planning → Analyze now. Review prioritized capacity, accessibility, inventory, workforce, maintenance, queue and persistent traffic constraints with shortcuts to native controls. Findings are a manually refreshed site-specific snapshot, not an ROI or demand forecast. No automated purchases, hiring or dispatch changes.
 - Inventory intelligence: Storage → Inventory intelligence. Search SKU-level available, held, inbound and package units, review native base-rack capacity and individual offer shortfalls, and inspect data-quality flags. Held quantities represent carton contents rather than exact reservations; unknown cartons are excluded from SKU totals. No automatic purchases or inventory changes.

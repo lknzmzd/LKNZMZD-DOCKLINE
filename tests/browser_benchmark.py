@@ -25,7 +25,7 @@ def check_page(page, errors):
     page.goto(URL, wait_until="domcontentloaded", timeout=90000)
     page.wait_for_function("Boolean(window.DocklineQA?.state?.() && window.DocklineV368)", timeout=20000)
     page.locator("#docklineIntro").wait_for(state="detached", timeout=20000)
-    assert page.title().startswith("Dockline v3.6.8"), page.title()
+    assert page.title().startswith("Dockline v"+(ROOT/"VERSION").read_text().strip()), page.title()
     assert page.evaluate("DocklineQA.exportCompany().v") == 5
     page.locator("#dl348Ops").click(timeout=10000)
     page.locator('.tabs [data-tab="tasks"]').first.click(timeout=10000)

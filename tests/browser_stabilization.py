@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Offline integration regression: native commits, clock, saves, recovery and legacy import."""
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from browser_benchmark import FIXTURE
+
+ROOT=Path(__file__).resolve().parents[1]
+CURRENT="dockline-storage-v6-15-supply"
+BACKUP="dockline-storage-v3-backup"
+
+def boot(browser,path="index.html"):
+    ctx=browser.new_context(viewport={"width":1440,"height":900})
+    ctx.route("http://**/*",lambda r:r.abort())
+    ctx.route("https://**/*",lambda r:r.abort())
+    page=ctx.new_page()
+    errors=[]
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto((ROOT/path).as_uri(),wait_until="domcontentloaded",timeout=90000)
+    page.wait_for_function("Boolean(window.DocklineQA?.state?.())",timeout=20000)
+    return ctx,page,errors
+
+def upload(page,data):
+    page.locator("#saveFile").set_input_files({"name":"company.json","mimeType":"application/json","buffer":json.dumps(data).encode()})
+    page.wait_for_function("!DocklineQA.operationBusy()")
+    page.wait_for_timeout(150)
+
+def clock(page):
+    v=page.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),w=DocklineWorld,old=w.tick,start=q.gameTimeAbsolute();
+      let sum=0,steps=[];
+      w.tick=function(dt){sum+=dt;steps.push(dt);return old.call(this,dt);};
+      try{q.advanceElapsed(.32);}finally{w.tick=old;}
+      return {elapsed:q.gameTimeAbsolute()-start,sum,steps,site:q.currentSiteId(),paused:!s.running};
+    }""")
+    assert abs(v["elapsed"]-.32)<1e-6 and abs(v["sum"]-.32)<1e-6 and max(v["steps"])<=.15 and v["paused"],v
+    v=page.evaluate("""async ()=>{
+      const q=DocklineQA,start=q.gameTimeAbsolute();
+      const a=q.advanceSeconds(67.65),busy=q.operationBusy();
+      const b=await q.advanceSeconds(.15);
+      document.getElementById('run').click();
+      q.advanceElapsed(.5);
+      const done=await a;
+      return {busy,b,done,elapsed:q.gameTimeAbsolute()-start,paused:!q.state().running,unlocked:!q.operationBusy()};
+    }""")
+    assert v["busy"] and v["b"] is False and v["done"] and v["paused"] and v["unlocked"] and abs(v["elapsed"]-67.65)<1e-5,v
+    print("PASS: bounded warehouse/world clock and overlapping command rejection",flush=True)
+
+def native_cargo(page):
+    fixture=page.evaluate(FIXTURE)
+    v=page.evaluate("""({jobId,orderId,boxId})=>{
+      const q=DocklineQA,s=q.state(),j=s.jobs.find(x=>x.id===jobId),earned=s.earned;
+      const first=q.dockActionDone(j,'worker'),second=q.dockActionDone(j,'worker');
+      return {first,second,earned:s.earned-earned,shipped:s.orders.find(o=>o.id===orderId).shipped,
+        status:s.boxes.find(b=>b.id===boxId).status,count:s.boxes.filter(b=>b.id===boxId).length};
+    }""",fixture)
+    assert v["first"] and not v["second"] and v["earned"]==100 and v["shipped"]==3 and v["status"]=="shipped" and v["count"]==1,v
+    v=page.evaluate("""()=>{
+      const q=DocklineQA,s=q.state();
+      s.cash=500000;
+      for(const [x,y,t] of [[1,11,'forkdrop'],[2,11,'conveyor'],[3,11,'conveyor']])s.grid[y][x]=t;
+      q.buyForklift();
+      const receipt=q.receiveRegionalShipment(1,{id:800031,from:3,to:1,method:'truck',sku:'APP',qty:8,manifest:[{sku:'APP',qty:8}]});
+      const d=s.deliveries.find(d=>d.regionalShipmentId===800031),truck=s.vehicles.find(v=>v.deliveryId===d.id);
+      truck.phase='parked';q.unload(d.id,true);
+      const j=s.jobs.find(j=>j.kind==='dockUnload'&&j.deliveryId===d.id);
+      j.dropPoint='1,11';j.dropReserved=10;
+      const moved=q.dockActionDone(j,'forklift');
+      const boxes=s.boxes.filter(b=>b.deliveryId===d.id);
+      return {receipt,moved,ids:boxes.map(b=>b.id),qty:boxes.reduce((n,b)=>n+b.qty,0),statuses:boxes.map(b=>b.status),save:q.exportCompany()};
+    }""")
+    assert v["receipt"]["ok"] and v["moved"] and v["qty"]==8 and len(v["ids"])==2 and v["statuses"]==["forkdrop","forkdrop"],v
+    before=v["ids"]
+    upload(page,v["save"])
+    got=page.evaluate("""ids=>DocklineQA.state().boxes.filter(b=>ids.includes(b.id)).map(b=>[b.id,b.status,b.qty])""",before)
+    assert len(got)==2 and sum(x[2] for x in got)==8 and all(x[1]=="forkdrop" for x in got),got
+    assert page.evaluate("DocklineQA.validateSave(DocklineQA.exportCompany())")
+    print("PASS: native outbound replay cannot double-settle; forklift drop-off export/import preserves cargo",flush=True)
+    return before
+
+def multi_site(page):
+    v=page.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),w=DocklineWorld.read();
+      const lot={id:w.nextId++,name:'Stabilization fixture',type:'warehouse',x:30,y:30,w:2,h:2,constructed:true,stock:{},capacity:120};
+      w.sites.push(lot);const made=q.registerNewSite(lot),local=q.siteState(lot.id);
+      s.autoReceiving=false;local.autoReceiving=false;
+      const before=q.gameTimeAbsolute();q.advanceElapsed(.32);
+      const good=JSON.parse(JSON.stringify(q.exportCompany()));
+      const bad=JSON.parse(JSON.stringify(good));bad.multiSiteSaves[lot.id].boxes.push(null);
+      const badSku=JSON.parse(JSON.stringify(good));badSku.multiSiteSaves[lot.id].boxes.push({sku:'constructor',gross:1,status:'stored'});
+      const badState=JSON.parse(JSON.stringify(good));badState.multiSiteSaves[lot.id].boxes.push({sku:'APP',gross:1,status:'invented'});
+      const flags=[q.validateSave(good),q.validateSave(bad),q.validateSave(badSku),q.validateSave(badState)];
+      return {made,id:lot.id,elapsed:q.gameTimeAbsolute()-before,clockMatch:local.time===s.time&&local.day===s.day,
+        financeMatch:local.cash===s.cash&&local.earned===s.earned&&local.expenses===s.expenses,flags,good,bad};
+    }""")
+    assert v["made"] and v["clockMatch"] and v["financeMatch"] and abs(v["elapsed"]-.32)<1e-6 and v["flags"]==[True,False,False,False],v
+    identity=page.evaluate("window.__originalCompany=DocklineQA.state(); true")
+    upload(page,v["bad"])
+    assert page.evaluate("DocklineQA.state()===window.__originalCompany")
+    assert page.evaluate("DocklineQA.siteState("+str(v["id"])+")!==null")
+    print("PASS: two warehouses share clock/finance; invalid regional cargo rejected without replacing live state",flush=True)
+
+def storage(page,ids):
+    v=page.evaluate("""({current,backup})=>{
+      const q=DocklineQA,s=q.state(),proto=Storage.prototype,write=proto.setItem;
+      q.persist();
+      const previous=localStorage.getItem(current),priorBackup=localStorage.getItem(backup);
+      s.cash+=17;
+      proto.setItem=function(k,v){if(k===backup)throw new DOMException('fixture backup quota','QuotaExceededError');return write.call(this,k,v);};
+      try{q.persist();}finally{proto.setItem=write;}
+      const good=localStorage.getItem(current),warning=DocklineSaveHealth300.reason,backupPreserved=localStorage.getItem(backup)===priorBackup;
+      s.cash+=19;
+      proto.setItem=function(k,v){if(k===current)throw new DOMException('fixture current quota','QuotaExceededError');return write.call(this,k,v);};
+      try{q.persist();}finally{proto.setItem=write;}
+      const failed=DocklineSaveHealth300.source,stillGood=localStorage.getItem(current)===good;
+      localStorage.setItem(backup,good);
+      localStorage.setItem(current,'{corrupt');
+      return {changed:good!==previous,warning,backupPreserved,failed,stillGood};
+    }""",{"current":CURRENT,"backup":BACKUP})
+    assert v["changed"] and "Backup not refreshed" in v["warning"] and v["backupPreserved"] and v["failed"]=="error" and v["stillGood"],v
+    page.reload(wait_until="domcontentloaded",timeout=90000)
+    page.wait_for_function("Boolean(window.DocklineQA?.state?.())",timeout=20000)
+    result=page.evaluate("""ids=>({ids:DocklineQA.state().boxes.filter(b=>ids.includes(b.id)).map(b=>b.id),v:DocklineQA.exportCompany().v,regional:Object.keys(DocklineQA.exportCompany().multiSiteSaves).length})""",ids)
+    assert sorted(result["ids"])==sorted(ids) and result["v"]==5 and result["regional"]==1,result
+    print("PASS: quota failure preserves current/backup; corrupt primary reload restores valid regional company",flush=True)
+
+def legacy(browser):
+    old,p,errors=boot(browser,"legacy/v3.5.4/Dockline_v3.4.8_Playable.html")
+    data=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state();q.buyForklift();q.acceptTruck(s.trucks[0].id);
+      return q.exportCompany();
+    }""")
+    assert not errors,errors
+    old.close()
+    ctx,p,errors=boot(browser)
+    upload(p,data)
+    result=p.evaluate("""()=>{const q=DocklineQA,s=q.state();return {v:q.exportCompany().v,boxes:s.boxes.map(b=>[b.id,b.status,b.qty]),agents:s.agents.map(a=>[a.id,a.kind]),cash:s.cash};}""")
+    expected={"v":5,"boxes":[[b["id"],b["status"],b["qty"]] for b in data["boxes"]],"agents":[[a["id"],a["kind"]] for a in data["agents"]],"cash":data["cash"]}
+    assert result==expected,(result,expected)
+    assert not errors,errors
+    ctx.close()
+    print("PASS: original v3.4.8 native export imported into current v5 schema",flush=True)
+
+if __name__=="__main__":
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(headless=True)
+        ctx,page,errors=boot(browser)
+        clock(page)
+        ids=native_cargo(page)
+        multi_site(page)
+        storage(page,ids)
+        assert not errors,errors
+        ctx.close()
+        legacy(browser)
+        browser.close()

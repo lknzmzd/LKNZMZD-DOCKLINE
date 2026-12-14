@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.9 — System Integration & Production Stabilization
+
+- Use identical bounded native simulation steps for warehouse and world clocks at high speed.
+- Serialize native fast-forward and file-import operations; reject overlapping commands and pause after failed fast-forward rather than automatically resuming.
+- Share native cargo validation across HQ and regional save records, including forkdrop and upper-floor statuses. Reject non-record entries and inherited product names. Restore core company references if migration throws.
+- Preserve the prior valid backup on no-op saves and report failed backup refreshes without suppressing a successful primary write.
+- Include actual game-release provenance in benchmark reports and reject mixed-release comparisons.
+- Extend release-gated real Chromium tests for clock alignment, replay, forkdrop import, regional validation, quota failure, corrupt-primary recovery and legacy native exports. No new save schema.
+
 ## 3.6.8 — Warehouse Performance Benchmarking
 
 - Add fixed game-time observation windows, optional warm-up, explicit site/clock provenance, bounded session report history and JSON export.

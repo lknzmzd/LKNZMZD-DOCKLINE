@@ -27,7 +27,7 @@ function createRecorder({collect=sample}={}){
  function start({site,state,clock,hours,warmupHours=0,label='',replication='',routing='optimized'}){
   if(active()||!state||!finite(clock)||!finite(hours)||hours*HOUR<1||hours>24||!finite(warmupHours)||warmupHours>24||!['optimized','native'].includes(routing))return false;
   identity=state;tick=null;held=null;nextSample=0;
-  run={schema:1,version:VERSION,routing,site:String(site),label:String(label).slice(0,100),replication:String(replication).slice(0,100),status:warmupHours>0?'warmup':'measuring',reason:null,initialClock:clock,initialSeed:state.seed??null,maintenanceSeed:state.maintenance?.seed??null,initialScenario:fingerprint(JSON.stringify(state)),initialConfig:config(state),endConfig:null,measureConfig:null,requestedHours:hours,warmupHours,startClock:warmupHours>0?null:clock,endClock:null,expectedClock:clock,elapsed:0,samples:0,counts:{inboundCartons:0,basePutawayCartons:0,outboundLoads:0,transferLoads:0,customerItemUnits:0,customerLegacyCartons:0,customerOrdersLoaded:0,cycleOrders:0,cycleSeconds:0},integrals:Object.fromEntries(metricKeys.map(k=>[k,0])),coverage:Object.fromEntries(metricKeys.map(k=>[k,0]))};
+  run={schema:1,version:VERSION,gameRelease:document.title?.match(/^Dockline v(\d+\.\d+\.\d+)/)?.[1]||VERSION,routing,site:String(site),label:String(label).slice(0,100),replication:String(replication).slice(0,100),status:warmupHours>0?'warmup':'measuring',reason:null,initialClock:clock,initialSeed:state.seed??null,maintenanceSeed:state.maintenance?.seed??null,initialScenario:fingerprint(JSON.stringify(state)),initialConfig:config(state),endConfig:null,measureConfig:null,requestedHours:hours,warmupHours,startClock:warmupHours>0?null:clock,endClock:null,expectedClock:clock,elapsed:0,samples:0,counts:{inboundCartons:0,basePutawayCartons:0,outboundLoads:0,transferLoads:0,customerItemUnits:0,customerLegacyCartons:0,customerOrdersLoaded:0,cycleOrders:0,cycleSeconds:0},integrals:Object.fromEntries(metricKeys.map(k=>[k,0])),coverage:Object.fromEntries(metricKeys.map(k=>[k,0]))};
   if(run.status==='measuring')run.measureConfig=run.initialConfig;
   return true;
  }
@@ -86,7 +86,7 @@ function createRecorder({collect=sample}={}){
  }
  return {start,before,event,after,report,active,invalidate,allowOptimizedRouting:(site,s)=>!(active()&&String(site)===run.site&&s===identity&&run.routing==='native'),cancel:()=>invalidate('cancelled')};
 }
-function comparable(a,b){return !!a&&!!b&&a.status==='complete'&&b.status==='complete'&&a.schema===b.schema&&a.site===b.site&&a.requestedHours===b.requestedHours&&a.warmupHours===b.warmupHours&&Math.abs(a.elapsed-b.elapsed)<=.15001;}
+function comparable(a,b){return !!a&&!!b&&a.status==='complete'&&b.status==='complete'&&a.schema===b.schema&&a.gameRelease===b.gameRelease&&a.site===b.site&&a.requestedHours===b.requestedHours&&a.warmupHours===b.warmupHours&&Math.abs(a.elapsed-b.elapsed)<=.15001;}
 function compare(a,b){
  if(!comparable(a,b))return null;
  return Object.fromEntries(Object.keys(b.metrics).map(k=>[k,finite(a.metrics[k])&&finite(b.metrics[k])?b.metrics[k]-a.metrics[k]:null]));

@@ -55,13 +55,13 @@ def analyze(reports, metric, baseline="native", candidate="optimized"):
     design = None
     for key in sorted(a):
         left, right = a[key], b[key]
-        fields = ("site", "requestedHours", "warmupHours", "initialClock",
+        fields = ("gameRelease", "site", "requestedHours", "warmupHours", "initialClock",
                   "initialSeed", "maintenanceSeed", "initialScenario", "initialConfig")
         if any(left.get(k) != right.get(k) for k in fields):
             raise ValueError(f"Starting-state or design mismatch: {key}")
         if abs(left["elapsed"]-right["elapsed"]) > .1501:
             raise ValueError(f"Measured duration mismatch: {key}")
-        signature = tuple(left.get(k) for k in ("site", "requestedHours", "warmupHours", "initialClock", "initialConfig"))
+        signature = tuple(left.get(k) for k in ("gameRelease", "site", "requestedHours", "warmupHours", "initialClock", "initialConfig"))
         if design is not None and signature != design:
             raise ValueError("Replications use different experimental designs")
         design = signature

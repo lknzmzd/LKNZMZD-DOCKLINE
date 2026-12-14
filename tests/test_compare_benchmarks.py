@@ -23,7 +23,7 @@ class PairedTests(unittest.TestCase):
         self.assertIsNone(result["interval_95"])
     def test_bad_pair(self):
         a,b = report(1, "native", 1),report(1, "optimized", 2)
-        for k,v in [("initialScenario","wrong"),("status","invalid"),("configEndpointMatch",False),("elapsed",1),("initialSeed",42)]:
+        for k,v in [("gameRelease","3.6.9"),("initialScenario","wrong"),("status","invalid"),("configEndpointMatch",False),("elapsed",1),("initialSeed",42)]:
             with self.subTest(field=k),self.assertRaises(ValueError):
                 analyze([a,{**b,k:v}],"customerItemsPerHour")
         with self.assertRaises(ValueError):
