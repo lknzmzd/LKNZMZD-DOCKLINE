@@ -1,3 +1,8 @@
+## v3.7.4 — Tracked waves and fulfillment exceptions
+
+- Persistent site-local wave membership with native order acceptance, stage tracking, deadline exceptions and bounded history.
+- Added isolated and browser export/import regression checks. No cargo cancellation or automated recovery.
+
 ## v3.7.3 — Automated replenishment
 
 - Opt-in simulation-clock min-max and offer-demand scheduling, bounded history, safe queued cancellation and custody hold.

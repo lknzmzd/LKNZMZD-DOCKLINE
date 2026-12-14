@@ -259,6 +259,24 @@ def wms(browser):
     ctx.close()
     print("PASS: WMS wave creates one native carton reservation for repeated SKU lines",flush=True)
 
+def tracked_waves(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),rack=Object.keys(s.racks)[0];
+      const id=s.nextId++,boxId=s.nextId++;
+      s.boxes.push({id:boxId,sku:'APP',qty:5,gross:10,status:'stored',location:{rack,level:1,column:2},target:null,unknown:false});
+      s.outOffers=[{id,lines:[{sku:'APP',qty:5}],qty:5,fee:1000,pickHours:8,packHours:16}];
+      const r=DocklineWaves.release(q,1);
+      return {r,id,save:q.exportCompany(),panel:!!document.getElementById('dl374Waves')};
+    }""")
+    assert v["r"]["released"]==[v["id"]] and v["panel"],v
+    upload(p,v["save"])
+    got=p.evaluate("DocklineWaves.inspect(DocklineQA.state(),DocklineQA.gameTimeAbsolute())")
+    assert got[0]["orders"][0]["id"]==v["id"] and got[0]["status"]=="active",got
+    assert not errors,errors
+    ctx.close()
+    print("PASS: native tracked wave survives export/import",flush=True)
+
 if __name__=="__main__":
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
@@ -274,4 +292,5 @@ if __name__=="__main__":
         slotting(browser)
         relocation(browser)
         auto_replenishment(browser)
+        tracked_waves(browser)
         browser.close()

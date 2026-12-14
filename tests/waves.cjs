@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+for(const n of [141,145])vm.runInNewContext(fs.readFileSync('src/scripts/script_'+n+'.js','utf8'),{window,document});
+const w=window.DocklineWaves,plain=x=>JSON.parse(JSON.stringify(x));
+const s={outOffers:[{id:1,sku:'APP',qty:3},{id:2,sku:'APP',qty:2}],orders:[]};
+let saves=0;
+const q={state:()=>s,currentSiteId:()=>1,gameTimeAbsolute:()=>10,worldStock:()=>({APP:5}),persist(){saves++},takeOrder(id){if(id===2)return;assert.equal(s.waves374[0].orders[0],id);s.orders.push({id,qty:3,shipped:0,deadlineVersion:1,pickDeadlineAt:20,packDeadlineAt:40});s.outOffers=s.outOffers.filter(o=>o.id!==id);}};
+assert.deepEqual(plain(w.release(q)),{ok:true,id:1,released:[1],failed:[2],blocked:[]});
+assert.equal(saves,1);assert.equal(w.inspect(s,21)[0].status,'attention');
+s.orders[0].pickedAt=19;s.orders[0].packedAt=35;s.orders[0].shipped=3;
+assert.equal(w.inspect(JSON.parse(JSON.stringify(s)),50)[0].status,'complete');
+assert.equal(w.status(undefined,50).stage,'missing');
+assert.equal(w.status({qty:3,shipped:4},50).stage,'unknown');
+assert.equal(w.status({qty:3,shipped:1},50).stage,'partially-shipped');
+q.operationBusy=()=>true;assert.equal(w.release(q).reason,'busy');
+console.log('PASS: tracked wave acceptance, partial rejection, deadline exceptions and persisted membership');
