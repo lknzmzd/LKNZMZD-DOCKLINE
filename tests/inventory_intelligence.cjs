@@ -15,3 +15,5 @@ console.log('PASS: SKU availability, upper-floor stock, held cartons, packages, 
 require('./wms.cjs');
 
 require('./slotting.cjs');
+
+require('./relocation.cjs');

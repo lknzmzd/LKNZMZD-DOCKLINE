@@ -164,6 +164,30 @@ def legacy(browser):
     ctx.close()
     print("PASS: original v3.4.8 native export imported into current v5 schema",flush=True)
 
+def relocation(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),racks=Object.keys(s.racks);
+      if(racks.length<2)throw Error('Missing fixture racks');
+      s.boxes=[];s.jobs=[];const id=s.nextId++;
+      const b={id,sku:'APP',qty:4,gross:10,status:'stored',location:{rack:racks[0],level:3,column:2},target:null,unknown:false,orderId:null};s.boxes.push(b);
+      DocklineSlotting.configure(s,'APP',5,20);
+      const old=q.storageSummary(),r=DocklineRelocation.request(q,'APP');
+      if(!r.ok)return {r};
+      const j=s.jobs.find(x=>x.kind==='relocate372'),target={...b.target},after=q.storageSummary(),duplicate=DocklineRelocation.request(q,'APP').ok;
+      const agent=s.agents.find(a=>a.kind==='worker'),cash=s.cash,qty=b.qty;
+      // Explicit native service handoffs, including a stale unauthorized callback.
+      const ghost=s.agents.find(a=>a!==agent);
+      if(ghost){ghost.work=j.id;ghost.phase='service';q.finishLeg(ghost);}
+      const untouched=j.step===0;
+      for(let n=0;n<3;n++){const leg=q.jobLegs(j)[j.step];if(!leg)throw Error('Missing native leg');Object.assign(agent,{work:j.id,phase:'service',to:leg.to.slice(),x:leg.to[0],y:leg.to[1]});j.agentId=agent.id;j.activeRole=agent.kind;q.finishLeg(agent);}
+      return {r,untouched,duplicate,planned:after.planned-old.planned,available:after.assignable-old.assignable,stored:b.status==='stored',target:b.location,expected:target,qty:b.qty===qty,cash:s.cash===cash,retired:!s.jobs.includes(j),valid:q.validateSave(q.exportCompany())};
+    }""")
+    assert v["r"]["ok"] and v["untouched"] and not v["duplicate"] and v["planned"]==1 and v["available"]==-1 and v["stored"] and v["target"]==v["expected"] and v["qty"] and v["cash"] and v["retired"] and v["valid"],v
+    assert not errors,errors
+    ctx.close()
+    print("PASS: native relocation reservations, three handoffs, stale callback and cargo conservation",flush=True)
+
 def slotting(browser):
     ctx,p,errors=boot(browser)
     v=p.evaluate("""()=>{
@@ -214,4 +238,5 @@ if __name__=="__main__":
         legacy(browser)
         wms(browser)
         slotting(browser)
+        relocation(browser)
         browser.close()

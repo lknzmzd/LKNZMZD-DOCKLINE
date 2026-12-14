@@ -793,11 +793,11 @@ function boxColor(q,unknown=false){return unknown?'#15191f':['','#ff7775','#ffdb
 function qtyPill(b){if(b.unknown)return '<span class="qty-pill qty-unknown" title="Quantity unknown. Send to inventory station or manually count.">BLACK · ? items</span>';const q=Math.max(0,Number(b.qty)||0);return `<span class="qty-pill qty-${Math.max(0,Math.min(4,q))}" title="${q} individual items inside box">${q} / 4 items</span>`;}
 function storedUnits(){return state.boxes.filter(b=>['stored','upperStored'].includes(b.status)&&!b.unknown&&!b.isPickPackage).reduce((n,b)=>n+(b.qty||0),0);}
 function rackAt(k){return state.racks[k];}
-function levelBoxes(k,l){return state.boxes.filter(b=>((b.location?.rack===k&&b.location.level===l&&['stored','reserved','retrieving','lowered','atPick','returning','returnCached','tallying','counting','verticalQueuedUp'].includes(b.status))||(b.target?.rack===k&&b.target.level===l&&['assigned','moving','cached'].includes(b.status))));}
+function levelBoxes(k,l){return state.boxes.filter(b=>(b.relocation372&&b.target?.rack===k&&b.target.level===l)||((b.location?.rack===k&&b.location.level===l&&['stored','reserved','retrieving','lowered','atPick','returning','returnCached','tallying','counting','verticalQueuedUp'].includes(b.status))||(b.target?.rack===k&&b.target.level===l&&['assigned','moving','cached'].includes(b.status))));}
 function columnBoxes(k,l,c){return levelBoxes(k,l).filter(b=>(b.location?.rack===k?b.location.column:b.target?.column)===c);}
 function freeAt(k,l,c=null){return c===null?LEVEL_CAP-levelBoxes(k,l).length:(COL_CAP[c]||0)-columnBoxes(k,l,c).length;}
 function firstFreeColumn(k,l){return [2,3,4].find(c=>freeAt(k,l,c)>0)||null;}
-function cacheOwner(k){return state.boxes.find(b=>b.cacheRack===k&&(['moving','cached','retrieving','lowered','returnCached'].includes(b.status)||['tallying','counting'].includes(b.status)));}
+function cacheOwner(k){return state.boxes.find(b=>b.relocation372&&(b.location?.rack===k||b.target?.rack===k)||b.cacheRack===k&&(['moving','cached','retrieving','lowered','returnCached'].includes(b.status)||['tallying','counting'].includes(b.status)));}
 function addr(loc){return `${rackName(loc.rack)}-L${String(loc.level).padStart(2,'0')}-C${String(loc.column||2).padStart(2,'0')}`;}
 // v5.8: physical shelf occupancy is not the same as capacity already reserved
 // for cartons still on a truck, at a scale or travelling to the C01 cache.
@@ -829,6 +829,7 @@ function storageSummary(){
   if(shelfBox(b))occupied++;
   else if(heldReturnBox(b))returnHeld++;
   else if(plannedBox(b))planned++;
+  if(b.relocation372&&validRackLocation(b.target))planned++;
  }
  const empty=Math.max(0,total-occupied);
  const assignable=Math.max(0,empty-planned-returnHeld);
@@ -1926,6 +1927,7 @@ function dl204Commit(plan){
  }
 }
 function constructionBlocked(x,y){
+ if(state.jobs.some(j=>j.kind==='relocate372'&&[j.sourceAccess,j.destAccess].some(p=>p&&p[0]===x&&p[1]===y)))return true;
  if(state.vehicles?.some(v=>v.phase!=='gone'&&v.dock===K(x,y)))return true;
  if(state.jobs.some(j=>((j.kind==='receive'&&j.conveyorActive&&j.conveyorRoute)||j.beltActive&&j.beltRoute)?.some(p=>p[0]===x&&p[1]===y)))return true;
  return state.agents.some(a=>Math.hypot(a.x-x,a.y-y)<.9 ||
@@ -3111,7 +3113,28 @@ function transportLeg(from,to,service=1,stage='inbound'){
  if(!roles.length)return null;
  return {role:roles[0],roles,stage,from,to,service};
 }
+function relocationLegs372(j){
+ const b=state.boxes.find(x=>x.id===j.boxId);
+ if(!b?.relocation372||!validRackLocation(b.location)||!validRackLocation(b.target)||!Array.isArray(j.sourceAccess)||!Array.isArray(j.destAccess))return [];
+ const from=j.sourceAccess,to=j.destAccess,kind=b.location.level>4?'lift':'worker';
+ const haul=transportLeg(from,to,1.1,'inbound');
+ if(!haul)return [];
+ return [{role:kind,roles:[kind],stage:'inbound',from,to:from,service:kind==='lift'?3.2:1.8},haul,{role:'worker',roles:['worker'],stage:'inbound',from:to,to,service:1.8}];
+}
+function startRelocation372(id,k,l,c){
+ if(dl369FastForwardBusy||dl369ImportBusy||state.jobs.some(j=>j.kind==='relocate372'))return false;
+ const b=state.boxes.find(x=>x.id===id);
+ if(!b||b.status!=='stored'||b.unknown||b.isPickPackage||b.orderId!=null||b.target||!validRackLocation(b.location)||b.location.level<=2||b.location.rack===k||![1,2].includes(l)||!COL_CAP[c]||!state.racks[k]||state.racks[k].levels<l||freeAt(k,l)<=0||freeAt(k,l,c)<=0||!Number.isFinite(b.gross)||b.gross>WEIGHT_CAP||state.jobs.some(j=>j.boxId===id))return false;
+ const source=b.location.rack;
+ if(cacheOwner(source)||cacheOwner(k)||state.jobs.some(j=>{const x=state.boxes.find(b=>b.id===j.boxId);return x&&[x.location?.rack,x.target?.rack].some(r=>r===source||r===k);}))return false;
+ const origin=all('sort')[0],from=rackHandoff(source,origin,b.location.level>4),to=rackHandoff(k,from,false);
+ if(!from||!to||!transportLeg(from,to,1.1,'inbound'))return false;
+ b.target={rack:k,level:l,column:c};b.relocation372=true;b.status='reserved';b.cacheRack=source;
+ state.jobs.push({id:state.nextId++,kind:'relocate372',boxId:b.id,step:0,agentId:null,sourceAccess:from.slice(),destAccess:to.slice()});
+ log('Replenishment scheduled',`Carton #${b.id}: ${addr(b.location)} to ${addr(b.target)}.`);save();render();return true;
+}
 function jobLegs(j){
+ if(j.kind==='relocate372')return relocationLegs372(j);
  if(j.kind==='liftPark'||j.kind==='agvPark')return [{role:j.kind==='liftPark'?'lift':'agv',roles:[j.kind==='liftPark'?'lift':'agv'],stage:'audit',from:j.from,to:j.to,service:.01}];
  if(j.kind==='auditProcess'){
   const audit=auditJobForMove(j);if(!audit||audit.phase!=='processing'||!audit.manual||!audit.station)return [];
@@ -3211,7 +3234,7 @@ function jobLegs(j){
 function jobReady(j){if(j.kind==='liftTest'||j.kind==='liftPark'||j.kind==='agvPark')return true;
  if(j.kind==='auditProcess')return auditJobForMove(j)?.phase==='processing';
  if(j.kind==='auditCarry'){const a=auditJobForMove(j),b=state.boxes.find(b=>b.id===j.boxId);return !!(a&&b&&b.location&&['collecting','returning'].includes(a.phase));}
- if(j.kind==='dockUnload'||j.kind==='dockLoad')return !!(makeDockAction(j,'worker')||(j.kind==='dockUnload'&&makeDockAction(j,'forklift')));let b=state.boxes.find(x=>x.id===j.boxId);if(!b)return false;if(j.kind==='receive')return b.status==='dock'||b.status==='forkdrop'||b.status==='toScale';if(j.kind==='crossOut')return b.status==='crossPicked';if(j.kind==='crossPackage')return ['crossDock','atPack','packing'].includes(b.status);if(j.kind==='putaway')return ['assigned','moving','cached'].includes(b.status);if(j.kind==='return')return ['returning','returnCached'].includes(b.status);return ['reserved','retrieving','lowered','atPick','atPack','packing'].includes(b.status);}
+ if(j.kind==='dockUnload'||j.kind==='dockLoad')return !!(makeDockAction(j,'worker')||(j.kind==='dockUnload'&&makeDockAction(j,'forklift')));let b=state.boxes.find(x=>x.id===j.boxId);if(!b)return false;if(j.kind==='relocate372')return b.relocation372===true&&['reserved','lowered'].includes(b.status)&&j.step>=0&&j.step<3;if(j.kind==='receive')return b.status==='dock'||b.status==='forkdrop'||b.status==='toScale';if(j.kind==='crossOut')return b.status==='crossPicked';if(j.kind==='crossPackage')return ['crossDock','atPack','packing'].includes(b.status);if(j.kind==='putaway')return ['assigned','moving','cached'].includes(b.status);if(j.kind==='return')return ['returning','returnCached'].includes(b.status);return ['reserved','retrieving','lowered','atPick','atPack','packing'].includes(b.status);}
 function dockHasLocalWork(k){
  if(!k)return false;
  if(state.deliveries.some(d=>d.dock===k&&
@@ -3426,7 +3449,7 @@ function assignTasks(){
     // Forklifts can continue handling ten-box batches in parallel.
     return queued>=5&&!state.agents.some(a=>a.kind==='forklift'&&!a.work)?8:0;
    }
-   return j.kind==='dockLoad'?1:j.kind==='retrieve'?2:j.kind==='auditCarry'?3:j.kind==='auditProcess'?3:j.kind==='return'?4:j.kind==='liftTest'?5:j.kind==='putaway'?6:7;
+   return j.kind==='dockLoad'?1:j.kind==='retrieve'?2:j.kind==='auditCarry'?3:j.kind==='auditProcess'?3:j.kind==='return'?4:j.kind==='relocate372'?5:j.kind==='liftTest'?5:j.kind==='putaway'?6:7;
   };
   return priority(a)-priority(b)||(a.kind==='retrieve'&&b.kind==='retrieve'?rotatedRank(a)-rotatedRank(b):0)||a.id-b.id;
  });
@@ -3562,6 +3585,16 @@ function finishLeg(a){
   }
   // A rejected dock handoff may never leave a job owned by an idle worker.
   idleAgent(a);return;
+ }
+ if(j.kind==='relocate372'){
+  const b=state.boxes.find(x=>x.id===j.boxId),leg=relocationLegs372(j)[j.step];
+  if(j.agentId!==a.id||a.work!==j.id||a.phase!=='service'||j.activeRole!==a.kind){idleAgent(a);return;}
+  if(!b||!leg||!leg.roles.includes(a.kind)||!a.to||K(...a.to)!==K(...leg.to)||Math.hypot(a.x-leg.to[0],a.y-leg.to[1])>.05){j.agentId=null;j.activeRole=null;idleAgent(a);return;}
+  const finished=j.step++;j.agentId=null;j.activeRole=null;j.activeStage=null;j.activeStation=null;
+  if(finished===0){b.status='lowered';b.cacheRack=b.location.rack;}
+  if(finished===1){b.cacheRack=b.target.rack;}
+  if(finished===2){b.location=b.target;b.target=null;b.cacheRack=null;b.status='stored';delete b.relocation372;state.jobs=state.jobs.filter(x=>x!==j);log('Replenishment completed',`Carton #${b.id} stored at ${addr(b.location)}.`);}
+  idleAgent(a);if(a.kind==='lift')parkLiftAfterHandoff(a);save();return;
  }
  if(j.kind==='liftPark'||j.kind==='agvPark'){state.jobs=state.jobs.filter(x=>x!==j);idleAgent(a);return;}
  if(j.kind==='auditProcess'){const audit=auditJobForMove(j);if(audit)finishAuditProcessing(audit);state.jobs=state.jobs.filter(x=>x!==j);idleAgent(a);return;}
@@ -3882,7 +3915,7 @@ function advanceAgent(a,dt){
   a.trafficTile=null;a.trafficWait=0;a.trafficBlocker=null;
   if(a.trafficYield){completeTrafficYield(a);return;}
   if(a.phase==='toStart'){
-   a.phase='toEnd';a.carrying=j.kind==='dockUnload'||j.kind==='putaway'||j.kind==='receive'||(j.kind==='retrieve'&&j.step===1)||(j.kind==='return'&&j.step===0)||(j.kind==='auditCarry'&&((j.direction==='in'&&j.step===1)||(j.direction==='out'&&j.step===0)));
+   a.phase='toEnd';a.carrying=(j.kind==='relocate372'&&j.step===1)||j.kind==='dockUnload'||j.kind==='putaway'||j.kind==='receive'||(j.kind==='retrieve'&&j.step===1)||(j.kind==='return'&&j.step===0)||(j.kind==='auditCarry'&&((j.direction==='in'&&j.step===1)||(j.direction==='out'&&j.step===0)));
    if(j.kind==='receive'){const b=state.boxes.find(b=>b.id===j.boxId);if(b)b.dockBuffered=false;}
    if(j.kind==='putaway'){
     const b=state.boxes.find(b=>b.id===j.boxId);
@@ -9313,7 +9346,7 @@ window.DocklineQuality263={snapshot:qc263Snapshot,measureSet:qc263MeasureSet,tap
 window.DocklineQuality259={hold:(boxId)=>state.boxes.find(b=>b.id===Number(boxId))?.qualityHold259||null,held:()=>state.boxes.filter(b=>b.qualityHold259).map(b=>({boxId:b.id,...b.qualityHold259})),version:'2.5.9'};
 window.DocklinePackingNative257={list:pack257List,active:pack257Active,claim:pack257Claim,action:pack257Action,release:pack257Release,mode:()=>!!state.packing257ManualMode,setMode:on=>{state.packing257ManualMode=!!on;save();return state.packing257ManualMode;},version:'2.5.7'};
 window.DocklineReceiving330={version:'3.3.9',snapshot:dl330Snapshot,assignCrew:dl330AssignCrew,assignShipment:dl330AssignShipment,applyCrew:dl330ApplyCrew};
-window.DocklineQA={validateSave:validate,advanceElapsed:(dt)=>{if(!dl369FastForwardBusy&&!dl369ImportBusy&&Number.isFinite(dt)&&dt>0&&dt<=1)advanceCompany(dt);},operationBusy:()=>dl369FastForwardBusy||dl369ImportBusy,cartonCount:dl330CartonCount,reconcileWorkerJobs:dl314ReconcileWorkerJobs,maintenanceWorkerPath:(from,to)=>path(from,to,'worker'),supplierRoute:(from,to,kind)=>path(from,to,kind),focusAt:(x,y,zoom)=>{if(zoom)camera.scale=Math.max(camera.scale,zoom);center(x,y);},fitMap:fitCamera,facilityBuild,facilityLimits,facilityLot,facilityState:ensureFacility,interiorState,interiorSolid,interiorAt,interiorRoomAt,interiorConnectivity,placeInteriorRoom,placeInteriorObject,moveWarehouseStation,replaceInteriorWall,moveInteriorEntity,removeInteriorEntity,rotateInteriorEntity,interiorBuildAt,renderInteriorEditor,lifeRoom,lifeEntry,lifePosition,lifeTarget,lifeFollow,lifeTick,lifeMetrics,visitLifeFacility,drawRoomFurniture,drawPatrols,settleAutomationPower,automationState,automationTech,automationPrice,automationHourlyCost,automationTick,installAutomation,automationStatus,setAutomationMode,toggleAutomation,renderAutomation,ensureWorkers,employeeDefaults,shiftActive,staffAvailable,staffEfficiency,staffExpenseRate,staffCounts,workforceTick,setStaffShift,setStaffFocus,setStaffAutoBreak,sendStaffBreak,trainStaff,renderWorkers,staffStatus,workplaceState,workplaceTick,workplaceSpend,employeeWage,siteWageBreakdown,rawShiftActive,overtimeActive,promoteEmployee,toggleOvertime,recruitWorker,buildWorkplace,recruitSupervisor,triggerSafetyIncident,createCrossWarehouseOrder,receiveCrossWarehouseShipment,notifyCrossPacking,completeCrossWarehouseOrder,exportCompany,refreshSiteUI:renderSiteSelector,currentSiteId,siteState,switchSite,registerNewSite,receiveRegionalShipment,createRegionalOrder,withSite,advanceCompany,cameraState:()=>({...camera}),handlingPose,handlingCartonColor,mapTool:()=>state.tool,state:()=>state,worldCreateOrder,worldStock:stockBySku,persist:save,ensureStationControl,stationCode,stationWorkers,stationJobs,hireStationOperator,releaseStationOperator,leastBusyStation,redistributeNewJobs,selectForkliftDrop,dropRoute,dropLoad,makeDockAction,dockActionDone,advanceConveyors,gameTimeAbsolute,gameClockAt,orderDeadlineDurations,applyOrderDeadlines,progressOrderStage,checkStageDeadlines,stageDeadlineText,storageReachability,storageFailureMessage,rackHandoff,canHelpDock,dockHasLocalWork,autoFlowStep,flowSnapshot,shelfBox,heldReturnBox,plannedBox,renderFlowStats,toggleAutoReceiving,trafficPassingBay,requestTrafficYield,trafficAlternative,advanceAgent,agvTile,robotOccupier,returnWithOriginalCarrier,releasePickingCarrier,awaitPickingHandoff,wallTile,vehiclePosition,migrateExteriorDocks,expand,requestExtraTruck,extraTruckWait,nextInboundSchedule,autoStartDockUnloading,stockColorCounts,availableTallyGroups,queueTally,queueCount,queueAllCounts,advanceAudit,renderAudit,auditRouteStatus,assignAuditQueues,finishAuditProcessing,buyForklift,buyPackingMachine,vehicleFor,advanceVehicles,scheduleOutboundTruck,dockActionDone,scaleOccupancy,scaleFree,scaleIncoming,clockTime,upgradeRobotSpeed,rdState,rdTier,startRobotResearch,buildResearchLab,progressRobotResearch,upgradeRobotTier,agvTileOccupied,renderTasks,simulate,storageSummary,stored,avail,finishLeg,conveyorPath,deliveryDockBusy,advanceConveyors,nearestScale,rebalanceDockStaff,dockStaff,setRobotTarget,chooseAgentForLeg,assignTasks,pickingStatus,refreshTrucks,dockOccupancy,dockFree,beltPath,stageBelt,requestPickingOffer,buildPickingOffer,offerLines,advanceStageConveyors,repackDelivery,acceptTruck,unload,weigh,weighOne,splitBox,autoAssign,assignBox,putawayEligible:(id,k,l,c)=>{const b=state.boxes.find(x=>x.id===id);return !!(b&&b.status==='sorted'&&putawayLegal(b,k,l,c));},upgradeRack,buyRobot,hire,generateOffers,takeOrder,pickAddressBox,runLiftTest,routeRepair,liftStatus,jobLegs,cacheOwner,firstFreeColumn,columnBoxes,dismiss,advanceSeconds:fastForward,metrics:()=>({jobs:state.jobs.length,high:liftStatus().highJobs.length,blocked:liftStatus().blocked.length}),step:(n=1)=>fastForward(n*SHIFT/8),finishDay:()=>fastForward(Math.max(.01,SHIFT-state.time+.01)),paint:(x,y,t)=>{state.tool=t;paint(x,y);},network:(k)=>!!accessPath(k,'agv',all('sort')[0]),activeBoxes:dl99ActiveBoxes,boxWorld:(id)=>dl99BoxWorld(dl99FindBox(+id)||dl99FindBox(Number(String(id).split(':')[1]))),selectJourneyBox:(id)=>{dl99Auto=false;dl99Target=String(id).startsWith('box:')?String(id):`box:${id}`;dl99Refresh(true);return dl99Target;},journeyState:()=>({target:dl99Target,following:dl99Following,auto:dl99Auto}),roofMode:()=>dl200RoofMode,setRoofMode:(m)=>{if(['auto','open','closed'].includes(m)){dl200RoofMode=m;dl200RoofSync();render();}},roofOpenFactor:dl200RoofOpenFactor,flowOverlay:()=>dl201FlowOn,toggleFlowOverlay:()=>{dl201FlowToggle();return dl201FlowOn;},stationFlow:()=>dl201StationInfo(),layoutAssess:dl203Assess,layoutSuggest:dl203Suggest,layoutPrice:(type)=>TILE[type]?.[1]||0,blueprintTypes:()=>Object.keys(DL204_TYPES),blueprintSuggest:dl204Suggest,blueprintAssess:dl204Assess,blueprintCommit:dl204Commit,blueprintDiagnostics:dl204Diagnostics,conveyorBypassAssess,conveyorBypassCommit};
+window.DocklineQA={startRelocation372,validateSave:validate,advanceElapsed:(dt)=>{if(!dl369FastForwardBusy&&!dl369ImportBusy&&Number.isFinite(dt)&&dt>0&&dt<=1)advanceCompany(dt);},operationBusy:()=>dl369FastForwardBusy||dl369ImportBusy,cartonCount:dl330CartonCount,reconcileWorkerJobs:dl314ReconcileWorkerJobs,maintenanceWorkerPath:(from,to)=>path(from,to,'worker'),supplierRoute:(from,to,kind)=>path(from,to,kind),focusAt:(x,y,zoom)=>{if(zoom)camera.scale=Math.max(camera.scale,zoom);center(x,y);},fitMap:fitCamera,facilityBuild,facilityLimits,facilityLot,facilityState:ensureFacility,interiorState,interiorSolid,interiorAt,interiorRoomAt,interiorConnectivity,placeInteriorRoom,placeInteriorObject,moveWarehouseStation,replaceInteriorWall,moveInteriorEntity,removeInteriorEntity,rotateInteriorEntity,interiorBuildAt,renderInteriorEditor,lifeRoom,lifeEntry,lifePosition,lifeTarget,lifeFollow,lifeTick,lifeMetrics,visitLifeFacility,drawRoomFurniture,drawPatrols,settleAutomationPower,automationState,automationTech,automationPrice,automationHourlyCost,automationTick,installAutomation,automationStatus,setAutomationMode,toggleAutomation,renderAutomation,ensureWorkers,employeeDefaults,shiftActive,staffAvailable,staffEfficiency,staffExpenseRate,staffCounts,workforceTick,setStaffShift,setStaffFocus,setStaffAutoBreak,sendStaffBreak,trainStaff,renderWorkers,staffStatus,workplaceState,workplaceTick,workplaceSpend,employeeWage,siteWageBreakdown,rawShiftActive,overtimeActive,promoteEmployee,toggleOvertime,recruitWorker,buildWorkplace,recruitSupervisor,triggerSafetyIncident,createCrossWarehouseOrder,receiveCrossWarehouseShipment,notifyCrossPacking,completeCrossWarehouseOrder,exportCompany,refreshSiteUI:renderSiteSelector,currentSiteId,siteState,switchSite,registerNewSite,receiveRegionalShipment,createRegionalOrder,withSite,advanceCompany,cameraState:()=>({...camera}),handlingPose,handlingCartonColor,mapTool:()=>state.tool,state:()=>state,worldCreateOrder,worldStock:stockBySku,persist:save,ensureStationControl,stationCode,stationWorkers,stationJobs,hireStationOperator,releaseStationOperator,leastBusyStation,redistributeNewJobs,selectForkliftDrop,dropRoute,dropLoad,makeDockAction,dockActionDone,advanceConveyors,gameTimeAbsolute,gameClockAt,orderDeadlineDurations,applyOrderDeadlines,progressOrderStage,checkStageDeadlines,stageDeadlineText,storageReachability,storageFailureMessage,rackHandoff,canHelpDock,dockHasLocalWork,autoFlowStep,flowSnapshot,shelfBox,heldReturnBox,plannedBox,renderFlowStats,toggleAutoReceiving,trafficPassingBay,requestTrafficYield,trafficAlternative,advanceAgent,agvTile,robotOccupier,returnWithOriginalCarrier,releasePickingCarrier,awaitPickingHandoff,wallTile,vehiclePosition,migrateExteriorDocks,expand,requestExtraTruck,extraTruckWait,nextInboundSchedule,autoStartDockUnloading,stockColorCounts,availableTallyGroups,queueTally,queueCount,queueAllCounts,advanceAudit,renderAudit,auditRouteStatus,assignAuditQueues,finishAuditProcessing,buyForklift,buyPackingMachine,vehicleFor,advanceVehicles,scheduleOutboundTruck,dockActionDone,scaleOccupancy,scaleFree,scaleIncoming,clockTime,upgradeRobotSpeed,rdState,rdTier,startRobotResearch,buildResearchLab,progressRobotResearch,upgradeRobotTier,agvTileOccupied,renderTasks,simulate,storageSummary,stored,avail,finishLeg,conveyorPath,deliveryDockBusy,advanceConveyors,nearestScale,rebalanceDockStaff,dockStaff,setRobotTarget,chooseAgentForLeg,assignTasks,pickingStatus,refreshTrucks,dockOccupancy,dockFree,beltPath,stageBelt,requestPickingOffer,buildPickingOffer,offerLines,advanceStageConveyors,repackDelivery,acceptTruck,unload,weigh,weighOne,splitBox,autoAssign,assignBox,putawayEligible:(id,k,l,c)=>{const b=state.boxes.find(x=>x.id===id);return !!(b&&b.status==='sorted'&&putawayLegal(b,k,l,c));},upgradeRack,buyRobot,hire,generateOffers,takeOrder,pickAddressBox,runLiftTest,routeRepair,liftStatus,jobLegs,cacheOwner,firstFreeColumn,columnBoxes,dismiss,advanceSeconds:fastForward,metrics:()=>({jobs:state.jobs.length,high:liftStatus().highJobs.length,blocked:liftStatus().blocked.length}),step:(n=1)=>fastForward(n*SHIFT/8),finishDay:()=>fastForward(Math.max(.01,SHIFT-state.time+.01)),paint:(x,y,t)=>{state.tool=t;paint(x,y);},network:(k)=>!!accessPath(k,'agv',all('sort')[0]),activeBoxes:dl99ActiveBoxes,boxWorld:(id)=>dl99BoxWorld(dl99FindBox(+id)||dl99FindBox(Number(String(id).split(':')[1]))),selectJourneyBox:(id)=>{dl99Auto=false;dl99Target=String(id).startsWith('box:')?String(id):`box:${id}`;dl99Refresh(true);return dl99Target;},journeyState:()=>({target:dl99Target,following:dl99Following,auto:dl99Auto}),roofMode:()=>dl200RoofMode,setRoofMode:(m)=>{if(['auto','open','closed'].includes(m)){dl200RoofMode=m;dl200RoofSync();render();}},roofOpenFactor:dl200RoofOpenFactor,flowOverlay:()=>dl201FlowOn,toggleFlowOverlay:()=>{dl201FlowToggle();return dl201FlowOn;},stationFlow:()=>dl201StationInfo(),layoutAssess:dl203Assess,layoutSuggest:dl203Suggest,layoutPrice:(type)=>TILE[type]?.[1]||0,blueprintTypes:()=>Object.keys(DL204_TYPES),blueprintSuggest:dl204Suggest,blueprintAssess:dl204Assess,blueprintCommit:dl204Commit,blueprintDiagnostics:dl204Diagnostics,conveyorBypassAssess,conveyorBypassCommit};
 function migrateColumns(s){
  // Preserve all old v5.3 inventory and assigned jobs. C01 is a temporary cache,
  // C02/C03/C04 provide 3/3/2 capacity per rack level.
@@ -9325,6 +9358,7 @@ function migrateColumns(s){
   const key=loc.rack+'|'+loc.level;
   if(!grouped.has(key))grouped.set(key,[]);
   grouped.get(key).push({b,loc});
+  if(b.relocation372&&b.target){const t=b.target,tk=t.rack+'|'+t.level;if(!grouped.has(tk))grouped.set(tk,[]);grouped.get(tk).push({b,loc:t});}
  }
  for(const members of grouped.values()){
   const allocated={2:0,3:0,4:0};

@@ -12,7 +12,7 @@ function stock(s,sku){let forward=0,incoming=0,reserve=0,scanned=0;for(const b o
  if(b.sku!==sku||b.unknown||b.isPickPackage||!valid(b.qty))continue;
  if(b.status==='stored'&&isForward(b.location))forward+=b.qty;
  else if(['stored','upperStored'].includes(b.status))reserve+=b.qty;
- else if(['assigned','moving','cached'].includes(b.status)&&isForward(b.target))incoming+=b.qty;
+ else if((b.relocation372||['assigned','moving','cached'].includes(b.status))&&isForward(b.target))incoming+=b.qty;
  else if(b.status==='sorted')scanned+=b.qty;
  }return {forward,incoming,reserve,scanned,projected:forward+incoming};}
 function demand(s,sku){let n=0;for(const o of s.outOffers||[]){const lines=window.DocklineWMS?.normalize(o.lines??[{sku:o.sku,qty:o.qty}]);if(lines)n=Math.max(n,lines.find(l=>l.sku===sku)?.qty||0);}return n;}

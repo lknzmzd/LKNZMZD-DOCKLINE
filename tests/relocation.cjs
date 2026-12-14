@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+for(const n of [142,143])vm.runInNewContext(fs.readFileSync('src/scripts/script_'+n+'.js','utf8'),{window,document});
+const s={boxes:[{id:1,sku:'APP',qty:4,status:'stored',location:{rack:'1,1',level:3}},{id:2,sku:'APP',qty:20,status:'stored',location:{rack:'1,1',level:4}}],jobs:[],racks:{'1,1':{levels:4},'2,2':{levels:4}}};
+window.DocklineSlotting.configure(s,'APP',5,10);
+const w=window.DocklineRelocation;assert.deepEqual(Array.from(w.candidates(s,'APP').ids),[1]);
+const q={state:()=>s,startRelocation372(id,k,l,c){assert.equal(id,1);assert.equal(k,'2,2');return l===2&&c===3;}};
+assert.equal(w.request(q,'APP').ok,true);s.jobs.push({kind:'relocate372',boxId:1});
+assert.equal(w.request(q,'APP').ok,false);
+s.boxes[0].relocation372=true;s.boxes[0].target={rack:'2,2',level:1};s.boxes[0].status='reserved';
+assert.equal(window.DocklineSlotting.stock(s,'APP').incoming,4);
+console.log('PASS: whole reserve carton selection, site concurrency, destination fallback, pending relocation stock');

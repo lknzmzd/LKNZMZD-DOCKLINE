@@ -1,3 +1,8 @@
+## v3.7.2 — Physical reserve replenishment
+
+- Native three-leg relocation with conservative source/destination capacity reservations and exclusive caches.
+- Manual per-SKU whole carton requests and in-flight accounting. One relocation per site; full route/recovery verification remains outstanding.
+
 ## v3.7.1 — Inbound slotting and replenishment policy
 
 - Native SKU forward-zone slotting and forward-first picking; min/max and pending putaway accounting.
