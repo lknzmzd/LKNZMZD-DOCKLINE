@@ -1689,6 +1689,7 @@ function autoAssign(){
   low.sort((a,b)=>a.score-b.score);high.sort((a,b)=>a.score-b.score);
   const wantHigh=mode==='high'||(mode==='balanced'&&highReady&&state.assignmentCounter%3===1);
   let best=wantHigh?(high[0]||low[0]):(low[0]||high[0]);
+  best=window.DocklineSlotting?.choose(state,b,low,high,best,mode)||best;
   if(!best)continue;
   state.assignmentCounter++;
   const c=firstFreeColumn(best.k,best.l);if(!c)continue;b.status='assigned';b.target={rack:best.k,level:best.l,column:c};
@@ -1733,7 +1734,8 @@ function autoFlowStep(dt){
  const highReady=state.agents.some(a=>a.kind==='lift');
  const policy=state.putawayMode||'balanced';
  const wantHigh=highReady&&(policy==='high'||policy==='balanced'&&(state.assignmentCounter||0)%3===1);
- const slot=wantHigh?(high[0]||low[0]):(low[0]||high[0]);
+ let slot=wantHigh?(high[0]||low[0]):(low[0]||high[0]);
+ slot=window.DocklineSlotting?.choose(state,b,low,high,slot,policy)||slot;
  if(!slot)return; // Keep carton at scale; diagnose as no available/reachable rack.
  const col=firstFreeColumn(slot.k,slot.l);if(!col)return;
  b.status='assigned';b.target={rack:slot.k,level:slot.l,column:col}; // reserved address only; carton remains physically at the scale
@@ -2038,8 +2040,9 @@ function stockBySku(){
 }
 function offerLines(o){return Array.isArray(o.lines)?o.lines:(o.sku?[{sku:o.sku,qty:o.qty}]:[]);}
 function orderLabel(o){return offerLines(o).map(l=>`${l.qty}× ${PRODUCTS[l.sku]?.name||l.sku}`).join(' · ');}
+function nativeOrderLines(o){const totals=new Map();const lines=offerLines(o);if(!lines.length)return null;for(const l of lines){if(!l||!Object.hasOwn(PRODUCTS,l.sku)||!Number.isSafeInteger(l.qty)||l.qty<=0)return null;const n=(totals.get(l.sku)||0)+l.qty;if(!Number.isSafeInteger(n))return null;totals.set(l.sku,n);}return Array.from(totals,([sku,qty])=>({sku,qty}));}
 function offerStockCheck(o){
- const stock=stockBySku(), lines=window.DocklineWMS?.normalize(offerLines(o));return !!lines&&lines.every(l=>(stock[l.sku]||0)>=l.qty);
+ const stock=stockBySku(), lines=nativeOrderLines(o);return !!lines&&lines.every(l=>(stock[l.sku]||0)>=l.qty);
 }
 // Stage deadlines are absolute simulated seconds, not real-world timers.
 // Five real minutes = one game hour at 1×, and there are 24 game hours/day.
@@ -2148,7 +2151,8 @@ function allocatePickLines(lines,orderId){
  const allocations=[];
  for(const line of lines){
   let left=line.qty;
-  for(const b of state.boxes.filter(b=>['stored','upperStored'].includes(b.status)&&!b.unknown&&!b.isPickPackage&&b.sku===line.sku)){
+  const available=state.boxes.filter(b=>['stored','upperStored'].includes(b.status)&&!b.unknown&&!b.isPickPackage&&b.sku===line.sku);
+  for(const b of (window.DocklineSlotting?.pickOrder(state,line.sku,available)||available)){
    if(left<=0)break;
    const pickQty=Math.min(left,b.qty||0);if(pickQty<=0)continue;
    allocations.push({b,pickQty});left-=pickQty;
@@ -2160,7 +2164,7 @@ function allocatePickLines(lines,orderId){
 function takeOrder(id){
  const offer=state.outOffers.find(o=>o.id===id);if(!offer)return;
  if(!offerStockCheck(offer))return toast('Not enough stored, unreserved items for every SKU in this order.',true);
- const lines=window.DocklineWMS.normalize(offerLines(offer)),alloc=allocatePickLines(lines,offer.id);if(!alloc)return toast('Insufficient available units for this order.',true);
+ const lines=nativeOrderLines(offer),alloc=allocatePickLines(lines,offer.id);if(!alloc)return toast('Insufficient available units for this order.',true);
  for(const {b,pickQty} of alloc)if(b.status==='upperStored'){const ready=window.DocklineVertical?.preparePick?.(b,pickQty);if(!ready?.ok)return toast(ready?.error||'Upper-floor freight system unavailable.',true);}
  const order={...offer,lines,shipped:0,itemPicking:true};applyOrderDeadlines(order,alloc.length);state.orders.push(order);
  for(const {b,pickQty} of alloc){

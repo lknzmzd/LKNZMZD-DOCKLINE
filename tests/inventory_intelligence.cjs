@@ -13,3 +13,5 @@ assert.equal(api.snapshotState({boxes:[]}).slots.total,null);
 console.log('PASS: SKU availability, upper-floor stock, held cartons, packages, unidentified stock, individual offer gaps, data quality and read-only state');
 
 require('./wms.cjs');
+
+require('./slotting.cjs');

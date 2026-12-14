@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.7.0 — Advanced Warehouse Management (initial operational increment)**
+**v3.7.1 — Inventory Slotting & Replenishment (inbound increment)**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -58,3 +58,6 @@ GitHub Actions rebuilds the offline game, checks source equality and JavaScript 
 ## Repository policy
 
 Keep private credentials, personal save files and machine-specific configuration out of Git. No open-source license has been granted by this repository initialization. See `docs/IMPORT.md` for the scope of validation.
+
+### Slotting
+Storage → Forward stock · replenishment policy. Per-site SKU min/max controls prefer L01–L02 in balanced putaway and forward-first order allocation. Existing native jobs, route validation and capacity remain authoritative. No reserve-carton relocation. See [scope](docs/SLOTTING_371.md).

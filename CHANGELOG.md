@@ -1,3 +1,8 @@
+## v3.7.1 — Inbound slotting and replenishment policy
+
+- Native SKU forward-zone slotting and forward-first picking; min/max and pending putaway accounting.
+- Release title synchronization and regression checks. Reserve relocation remains unimplemented.
+
 ## v3.7.0 — Advanced WMS (initial operational increment)
 
 - Native wave release, cumulative stock feasibility and repeated SKU allocation fix.

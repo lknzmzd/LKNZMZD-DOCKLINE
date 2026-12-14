@@ -164,6 +164,25 @@ def legacy(browser):
     ctx.close()
     print("PASS: original v3.4.8 native export imported into current v5 schema",flush=True)
 
+def slotting(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),w=DocklineSlotting;
+      const sku='APP',rack=Object.keys(s.racks)[0];
+      if(!rack)throw Error('Missing rack');
+      const boxId=s.nextId++;
+      const b={id:boxId,sku,qty:4,gross:10,status:'sorted',target:null,location:null,unknown:false};
+      s.boxes=[b];s.jobs=[];
+      s.putawayMode='balanced';
+      w.configure(s,sku,5,20);
+      q.autoAssign();
+      return {status:b.status,target:b.target,jobs:s.jobs.filter(j=>j.boxId===boxId).map(j=>j.kind),rule:q.exportCompany().wmsSlotting.rules.APP,panel:!!document.getElementById('dl371Slotting')};
+    }""")
+    assert v["status"]=="assigned" and v["target"]["level"] in (1,2) and v["jobs"]==["putaway"] and v["rule"]["min"]==5 and v["panel"],v
+    assert not errors,errors
+    ctx.close()
+    print("PASS: SKU policy drives native physical putaway reservation and persists",flush=True)
+
 def wms(browser):
     ctx,p,errors=boot(browser)
     v=p.evaluate("""()=>{
@@ -171,6 +190,7 @@ def wms(browser):
       const rack=Object.keys(s.racks)[0];
       if(!rack)throw Error('No rack');
       const boxId=s.nextId++,orderId=s.nextId++;
+      s.boxes=s.boxes.filter(b=>b.sku!=='APP');
       s.boxes.push({id:boxId,sku:'APP',qty:5,gross:10,status:'stored',location:{rack,level:1,column:2},target:null,unknown:false});
       s.outOffers=[{id:orderId,lines:[{sku:'APP',qty:2},{sku:'APP',qty:3}],qty:5,fee:1000,pickHours:8,packHours:16}];
       const r=w.release(q,1),jobs=s.jobs.filter(j=>j.boxId===boxId&&j.kind==='retrieve');
@@ -193,4 +213,5 @@ if __name__=="__main__":
         ctx.close()
         legacy(browser)
         wms(browser)
+        slotting(browser)
         browser.close()
