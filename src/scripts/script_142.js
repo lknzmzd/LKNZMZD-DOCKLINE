@@ -20,7 +20,7 @@ function choose(s,b,low,high,fallback,mode){
  const r=rule(s,b.sku);if(!r||mode!=='balanced'||b.unknown||b.isPickPackage||!valid(b.qty)||!b.qty)return fallback;
  const {projected}=stock(s,b.sku);
  if(projected>=r.max)r.refill=false;else if(projected<r.min)r.refill=true;
- const forward=low.find(isForward),reserve=low.find(x=>!isForward(x))||high[0];
+ const forward=low.find(x=>x.l===1||x.l===2),reserve=low.find(x=>x.l!==1&&x.l!==2)||high[0];
  if(r.refill&&projected<r.max&&forward&&projected+b.qty<=r.max)return forward;
  return reserve||fallback; // soft policy: native capacity and legal routes remain authoritative
 }
