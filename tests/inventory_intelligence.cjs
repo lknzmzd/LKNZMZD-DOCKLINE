@@ -17,3 +17,5 @@ require('./wms.cjs');
 require('./slotting.cjs');
 
 require('./relocation.cjs');
+
+require('./replenishment.cjs');

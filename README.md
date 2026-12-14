@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.7.2 — Physical Reserve Replenishment**
+**v3.7.3 — Automated Replenishment**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -64,3 +64,6 @@ Storage → Forward stock · replenishment policy. Per-site SKU min/max controls
 
 ### Physical relocation
 Storage → Physical reserve replenishment. Request one whole reserve carton from a different base rack into a forward slot. Native three-leg handling, conservative dual address/cache reservation, no automatic dispatch. See [scope](docs/RELOCATION_372.md).
+
+### Replenishment orchestration
+Storage → Automatic replenishment & history. Opt-in min-max or largest-alternative-offer demand mode, site-specific bounded history, pre-assignment cancellation and conservative custody recovery holds. See [scope](docs/REPLENISHMENT_373.md).

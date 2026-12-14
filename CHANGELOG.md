@@ -1,3 +1,8 @@
+## v3.7.3 — Automated replenishment
+
+- Opt-in simulation-clock min-max and offer-demand scheduling, bounded history, safe queued cancellation and custody hold.
+- Native route integration regression with save/import. Single relocation per warehouse retained.
+
 ## v3.7.2 — Physical reserve replenishment
 
 - Native three-leg relocation with conservative source/destination capacity reservations and exclusive caches.

@@ -164,6 +164,40 @@ def legacy(browser):
     ctx.close()
     print("PASS: original v3.4.8 native export imported into current v5 schema",flush=True)
 
+def auto_replenishment(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),w=DocklineReplenishment,racks=Object.keys(s.racks);
+      s.boxes=[];s.jobs=[];s.outOffers=[];s.autoReceiving=false;
+      for(const a of s.agents){if(a.kind==='worker'){q.setStaffShift(a.id,'flex');q.setStaffAutoBreak(a.id,false);}}
+      s.robotTarget.inbound=0;
+      const id=s.nextId++,b={id,sku:'APP',qty:4,gross:10,status:'stored',location:{rack:racks[0],level:3,column:2},target:null,unknown:false,orderId:null};s.boxes.push(b);
+      DocklineSlotting.configure(s,'APP',3,8);w.configure(s,'minmax');
+      q.advanceElapsed(.15);
+      const j=s.jobs.find(j=>j.kind==='relocate372');
+      if(!j)return {scheduled:false};
+      const cancelled=q.cancelRelocation373(j.id);
+      if(!cancelled)return {scheduled:true,cancelled};
+      w.configure(s,'minmax');q.advanceElapsed(.15);
+      const active=s.jobs.find(j=>j.kind==='relocate372');
+      if(!active)return {scheduled:true,cancelled,rescheduled:false};
+      return {scheduled:true,cancelled,rescheduled:true,id,job:active.id,save:q.exportCompany()};
+    }""")
+    assert v["scheduled"] and v["cancelled"] and v["rescheduled"],v
+    upload(p,v["save"])
+    got=p.evaluate("""({id,job})=>{
+      const q=DocklineQA,s=q.state(),w=DocklineReplenishment;
+      const restored=s.jobs.some(j=>j.id===job&&j.kind==='relocate372');
+      // Advance the actual native simulation rather than invoking finishLeg.
+      for(let n=0;n<1800&&s.jobs.some(j=>j.id===job);n++)q.advanceElapsed(.15);
+      const b=s.boxes.find(x=>x.id===id),r=w.inspect(s,q.gameTimeAbsolute());
+      return {restored,status:b?.status,level:b?.location?.level,qty:b?.qty,retired:!s.jobs.some(j=>j.id===job),completed:r.history.some(h=>h.jobId===job&&h.event==='completed'),valid:q.validateSave(q.exportCompany())};
+    }""",{"id":v["id"],"job":v["job"]})
+    assert got["restored"] and got["status"]=="stored" and got["level"] in (1,2) and got["qty"]==4 and got["retired"] and got["completed"] and got["valid"],got
+    assert not errors,errors
+    ctx.close()
+    print("PASS: auto trigger, queued cancellation, save/import and native worker route completion",flush=True)
+
 def relocation(browser):
     ctx,p,errors=boot(browser)
     v=p.evaluate("""()=>{
@@ -239,4 +273,5 @@ if __name__=="__main__":
         wms(browser)
         slotting(browser)
         relocation(browser)
+        auto_replenishment(browser)
         browser.close()
