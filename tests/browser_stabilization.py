@@ -123,6 +123,29 @@ def storage(page,ids):
     result=page.evaluate("""ids=>({ids:DocklineQA.state().boxes.filter(b=>ids.includes(b.id)).map(b=>b.id),v:DocklineQA.exportCompany().v,regional:Object.keys(DocklineQA.exportCompany().multiSiteSaves).length})""",ids)
     assert sorted(result["ids"])==sorted(ids) and result["v"]==5 and result["regional"]==1,result
     print("PASS: quota failure preserves current/backup; corrupt primary reload restores valid regional company",flush=True)
+    # A primary may satisfy structural validation but fail in native migration.
+    # A failed primary must not replace the proven backup on the next save.
+    v=page.evaluate("""({current,backup})=>{
+      const q=DocklineQA;
+      q.persist();
+      const good=localStorage.getItem(current),bad=JSON.parse(good);
+      bad.auditVersion=1;bad.auditJobs=[null];
+      const structurallyValid=q.validateSave(bad);
+      localStorage.setItem(backup,good);
+      localStorage.setItem(current,JSON.stringify(bad));
+      return {structurallyValid,good};
+    }""",{"current":CURRENT,"backup":BACKUP})
+    assert v["structurallyValid"],v
+    page.reload(wait_until="domcontentloaded",timeout=90000)
+    page.wait_for_function("Boolean(window.DocklineQA?.state?.())",timeout=20000)
+    recovered=page.evaluate("""({current,backup,ids})=>{
+      const q=DocklineQA,s=q.state(),before=localStorage.getItem(backup);
+      q.persist();
+      const saved=JSON.parse(localStorage.getItem(current)),b=JSON.parse(localStorage.getItem(backup));
+      return {ids:s.boxes.filter(x=>ids.includes(x.id)).map(x=>x.id),backupSafe:!b.auditJobs?.includes(null),primarySafe:!saved.auditJobs?.includes(null),priorSafe:!JSON.parse(before).auditJobs?.includes(null)};
+    }""",{"current":CURRENT,"backup":BACKUP,"ids":ids})
+    assert sorted(recovered["ids"])==sorted(ids) and recovered["backupSafe"] and recovered["primarySafe"] and recovered["priorSafe"],recovered
+    print("PASS: migration-failing primary falls back and cannot poison the good backup",flush=True)
 
 def legacy(browser):
     old,p,errors=boot(browser,"legacy/v3.5.4/Dockline_v3.4.8_Playable.html")

@@ -1032,12 +1032,13 @@ function save(){if(simulatingBackground)return;window.DocklineFinance?.reconcile
  if(!validate(exported))throw Error('Save validation failed; the current company remains in memory');
  const previous=localStorage.getItem(SAVE);
  let backupWarning='';
- if(previous&&previous!==next){
+ if(previous&&previous!==next&&previous!==dl369RejectedPrimary){
   let validPrevious=false;
   try{validPrevious=validate(JSON.parse(previous));}catch(_){}
   if(validPrevious){try{localStorage.setItem('dockline-storage-v3-backup',previous);}catch(e){backupWarning='Backup not refreshed: '+String(e?.message||e);}}
  }
  if(previous!==next)localStorage.setItem(SAVE,next);
+ dl369RejectedPrimary=null;
  window.DocklineSaveHealth300={source:'current',key:SAVE,reason:backupWarning};
  if(backupWarning)console.warn('Dockline: '+backupWarning);
  }catch(e){window.DocklineSaveHealth300={source:'error',reason:String(e?.message||e)};console.warn('Dockline: autosave unavailable; export your company JSON.',e);}}
@@ -1424,6 +1425,7 @@ function receiveCrossWarehouseShipment(siteId,shipment){
 }
 
 // v3.6.9: one native cargo allowlist for autosave, recovery and direct import.
+let dl369RejectedPrimary=null;
 const DL369_CARGO_STATES=new Set(['truck','dock','forkdrop','toScale','atScale','overweight','sorted','assigned','moving','cached','stored','reserved','retrieving','lowered','atPick','atPack','packing','crossDock','crossPicked','atOutbound','shipped','returning','returnCached','depleted','tallying','counting','upperStored','upperReserved','verticalQueuedUp','verticalTransit']);
 function dl369Record(x){return !!x&&typeof x==='object'&&!Array.isArray(x);}
 function dl369Rows(s){
@@ -1452,10 +1454,13 @@ function load(){
   try{raw=localStorage.getItem(key);}catch(e){window.DocklineSaveHealth300={source:'unavailable',reason:'Browser storage unavailable'};return null;}
   if(!raw)continue;
   try{const data=JSON.parse(raw);if(validate(data)){
+   // Validation alone cannot prove every legacy migration will succeed.
+   // Only accept a candidate after native migration completes.
+   const restored=importCompany(data);
    window.DocklineSaveHealth300={source:key===SAVE?'current':key==='dockline-storage-v3-backup'?'backup':'legacy',key,reason:newestWasBad?'Previous save invalid; loaded another validated record.':''};
-   return data;
+   return restored;
   }}catch(e){}
-  if(key===SAVE)newestWasBad=true;
+  if(key===SAVE){newestWasBad=true;dl369RejectedPrimary=raw;}
  }
  window.DocklineSaveHealth300={source:'new',reason:newestWasBad?'Newest save invalid; no valid backup found.':''};return null;
 }
@@ -9389,7 +9394,7 @@ function migrateItemQuantities(s){
  if(repacked)s.events.unshift({day:s.day,title:'Legacy stock repacked',msg:`${repacked} additional cartons staged for sorting and putaway, preserving all imported item quantities. Assign these cartons to free rack addresses.`});
  return s;
 }
-state=importCompany(load()||fresh());refreshTrucks();state.putawayMode=state.putawayMode||'balanced';state.assignmentCounter=state.assignmentCounter||0;state.running=false;bind();sizeCanvas();render();new ResizeObserver(sizeCanvas).observe($('scene'));requestAnimationFrame(frame);
+state=load()||importCompany(fresh());refreshTrucks();state.putawayMode=state.putawayMode||'balanced';state.assignmentCounter=state.assignmentCounter||0;state.running=false;bind();sizeCanvas();render();new ResizeObserver(sizeCanvas).observe($('scene'));requestAnimationFrame(frame);
 })();
 
 
