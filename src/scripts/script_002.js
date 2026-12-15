@@ -2169,10 +2169,11 @@ function takeOrder(id){
  const lines=nativeOrderLines(offer),alloc=allocatePickLines(lines,offer.id);if(!alloc)return toast('Insufficient available units for this order.',true);
  for(const {b,pickQty} of alloc)if(b.status==='upperStored'){const ready=window.DocklineVertical?.preparePick?.(b,pickQty);if(!ready?.ok)return toast(ready?.error||'Upper-floor freight system unavailable.',true);}
  const order={...offer,lines,shipped:0,itemPicking:true};applyOrderDeadlines(order,alloc.length);state.orders.push(order);
+ const cancellationSafe=alloc.every(({b})=>b.status==='stored'&&validRackLocation(b.location)&&!b.target&&!b.cacheRack&&!b.relocation372&&b.orderId==null);if(cancellationSafe)order.cancellable375=true;
  for(const {b,pickQty} of alloc){
   if(b.status==='upperStored'){window.DocklineVertical?.reservePick?.(b,pickQty,order.id);continue;}
   b.status='reserved';b.orderId=order.id;
-  {const j={id:state.nextId++,kind:'retrieve',boxId:b.id,pickQty,step:0,agentId:null,flow:4};assignOrderStation(j);state.jobs.push(j);}
+  {const j={id:state.nextId++,kind:'retrieve',boxId:b.id,pickQty,step:0,agentId:null,flow:4};if(cancellationSafe)j.origin375={orderId:order.id,sku:b.sku,qty:b.qty,pickQty,rack:b.location.rack,level:b.location.level,column:b.location.column};assignOrderStation(j);state.jobs.push(j);}
  }
  state.outOffers=state.outOffers.filter(o=>o.id!==id);
  log('Parallel picking jobs assigned',`${offer.qty} individual items across ${lines.length} SKU lines, from ${alloc.length} cartons. Picking due ${gameClockAt(order.pickDeadlineAt)} (${MONEY(order.pickPenaltyAmount)} late penalty); packing due ${gameClockAt(order.packDeadlineAt)} (${MONEY(order.packPenaltyAmount)} late penalty).`);save();render();
@@ -3507,7 +3508,7 @@ function assignTasks(){
   const selected=chooseAgentForLeg(j,leg,b);if(!selected)continue;
   const {a,route:r}=selected;
   if(j.kind==='receive'){b.status='toScale';b.scaleTarget=K(...leg.to);}
-  j.agentId=a.id;if(j.kind==='relocate372')j.everAssigned373=true;a.work=j.id;a.phase='toStart';a.from=leg.from;a.to=leg.to;
+  j.agentId=a.id;if(j.kind==='retrieve')delete j.origin375;if(j.kind==='relocate372')j.everAssigned373=true;a.work=j.id;a.phase='toStart';a.from=leg.from;a.to=leg.to;
   a.route=trafficAwarePath(a,r).slice(1);a.service=leg.service*(a.kind==='worker'?1.3:a.kind==='pickArm'?1/(2.5+.65*(a.autoLevel||1)+.15*rdLevel('sensors')):a.kind==='packMachine'?1/3:['lift','packbot'].includes(a.kind)?1/(a.speedLevel||1):1)*rdServiceMultiplier(a)/staffEfficiency(a,leg.stage);a.wait=0;a.carrying=false;
   if(j.kind==='liftTest')continue;
   if(j.kind==='auditCarry'&&((j.direction==='in'&&j.step===0)||(j.direction==='out'&&j.step===1)))b.cacheRack=b.location.rack;

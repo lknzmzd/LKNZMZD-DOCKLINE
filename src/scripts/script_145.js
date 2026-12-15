@@ -17,8 +17,8 @@ function status(o,clock){
 function inspect(s,clock){
  const byId=new Map((s.orders||[]).map(o=>[o.id,o]));
  return records(s).map(w=>{
- const orders=w.orders.map(id=>({id,...status(byId.get(id),clock)}));
- return {...w,orders,status:orders.length===0?'failed':orders.some(o=>o.stage==='missing'||o.stage==='unknown')?'attention':orders.every(o=>o.stage==='shipped')?'complete':orders.some(o=>o.exceptions.length)?'attention':'active'};
+ const orders=w.orders.map(id=>({id,...(!byId.has(id)&&Array.isArray(w.cancelled375)&&w.cancelled375.includes(id)?{stage:'cancelled',exceptions:[]}:status(byId.get(id),clock))}));
+ return {...w,orders,status:orders.length===0?'failed':orders.some(o=>o.stage==='missing'||o.stage==='unknown')?'attention':orders.every(o=>['shipped','cancelled'].includes(o.stage))?'complete':orders.some(o=>o.exceptions.length)?'attention':'active'};
  }).reverse();
 }
 function release(q,max=5){

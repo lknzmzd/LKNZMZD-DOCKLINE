@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.7.4 — Tracked Waves & Fulfillment Exceptions**
+**v3.7.5 — Order Exception & Recovery**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -70,3 +70,6 @@ Storage → Automatic replenishment & history. Opt-in min-max or largest-alterna
 
 ### Tracked waves
 Orders → Tracked waves & fulfillment exceptions. Release a persistent wave, monitor native order stages and late deadlines. Up to 100 site-local records, pruning completed or failed waves only. Existing untracked release remains available. No cancellation or inventory rollback.
+
+### Order recovery
+Orders → Order exception & recovery. Pause and cancel only newly released, never-assigned base-rack customer orders with provable intact reservations, before deadlines. No refund or penalty changes; no automatic recovery of in-flight cargo. History bounded to 100 cancellations.

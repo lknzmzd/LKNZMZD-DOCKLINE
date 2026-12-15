@@ -1,3 +1,9 @@
+## v3.7.5 — Order exception and recovery
+
+- Correct release metadata mismatch that blocked v3.7.4 browser validation.
+- Conservative cancellation of untouched base-rack reservations, persisted wave outcomes and task exception visibility.
+- Add regression tests; no automatic reassignment or in-flight rollback.
+
 ## v3.7.4 — Tracked waves and fulfillment exceptions
 
 - Persistent site-local wave membership with native order acceptance, stage tracking, deadline exceptions and bounded history.

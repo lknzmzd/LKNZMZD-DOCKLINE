@@ -264,6 +264,7 @@ def tracked_waves(browser):
     v=p.evaluate("""()=>{
       const q=DocklineQA,s=q.state(),rack=Object.keys(s.racks)[0];
       const id=s.nextId++,boxId=s.nextId++;
+      s.boxes=s.boxes.filter(b=>b.sku!=='APP');
       s.boxes.push({id:boxId,sku:'APP',qty:5,gross:10,status:'stored',location:{rack,level:1,column:2},target:null,unknown:false});
       s.outOffers=[{id,lines:[{sku:'APP',qty:5}],qty:5,fee:1000,pickHours:8,packHours:16}];
       const r=DocklineWaves.release(q,1);
@@ -276,6 +277,26 @@ def tracked_waves(browser):
     assert not errors,errors
     ctx.close()
     print("PASS: native tracked wave survives export/import",flush=True)
+
+def recovery(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),rack=Object.keys(s.racks)[0];
+      const id=s.nextId++,boxId=s.nextId++;
+      s.boxes=s.boxes.filter(b=>b.sku!=='APP');
+      s.boxes.push({id:boxId,sku:'APP',qty:4,gross:10,status:'stored',location:{rack,level:1,column:2},target:null,unknown:false});
+      s.outOffers=[{id,lines:[{sku:'APP',qty:2}],qty:2,fee:1000,pickHours:8,packHours:16}];
+      const wave=DocklineWaves.release(q,1),cash=s.cash;
+      const result=DocklineRecovery.cancel(q,id),again=DocklineRecovery.cancel(q,id);
+      return {wave,result,again,qty:s.boxes.find(b=>b.id===boxId).qty,status:s.boxes.find(b=>b.id===boxId).status,cash:s.cash===cash,save:q.exportCompany()};
+    }""")
+    assert v["result"]["ok"] and not v["again"]["ok"] and v["qty"]==4 and v["status"]=="stored" and v["cash"],v
+    upload(p,v["save"])
+    got=p.evaluate("DocklineWaves.inspect(DocklineQA.state(),DocklineQA.gameTimeAbsolute())")
+    assert got[0]["orders"][0]["stage"]=="cancelled",got
+    assert not errors,errors
+    ctx.close()
+    print("PASS: native untouched cancellation and persisted wave outcome",flush=True)
 
 if __name__=="__main__":
     with sync_playwright() as pw:
@@ -293,4 +314,5 @@ if __name__=="__main__":
         relocation(browser)
         auto_replenishment(browser)
         tracked_waves(browser)
+        recovery(browser)
         browser.close()

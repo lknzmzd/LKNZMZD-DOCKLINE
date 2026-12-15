@@ -1,0 +1,3 @@
+# Order recovery 3.7.5
+
+Only native takeOrder allocations created in this release with intact base-rack origin markers qualify. Native dispatch deletes origin marker before first assignment. Cancellation requires paused state, no busy operation, no deadlines crossed, no penalties, no shipment or picking progress, exact manifest and unique carton/job custody, no cross-site orders or vehicle. Restores original carton availability, removes order and jobs, records site-local history and wave cancellation. No cash changes or offer regeneration. Existing orders without markers are deliberately excluded. No automatic reassignment; unassigned is not proof of failure. Full browser validation pending.

@@ -45,6 +45,7 @@ jobs:
           node tests/resource_planning.cjs src/scripts/script_139.js
           node tests/performance_benchmark.cjs src/scripts/script_140.js
           node tests/waves.cjs
+          node tests/recovery.cjs
           python -m unittest discover -s tests -p test_compare_benchmarks.py
           python scripts/package_release.py
       - name: Install pinned Chromium test dependency
