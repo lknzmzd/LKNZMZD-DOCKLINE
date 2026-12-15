@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Dockline v3.7.3 — Automated Replenishment</title><meta name="dockline-release-title" content="Dockline v3.7.3 — Automated Replenishment"/><meta content="#07121b" name="theme-color"/><style>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Dockline v3.7.5 — Order Exception &amp; Recovery</title><meta name="dockline-release-title" content="Dockline v3.7.5 — Order Exception &amp; Recovery"/><meta content="#07121b" name="theme-color"/><style>
 
 :root{--bg:#07121b;--panel:#102331;--panel2:#142c3a;--stroke:#294554;--txt:#e6f3f3;--dim:#92aebb;--lime:#c9f682;--blue:#71d6eb;--amber:#ffc17a;--red:#ff8a89;--ok:#8ae7b7}
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{color:var(--txt);background:var(--bg);font:13px/1.4 Inter,system-ui,Arial,sans-serif}button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}h1,h2,h3,p{margin:0}button{border:1px solid var(--stroke);background:#1a3241;border-radius:9px;padding:9px 11px;font-weight:750}button:hover:not(:disabled){border-color:var(--lime)}button.primary{background:var(--lime);border-color:var(--lime);color:#1c3016}button.blue{background:#214756;border-color:#4c8192}button.selected{background:#c9f682;color:#14271c}button.small{font-size:11px;padding:6px 9px}button.warn{color:#ffd39e}button.bad{color:var(--red)}.eyebrow{color:var(--lime);font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:900}.muted,.hint{color:var(--dim)}.hint{font-size:11px}.logo{font-size:20px;font-weight:900;letter-spacing:-.9px}.logo b{color:var(--lime)}.header{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:#0d1d28;border-bottom:1px solid var(--stroke);gap:16px}.brand small{display:block;color:var(--dim);font-size:9px;letter-spacing:1.4px}.stats{display:flex;gap:18px;flex-wrap:wrap}.stat span{display:block;font-size:9px;color:var(--dim);letter-spacing:1.5px;font-weight:800}.stat strong{font-size:19px}.layout{display:grid;grid-template-columns:214px minmax(350px,1fr) 380px;height:calc(100vh - 74px);min-height:650px}.sidebar,.right{background:#0e202d;overflow:auto;border-right:1px solid var(--stroke);padding:13px}.right{border-right:0;border-left:1px solid var(--stroke)}.sidebar h2{font-size:18px;margin:6px 0}.sidebar .help{font-size:11px;color:var(--dim);margin:8px 0 14px}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tool{padding:10px 5px;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;background:#152b39}.tool .symbol{font-size:20px}.tool strong{font-size:11px}.tool small{font-size:10px;opacity:.72}.sub{margin-top:14px;background:#0c1b27;border:1px solid #25404e;border-radius:12px;padding:12px}.sub h3{font-size:13px;margin-bottom:9px}.sub .row{margin:6px 0}.mapcol{display:flex;flex-direction:column;min-width:0;overflow:hidden}.maphead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid var(--stroke);background:#112531;flex-wrap:wrap}.maphead h1{font-size:20px}.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.scene{position:relative;flex:1;min-height:370px;background:#122936;overflow:hidden;cursor:crosshair;touch-action:none}.scene canvas#floor{display:block;width:100%;height:100%}.badge-map{position:absolute;top:10px;left:10px;background:#0d2530de;border:1px solid #3c6268;padding:7px 10px;border-radius:9px;pointer-events:none;font-size:11px}.maphelp{position:absolute;bottom:10px;left:10px;background:#091c2bdc;padding:7px 9px;border-radius:7px;color:#b3ccd4;pointer-events:none;font-size:10px;max-width:70%}.scene .minimap{position:absolute;right:10px;bottom:12px;background:#0a1d29e8;border:1px solid #325061;border-radius:9px;width:160px;height:115px}.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:11px 14px;border-top:1px solid var(--stroke);background:#101f2b}.bar .grow{flex:1;min-width:120px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:sticky;top:-13px;background:#0e202d;padding:2px 0 10px;z-index:3}.tabs button{font-size:11px;padding:9px 3px}.tabs button.active{background:var(--lime);border-color:var(--lime);color:#132318}.pane{display:block}.pane.hidden{display:none}.panehead{margin:4px 0 13px}.panehead h2{font-size:20px}.panehead p{color:var(--dim);font-size:11px;margin-top:5px}.card{background:#142b39;border:1px solid #2a4755;border-radius:12px;padding:12px;margin-bottom:9px}.card h3{font-size:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.row.wrap{flex-wrap:wrap}.item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1px solid #26414c;padding:8px 0}.item:last-child{border-bottom:0}.subtext{font-size:11px;color:var(--dim);margin-top:3px}.chip{font-size:10px;font-weight:800;border-radius:999px;padding:3px 7px;background:#204352;color:var(--blue);white-space:nowrap}.chip.good{background:#204134;color:var(--ok)}.chip.warn{background:#413322;color:var(--amber)}.chip.bad{background:#48242a;color:var(--red)}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:9px 0}.flow>div{background:#14303a;border:1px solid #28515a;text-align:center;padding:7px 3px;font-size:9px;border-radius:7px;color:#b0c8ce}.flow b{display:block;font-size:14px;color:var(--lime)}.split{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #24404b}.split:last-child{border-bottom:0}.split strong{color:var(--txt)}.meter{height:7px;border-radius:999px;background:#1d3b47;overflow:hidden;margin-top:6px}.meter b{display:block;height:100%;background:var(--lime)}.address-list{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}.address-list button{padding:7px 2px;font-size:10px}.address-list .full{border-color:#6c4949;color:#ffb0ab}.address-list .tall{border-color:#56749d;color:#a8d8ff}.boxline{padding:9px 0;border-bottom:1px solid #2a4651}.boxline:last-child{border:0}.boxline.active{background:#1c3b41;border-radius:6px;padding:9px}.quick{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.note{color:#bed6de;background:#142e3a;border:1px solid #2c5058;border-radius:10px;padding:10px;margin-bottom:9px;font-size:11px}.note.warn{color:#ffdbac;background:#302718;border-color:#684b27}.event{padding:9px 0;border-bottom:1px solid #243c4b}.event strong{font-size:11px}.event p{font-size:11px;color:var(--dim);margin-top:4px}.feed{max-height:240px;overflow:auto}.toastbox{position:fixed;bottom:14px;right:14px;display:grid;gap:6px;z-index:30}.toast{background:#1e3c4a;padding:11px 14px;border:1px solid #6a94a2;border-radius:10px;max-width:340px;box-shadow:0 10px 24px #071017}.toast.bad{border-color:#c86666}.actions .small{padding:6px 8px}.foot{margin-top:14px;color:#7594a4;font-size:10px;line-height:1.65}.lineheight{line-height:1.6}
@@ -2823,7 +2823,7 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
 #dl357Chooser .dl357-foot{font-size:10px;color:#9fbbc0}
 @media(max-width:700px){#dl357Chooser{width:min(310px,calc(100% - 10px));max-height:min(300px,44%);padding:8px;gap:5px}#dl357Chooser .dl357-choice{min-height:48px}#dl357Chooser .dl357-list{gap:4px}}
 </style></head><body>
-<header class="header"><div class="brand"><div class="logo">DOCKLINE <b>WAREHOUSE</b></div><small>YOUR LOGISTICS COMPANY / V3.7.3</small></div><div class="stats"><div class="stat primary-stat"><span>DAY &amp; TIME</span><strong id="statDay">01 · 00:00</strong></div><div class="stat secondary-stat"><span>HOURLY WAGES</span><strong id="statPayroll">€75</strong></div><div class="stat primary-stat"><span>CASH BALANCE</span><strong id="statCash">€0</strong></div><div class="stat primary-stat"><span>BOXES ON RACKS</span><strong id="statStored">0</strong></div><div class="stat secondary-stat"><span>STORED ITEMS</span><strong id="statItems">0</strong></div><div class="stat primary-stat"><span>EMPTY / CAPACITY</span><strong id="statSlots" title="Physically empty / total permanent shelf spaces; many empty slots may be reserved">0 / 0</strong></div><div class="stat secondary-stat"><span>AGV / LIFT</span><strong id="statFleet">1 / 0</strong></div><div class="stat secondary-stat"><span>INBOUND BUFFER</span><strong id="statDocks">0/75</strong></div><div class="stat secondary-stat"><span>SHIPPED ITEMS</span><strong id="statShipped">0</strong></div></div><div class="header-right"><div aria-live="polite" class="operating-status" id="operationStatus" role="status">● Warehouse paused</div><button class="dl-header-button" id="dlCommandOpen" type="button">🏠 Company home</button><button aria-label="Open help and controls" class="help-button" id="openGuide" type="button">?  Help</button></div></header>
+<header class="header"><div class="brand"><div class="logo">DOCKLINE <b>WAREHOUSE</b></div><small>YOUR LOGISTICS COMPANY / V3.7.5</small></div><div class="stats"><div class="stat primary-stat"><span>DAY &amp; TIME</span><strong id="statDay">01 · 00:00</strong></div><div class="stat secondary-stat"><span>HOURLY WAGES</span><strong id="statPayroll">€75</strong></div><div class="stat primary-stat"><span>CASH BALANCE</span><strong id="statCash">€0</strong></div><div class="stat primary-stat"><span>BOXES ON RACKS</span><strong id="statStored">0</strong></div><div class="stat secondary-stat"><span>STORED ITEMS</span><strong id="statItems">0</strong></div><div class="stat primary-stat"><span>EMPTY / CAPACITY</span><strong id="statSlots" title="Physically empty / total permanent shelf spaces; many empty slots may be reserved">0 / 0</strong></div><div class="stat secondary-stat"><span>AGV / LIFT</span><strong id="statFleet">1 / 0</strong></div><div class="stat secondary-stat"><span>INBOUND BUFFER</span><strong id="statDocks">0/75</strong></div><div class="stat secondary-stat"><span>SHIPPED ITEMS</span><strong id="statShipped">0</strong></div></div><div class="header-right"><div aria-live="polite" class="operating-status" id="operationStatus" role="status">● Warehouse paused</div><button class="dl-header-button" id="dlCommandOpen" type="button">🏠 Company home</button><button aria-label="Open help and controls" class="help-button" id="openGuide" type="button">?  Help</button></div></header>
 <section class="dl-quickbar" aria-label="Beginner dashboard"><strong>YOUR NEXT STEP</strong><p>Start the simulation, receive products and deliver customer orders. All other systems are optional.</p><button id="dl257Open" type="button" class="dl-quiet">📦 Packing station</button><button id="dlQuickOpen" type="button">🏠 What should I do?</button><button id="dlGoNext" type="button" class="dl-quiet">Guide me →</button><button id="dlAssistantOpen" type="button" class="dl-quiet">🔧 Assistant</button><button id="dlTutorialOpen" type="button" class="dl-quiet">🎓 Tutorial</button><button id="dlModeQuick" type="button" class="dl-quiet">⚙ Advanced</button><small id="dlQuickStatus" aria-live="polite">Checking your company…</small></section><section class="dl240-hub" id="dl240Hub" aria-label="Warehouse hub"></section><section class="dla-wrap" id="dlAssistantWrap" aria-label="Smart warehouse assistant"><div id="dlAssistantBoard" aria-live="off"></div></section><section class="dlt-wrap" id="dlTutorialWrap" aria-label="Interactive beginner tutorial"><div id="dlTutorialPanel" aria-live="off"></div></section><section class="dlp-wrap" id="dlProgressionWrap" aria-label="Business profits and progression"><div id="dlProgressionBoard" aria-live="off"></div></section><section class="dlb-board" id="dlBeginnerBoard" aria-label="Beginner warehouse actions"><div id="dlBeginnerInner" aria-live="off"><p>Easy warehouse controls loading…</p></div></section><div class="layout"><aside class="sidebar" id="constructionPane"><div class="builder-title"><div class="eyebrow">BUILD &amp; DESIGN</div><h2>Construction tools</h2><button aria-label="Close construction tools" class="drawer-close" id="closeBuilder" type="button">✕ Close</button></div><details class="help-accordion"><summary>Where can I build?  ·  Rules</summary><p>Inbound and outbound docks MUST be built on exterior walls; trucks stay in the yard. Manage live. Industrial conveyors cost €2,800 per tile and can connect inbound → scale, picking → packing, and packing → outbound. A full dock rejects new trucks until 25 spaces are free. Forklifts unload up to 10 cartons per trip ONLY onto dedicated conveyor drop-off points (€4,800). If that drop-off is connected to a scale, the full batch can ride the conveyor together. Workers unload and load outbound one carton per action; forklifts cannot load outbound.</p></details><div class="tool-filters"><label for="toolSearch">Find a tool</label><input aria-label="Filter construction tools" autocomplete="off" id="toolSearch" placeholder="Search racks, conveyors, docks…" type="search"/></div><div class="sub interior-editor"><h3>🏗️ Interior editor · v6.51</h3><div id="interiorEditor"></div></div><div class="tools" id="tools"></div><div class="sub"><h3>Selected tile &amp; rack details</h3><div class="hint" id="selectionPanel">Select a rack on the map to inspect it.</div></div><div class="sub"><h3>New expansion</h3><p class="hint">Buy separate land on the World Map; your original warehouse stays in operation.</p><button class="primary small" type="button" id="worldOpenSide">Open World Map</button></div><div class="sub"><h3>Real estate &amp; facility construction · v6.17</h3><div id="facilityControls" class="facility-controls"></div></div><div class="sub"><h3>Warehouse footprint</h3><p class="hint" id="sizeText"></p><div class="quick"><button class="small" id="expand">+ Warehouse land</button></div><details class="help-accordion camera-accordion"><summary>Camera &amp; map controls</summary><div class="quick"><button class="small" id="fit">Fit map</button><button class="small" id="plus">Zoom +</button><button class="small" id="minus">Zoom −</button><button class="small" id="findAgv">Find AGV</button><button class="small" id="findTruck">Find Truck</button><button class="small" id="view">Top / 3D</button></div></details></div><div class="foot">Tip: Inspect = select or drag to pan. Mouse wheel = zoom. Shift + drag = pan with any tool. Right-click drag = pan.</div></aside>
 <main class="mapcol"><div class="maphead"><button aria-controls="constructionPane" aria-expanded="true" class="builder-toggle" id="builderToggle" type="button">☷  Build tools</button><div><div class="eyebrow">Live warehouse floor · multi-site</div><h1 id="currentSiteName">HQ warehouse</h1><label class="site-switch-label" for="siteSelect">Active warehouse</label><select id="siteSelect" class="site-switch" aria-label="Choose active warehouse"><option value="1">01 · HQ</option></select><p class="hint">Live simulation · inspect stations, follow vehicles, build or expand while work continues.</p></div><div class="actions"><button type="button" id="dlVisualToggle" class="dl-visual-button" aria-pressed="true">🎨 Colorful view</button><button type="button" id="dlDecorToggle" class="dl-visual-button" aria-pressed="true" title="Toggle warehouse decorations">✦ Decorations on</button><button type="button" id="dlRackTheme" class="dl-visual-button" title="Change rack color without changing game mechanics">▤ Gold racks</button><button type="button" id="dlRoofToggle" class="dl-visual-button" aria-pressed="true" title="Cycle cutaway roof mode">🏗 Roof: auto</button><button type="button" id="dlFlowToggle" class="dl-visual-button" aria-pressed="true" title="Toggle live flow overlay">📈 Flow: on</button><button class="contract-open-button" type="button" id="contractsOpen">📋 Contracts</button><button id="marketOpen" class="world-open-button" type="button" aria-label="Open supermarket" title="Open supermarket">🛒</button><button class="fleet-open-button" type="button" id="fleetOpen">🚚 Fleet</button><button class="world-open-button" type="button" id="worldOpen">🌍 World map · Land &amp; City</button><span class="chip" id="network">● AGV STATUS</span><span class="chip" id="liftBadge">● LIFT STATUS</span><span class="chip" id="rackStatus">● HEIGHT</span></div></div><nav class="dl205-easy-actions" id="dl205EasyActions" aria-label="Beginner warehouse controls"><span id="dl205EasyTitle">YOUR WAREHOUSE</span><button id="dl205QuickRun" type="button">▶ Start</button><button id="dl205QuickReceive" type="button">🚚 Receive</button><button id="dl205QuickOrders" type="button">📦 Orders</button><button id="dl205QuickPlan" type="button">🏗 Build & ROI</button><button id="dl205QuickMore" type="button">⚙ More options</button><span id="dl205EasyHelp">Start → Receive → Store → Ship</span></nav><div class="health-row"><div aria-live="polite" class="health-pill" id="healthSummary" role="status">Warehouse ready</div><button class="quick-link" id="jumpTasks" type="button">Inspect bottlenecks</button></div><section class="dl202-advisor" id="dl202Advisor" aria-label="Smart recommendations" data-expanded="false"><div class="dl202-top"><div><span class="dl202-kicker" id="dl202Kicker">💡 LIVE OPERATIONS ADVISOR</span><strong id="dl202Headline">Checking station workloads…</strong></div><button type="button" id="dl202Expand" aria-expanded="false" aria-controls="dl202Cards">Show recommendations</button></div><p class="dl202-note" id="dl202Summary">Advice uses actual station queues and worker assignments. Nothing is purchased automatically.</p><div id="dl202Cards" class="dl202-cards" hidden></div><p id="dl202Message" class="dl202-message" role="status" aria-live="polite"></p></section><section class="dl203-layout" id="dl203Layout" aria-label="Intelligent warehouse layout assistant"><div class="dl203-top"><div><span id="dl203Tag" class="dl203-tag">🏗 BUILDING ASSISTANT</span><strong id="dl203Headline">Where should I build next?</strong></div><button type="button" id="dl203Expand" aria-controls="dl203Panel" aria-expanded="false">Show suggestions</button></div><p id="dl203Intro" class="dl203-intro">Check suggested locations and construction costs before spending money.</p><div id="dl203Panel" hidden><div class="dl203-toolbar"><select id="dl203Tool" aria-label="Equipment to plan"><option value="pack">Packing station</option><option value="pick">Picking station</option><option value="sort">Weighing station</option><option value="conveyor">Conveyor</option><option value="rack">Rack</option></select><button id="dl203Refresh" type="button">Refresh locations</button></div><div class="dl203-info"><span id="dl203Cost"></span><span id="dl203Safe"></span></div><p class="dl203-intro" id="dl203Hint"></p><div id="dl203Choices" class="dl203-choices" aria-live="polite"></div><div class="dl203-footer"><span id="dl203Message" role="status" aria-live="polite"></span><button id="dl203Dismiss" type="button">Clear preview</button></div></div></section><section class="dl207-wizard" id="dl207Wizard" aria-label="Multi-floor setup wizard"><div class="dl207-head"><strong id="dl207Title">🏗 ONE-CLICK UPPER FLOOR</strong><button id="dl207Open" type="button" aria-expanded="false">Plan floor budget</button></div><div id="dl207Body" hidden><p id="dl207Intro">Preview stairs, storage and freight routes before spending.</p><section class="dl208-budget" id="dl208Budget" aria-label="Budget-aware warehouse expansion planner">
  <div class="dl208-top"><strong id="dl208Heading">💶 Expansion budget & next steps</strong><label class="dl208-reserve"><span id="dl208ReserveLabel">Keep for operations</span><input id="dl208Reserve" type="number" min="0" max="1000000" step="1000" value="20000" inputmode="numeric"/></label></div>
@@ -5108,10 +5108,11 @@ function takeOrder(id){
  const lines=nativeOrderLines(offer),alloc=allocatePickLines(lines,offer.id);if(!alloc)return toast('Insufficient available units for this order.',true);
  for(const {b,pickQty} of alloc)if(b.status==='upperStored'){const ready=window.DocklineVertical?.preparePick?.(b,pickQty);if(!ready?.ok)return toast(ready?.error||'Upper-floor freight system unavailable.',true);}
  const order={...offer,lines,shipped:0,itemPicking:true};applyOrderDeadlines(order,alloc.length);state.orders.push(order);
+ const cancellationSafe=alloc.every(({b})=>b.status==='stored'&&validRackLocation(b.location)&&!b.target&&!b.cacheRack&&!b.relocation372&&b.orderId==null);if(cancellationSafe)order.cancellable375=true;
  for(const {b,pickQty} of alloc){
   if(b.status==='upperStored'){window.DocklineVertical?.reservePick?.(b,pickQty,order.id);continue;}
   b.status='reserved';b.orderId=order.id;
-  {const j={id:state.nextId++,kind:'retrieve',boxId:b.id,pickQty,step:0,agentId:null,flow:4};assignOrderStation(j);state.jobs.push(j);}
+  {const j={id:state.nextId++,kind:'retrieve',boxId:b.id,pickQty,step:0,agentId:null,flow:4};if(cancellationSafe)j.origin375={orderId:order.id,sku:b.sku,qty:b.qty,pickQty,rack:b.location.rack,level:b.location.level,column:b.location.column};assignOrderStation(j);state.jobs.push(j);}
  }
  state.outOffers=state.outOffers.filter(o=>o.id!==id);
  log('Parallel picking jobs assigned',`${offer.qty} individual items across ${lines.length} SKU lines, from ${alloc.length} cartons. Picking due ${gameClockAt(order.pickDeadlineAt)} (${MONEY(order.pickPenaltyAmount)} late penalty); packing due ${gameClockAt(order.packDeadlineAt)} (${MONEY(order.packPenaltyAmount)} late penalty).`);save();render();
@@ -6446,7 +6447,7 @@ function assignTasks(){
   const selected=chooseAgentForLeg(j,leg,b);if(!selected)continue;
   const {a,route:r}=selected;
   if(j.kind==='receive'){b.status='toScale';b.scaleTarget=K(...leg.to);}
-  j.agentId=a.id;if(j.kind==='relocate372')j.everAssigned373=true;a.work=j.id;a.phase='toStart';a.from=leg.from;a.to=leg.to;
+  j.agentId=a.id;if(j.kind==='retrieve')delete j.origin375;if(j.kind==='relocate372')j.everAssigned373=true;a.work=j.id;a.phase='toStart';a.from=leg.from;a.to=leg.to;
   a.route=trafficAwarePath(a,r).slice(1);a.service=leg.service*(a.kind==='worker'?1.3:a.kind==='pickArm'?1/(2.5+.65*(a.autoLevel||1)+.15*rdLevel('sensors')):a.kind==='packMachine'?1/3:['lift','packbot'].includes(a.kind)?1/(a.speedLevel||1):1)*rdServiceMultiplier(a)/staffEfficiency(a,leg.stage);a.wait=0;a.carrying=false;
   if(j.kind==='liftTest')continue;
   if(j.kind==='auditCarry'&&((j.direction==='in'&&j.step===0)||(j.direction==='out'&&j.step===1)))b.cacheRack=b.location.rack;
@@ -31089,6 +31090,139 @@ function init(){
  function button(t,fn){const b=el('button',t);b.type='button';b.onclick=()=>{const q=window.DocklineQA;if(!q||q.operationBusy())return;fn(q);refresh();};return b;}
  root.append(el('summary','Automatic replenishment & history'),el('p','Opt-in per warehouse. One physical job at a time; min-max refills toward maximum, offer demand uses largest individual alternative offer, capped at maximum. No automatic purchases. Stalled cargo remains reserved.'),mode,button('Apply policy',q=>{configure(q.state(),mode.value);q.persist();msg.textContent='Policy saved.';}),button('Cancel untouched queued move',q=>{const j=q.state().jobs.find(x=>x.kind==='relocate372');msg.textContent=j&&q.cancelRelocation373(j.id)?'Cancelled; source restored.':'Only never-assigned step-zero moves can be cancelled.';}),msg,body);
  pane.querySelector('.panehead')?.after(root);root.addEventListener('toggle',()=>{if(root.open)refresh();});setInterval(()=>{if(root.open)refresh();},1500);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script><script id="dockline-v374-waves">/* Dockline 3.7.4 — persistent wave membership and native fulfillment exceptions. */
+(()=>{'use strict';
+const validId=n=>Number.isSafeInteger(n)&&n>0;
+const validClock=n=>Number.isFinite(n)&&n>=0;
+function records(s){return Array.isArray(s.waves374)?s.waves374.filter(w=>w&&validId(w.id)&&validClock(w.clock)&&Array.isArray(w.orders)&&w.orders.length<=12&&w.orders.every(validId)&&Array.isArray(w.failed)&&w.failed.length<=12&&w.failed.every(validId)).slice(-100):[];}
+function status(o,clock){
+ if(!o)return {stage:'missing',exceptions:['order-record-missing']};
+ if(!Number.isFinite(o.qty)||o.qty<=0||!Number.isFinite(o.shipped)||o.shipped<0||o.shipped>o.qty)return {stage:'unknown',exceptions:['invalid-quantity']};
+ const stage=o.shipped===o.qty?'shipped':o.shipped>0?'partially-shipped':validClock(o.packedAt)?'packed':validClock(o.pickedAt)?'picked':'released';
+ const exceptions=[];
+ if(o.deadlineVersion===1)for(const [name,deadline,done] of [['pick',o.pickDeadlineAt,o.pickedAt],['pack',o.packDeadlineAt,o.packedAt]]){
+ if(!validClock(deadline))continue;
+ if(validClock(done)?done>deadline:stage!=='shipped'&&validClock(clock)&&clock>=deadline)exceptions.push(name+'-late');
+ }
+ return {stage,exceptions};
+}
+function inspect(s,clock){
+ const byId=new Map((s.orders||[]).map(o=>[o.id,o]));
+ return records(s).map(w=>{
+ const orders=w.orders.map(id=>({id,...(!byId.has(id)&&Array.isArray(w.cancelled375)&&w.cancelled375.includes(id)?{stage:'cancelled',exceptions:[]}:status(byId.get(id),clock))}));
+ return {...w,orders,status:orders.length===0?'failed':orders.some(o=>o.stage==='missing'||o.stage==='unknown')?'attention':orders.every(o=>['shipped','cancelled'].includes(o.stage))?'complete':orders.some(o=>o.exceptions.length)?'attention':'active'};
+ }).reverse();
+}
+function release(q,max=5){
+ if(q.operationBusy?.())return {ok:false,reason:'busy'};
+ const s=q.state(),site=q.currentSiteId(),clock=q.gameTimeAbsolute();
+ if(!validClock(clock))return {ok:false,reason:'clock'};
+ const api=window.DocklineWMS,plan=api.plan(s.outOffers,q.worldStock(),max);
+ if(!plan.selected.length)return {ok:false,reason:'no-feasible-orders'};
+ const old=records(s),id=Math.max(0,...old.map(w=>w.id),Number.isSafeInteger(s.waveSequence374)?s.waveSequence374:0)+1;
+ if(!validId(id))return {ok:false,reason:'sequence-exhausted'};
+ // Never silently evict an active wave. Archive only fully shipped waves or failed attempts.
+ if(old.length>=100){const reports=inspect(s,clock),removable=new Set(reports.filter(w=>['complete','failed'].includes(w.status)).map(w=>w.id));const index=old.findIndex(w=>removable.has(w.id));if(index<0)return {ok:false,reason:'history-full'};old.splice(index,1);}
+ const w={id,clock,orders:[],failed:[]};s.waves374=[...old,w];s.waveSequence374=id;
+ // Persist membership before native acceptance: native takeOrder itself saves.
+ for(const orderId of plan.selected){
+ if(q.operationBusy?.()||q.state()!==s||q.currentSiteId()!==site)break;
+ if(!validId(orderId)||!s.outOffers.some(o=>o.id===orderId))continue;
+ w.orders.push(orderId);
+ let threw=false;try{q.takeOrder(orderId);}catch(_){threw=true;}
+ const accepted=s.orders.some(o=>o.id===orderId);
+ if(!accepted){w.orders.pop();w.failed.push(orderId);}
+ if(threw)break;
+ }
+ if(q.state()===s&&q.currentSiteId()===site)q.persist();
+ return {ok:true,id,released:w.orders.slice(),failed:w.failed.slice(),blocked:plan.blocked};
+}
+window.DocklineWaves={version:'3.7.4',records,status,inspect,release};
+function init(){
+ const pane=document.getElementById('dispatchPane');if(!pane||document.getElementById('dl374Waves'))return;
+ const el=(tag,t)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;return n;};
+ const root=el('details');root.id='dl374Waves';root.className='dl222-box';
+ const limit=el('select');limit.setAttribute('aria-label','Tracked wave size');
+ for(const n of [1,3,5,10,12]){const o=el('option',String(n));o.value=String(n);limit.append(o);}limit.value='5';
+ const msg=el('p'),body=el('div');let identity=null;
+ function render(){const q=window.DocklineQA,s=q?.state?.();if(!s)return;if(identity!==s){identity=s;msg.textContent='';}
+ body.replaceChildren();const rows=inspect(s,q.gameTimeAbsolute());
+ body.append(el('p','Site '+q.currentSiteId()+' · '+rows.length+' tracked waves'));
+ for(const w of rows){const card=el('div');card.className='dl229-item';card.append(el('strong','Wave #'+w.id+' · '+w.status+' · '+q.gameClockAt(w.clock)));
+ for(const o of w.orders)card.append(el('p','Order #'+o.id+' · '+o.stage+(o.exceptions.length?' · '+o.exceptions.join(', '):'')));
+ if(w.failed.length)card.append(el('p','Not accepted: '+w.failed.join(', ')));body.append(card);}
+ }
+ const b=el('button','Release tracked wave');b.type='button';b.onclick=()=>{const q=window.DocklineQA;if(!q)return;render();const r=release(q,Number(limit.value));msg.textContent=r.ok?'Wave #'+r.id+' · accepted '+r.released.length+' · failed '+r.failed.length:'Not released: '+r.reason;render();};
+ root.append(el('summary','Tracked waves & fulfillment exceptions'),el('p','Native orders remain authoritative. Track release, picking, packing, physical shipment and deadline exceptions. No automatic cancellation.'),limit,b,msg,body);
+ pane.querySelector('.panehead')?.after(root);root.addEventListener('toggle',()=>{if(root.open)render();});setInterval(()=>{if(root.open)render();},2000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script><script id="dockline-v375-recovery">/* Dockline 3.7.5 — conservative untouched order cancellation. */
+(()=>{'use strict';
+const id=n=>Number.isSafeInteger(n)&&n>0;
+const reject=reason=>({ok:false,reason});
+function assess(s,orderId,clock){
+ if(s.running)return reject('pause-warehouse');
+ if(!id(orderId)||!Number.isFinite(clock)||clock<0)return reject('invalid-request');
+ const matches=s.orders.filter(o=>o.id===orderId),o=matches[0];
+ if(matches.length!==1||!o||o.cancellable375!==true||o.itemPicking!==true||o.deadlineVersion!==1||o.worldDestination!=null||o.worldSource!=null||o.crossPackSiteId!=null||o.crossReceiving||o.crossSourceSiteId!=null)return reject('unsupported-order');
+ if(o.shipped!==0||o.pickDoneJobs!==0||o.packDoneJobs!==0||o.pickedAt!=null||o.packedAt!=null||o.pickPenaltyCharged!==false||o.packPenaltyCharged!==false||!Number.isFinite(o.pickDeadlineAt)||!Number.isFinite(o.packDeadlineAt)||clock>=Math.min(o.pickDeadlineAt,o.packDeadlineAt))return reject('order-progress-or-deadline');
+ if((s.vehicles||[]).some(v=>v.orderId===orderId)||(s.outOffers||[]).some(v=>v.id===orderId))return reject('external-custody');
+ const boxes=s.boxes.filter(b=>b.orderId===orderId),ids=new Set(boxes.map(b=>b.id));
+ const jobs=s.jobs.filter(j=>ids.has(j.boxId)||j.orderId===orderId);
+ if(!boxes.length||ids.size!==boxes.length||jobs.length!==boxes.length||jobs.length!==o.pickTotalJobs||new Set(jobs.map(j=>j.id)).size!==jobs.length)return reject('reservation-mismatch');
+ const expected=window.DocklineWMS.normalize(o.lines),actual=[];
+ if(!expected)return reject('invalid-manifest');
+ for(const b of boxes){
+ const related=jobs.filter(j=>j.boxId===b.id),j=related[0],p=j?.origin375,l=b.location;
+ if(related.length!==1||!id(b.id)||s.boxes.filter(x=>x.id===b.id).length!==1||b.status!=='reserved'||b.unknown||b.isPickPackage||b.target||b.cacheRack||b.relocation372||!l||!s.racks[l.rack]||!Number.isInteger(l.level)||l.level<1||l.level>s.racks[l.rack].levels||![2,3,4].includes(l.column)||!j||!id(j.id)||s.jobs.filter(x=>x.id===j.id).length!==1||j.kind!=='retrieve'||j.flow!==4||j.step!==0||j.agentId!==null||j.waitingCarrierId!=null||j.beltActive||j.conveyorActive||j.manualPack257||!p||p.orderId!==orderId||p.sku!==b.sku||p.qty!==b.qty||p.pickQty!==j.pickQty||p.rack!==l.rack||p.level!==l.level||p.column!==l.column||!id(j.pickQty)||!id(b.qty)||j.pickQty>b.qty||s.agents.some(a=>a.work===j.id||a.manual250?.jobId===j.id))return reject('custody-not-proven');
+ actual.push({sku:b.sku,qty:j.pickQty});
+ }
+ const tally=window.DocklineWMS.normalize(actual);
+ if(!tally||tally.length!==expected.length||tally.some(l=>!expected.some(e=>e.sku===l.sku&&e.qty===l.qty))||expected.reduce((n,l)=>n+l.qty,0)!==o.qty)return reject('manifest-mismatch');
+ return {ok:true,boxes,jobs,order:o};
+}
+function cancel(q,orderId){
+ if(q.operationBusy?.())return reject('busy');
+ const s=q.state(),clock=q.gameTimeAbsolute(),r=assess(s,orderId,clock);if(!r.ok)return r;
+ const jobIds=new Set(r.jobs.map(j=>j.id)),record={orderId,clock,units:r.order.qty,cartons:r.boxes.length};
+ const history=Array.isArray(s.cancelHistory375)?s.cancelHistory375.slice(-99):[];
+ // Store wave outcome independently of the bounded cancellation journal.
+ for(const w of window.DocklineWaves.records(s))if(w.orders.includes(orderId)){w.cancelled375=[...new Set([...(Array.isArray(w.cancelled375)?w.cancelled375:[]),orderId])].filter(x=>w.orders.includes(x));}
+ for(const b of r.boxes){b.status='stored';b.orderId=null;}
+ s.jobs=s.jobs.filter(j=>!jobIds.has(j.id));s.orders=s.orders.filter(o=>o!==r.order);
+ s.cancelHistory375=[...history,record];q.persist();
+ return {ok:true,...record};
+}
+function exceptions(s,clock){
+ const byId=new Map(s.agents.map(a=>[a.id,a])),rows=[];
+ for(const j of s.jobs){if(j.kind!=='retrieve')continue;const a=byId.get(j.agentId);
+ if(j.agentId!=null&&(!a||a.work!==j.id))rows.push({id:j.id,reason:'custody-mismatch',priority:1});
+ else if(j.agentId==null&&!j.beltActive&&j.waitingCarrierId==null)rows.push({id:j.id,reason:'unassigned',priority:3});}
+ return rows.sort((a,b)=>a.priority-b.priority||a.id-b.id).slice(0,50);
+}
+window.DocklineRecovery={version:'3.7.5',assess,cancel,exceptions};
+function init(){
+ const pane=document.getElementById('dispatchPane');if(!pane||document.getElementById('dl375Recovery'))return;
+ const el=(tag,t)=>{const n=document.createElement(tag);if(t!=null)n.textContent=t;return n;};
+ const root=el('details');root.id='dl375Recovery';root.className='dl222-box';
+ const body=el('div'),msg=el('p');let identity=null;
+ function render(){const q=window.DocklineQA,s=q?.state?.();if(!s)return;if(identity!==s){identity=s;msg.textContent='';}
+ body.replaceChildren();const clock=q.gameTimeAbsolute();
+ for(const o of s.orders.filter(o=>o.cancellable375===true&&o.shipped===0).slice(0,50)){
+ const check=assess(s,o.id,clock),row=el('div'),b=el('button','Cancel untouched order #'+o.id);b.type='button';b.disabled=!check.ok;
+ b.onclick=()=>{if(q.state()!==s||!confirm('Cancel order #'+o.id+' and release its untouched reservations?'))return;const r=cancel(q,o.id);msg.textContent=r.ok?'Cancelled · '+r.units+' units released':'Refused: '+r.reason;render();};
+ row.append(b,el('small',check.ok?' Eligible':' '+check.reason));body.append(row);}
+ for(const r of exceptions(s,clock))body.append(el('p','Task #'+r.id+' · '+r.reason));
+ for(const h of (Array.isArray(s.cancelHistory375)?s.cancelHistory375:[]).slice(-10).reverse())if(h)body.append(el('p','Cancelled order #'+h.orderId+' · '+h.units+' units · '+h.cartons+' cartons'));
+ }
+ const refresh=el('button','Refresh exceptions');refresh.type='button';refresh.onclick=render;
+ root.append(el('summary','Order exception & recovery'),el('p','Pause before cancellation. Only new, never-assigned base-rack customer orders before deadlines are eligible. No automatic task reassignment or fee adjustment.'),refresh,msg,body);
+ pane.querySelector('.panehead')?.after(root);root.addEventListener('toggle',()=>{if(root.open)render();});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
