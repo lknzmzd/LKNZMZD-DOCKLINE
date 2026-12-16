@@ -315,6 +315,20 @@ def task_recovery(browser):
     ctx.close()
     print("PASS: native first-leg assignment records recovery provenance",flush=True)
 
+def wcs(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),w=DocklineWCS;
+      w.configure(s,'deadline');q.persist();
+      return {mode:w.mode(s),panel:!!document.getElementById('dl380WCS'),save:q.exportCompany()};
+    }""")
+    assert v["mode"]=="deadline" and v["panel"],v
+    upload(p,v["save"])
+    assert p.evaluate("DocklineWCS.mode(DocklineQA.state())")=="deadline"
+    assert not errors,errors
+    ctx.close()
+    print("PASS: WCS policy persists through native save/import",flush=True)
+
 if __name__=="__main__":
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
@@ -333,4 +347,5 @@ if __name__=="__main__":
         tracked_waves(browser)
         recovery(browser)
         task_recovery(browser)
+        wcs(browser)
         browser.close()

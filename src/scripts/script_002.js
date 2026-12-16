@@ -3446,6 +3446,7 @@ function assignTasks(){
   const rank=activeOrderIds.indexOf(id);
   return rank<0?orderCount:(rank-cursor+orderCount)%Math.max(1,orderCount);
  };
+ const wcsRank=window.DocklineWCS?.rank(state,gameTimeAbsolute());
  const scheduled=[...state.jobs].sort((a,b)=>{
   const priority=j=>{
    // A full dock must be drained to the scale before its crew resumes
@@ -3463,7 +3464,7 @@ function assignTasks(){
    }
    return j.kind==='dockLoad'?1:j.kind==='retrieve'?2:j.kind==='auditCarry'?3:j.kind==='auditProcess'?3:j.kind==='return'?4:j.kind==='relocate372'?5:j.kind==='liftTest'?5:j.kind==='putaway'?6:7;
   };
-  return priority(a)-priority(b)||(a.kind==='retrieve'&&b.kind==='retrieve'?rotatedRank(a)-rotatedRank(b):0)||a.id-b.id;
+  return priority(a)-priority(b)||(wcsRank?.compare(a,b)||0)||(a.kind==='retrieve'&&b.kind==='retrieve'?rotatedRank(a)-rotatedRank(b):0)||a.id-b.id;
  });
  if(orderCount>1)state.orderDispatchCursor=(cursor+1)%orderCount;
  for(const j of scheduled){

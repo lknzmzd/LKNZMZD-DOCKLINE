@@ -1,3 +1,8 @@
+## v3.8.0 — Intelligent warehouse control system
+
+- Site-local WCS policy with native retrieval priority integration, equipment registry and circular wait diagnostics.
+- Native default, deadline and bounded age-adjusted deadline modes. Save/import and isolated tests.
+
 ## v3.7.6 — Intelligent task recovery
 
 - Opt-in first-leg pre-pick recovery, physical custody guard, retry ceiling, prior-owner cooldown and bounded history.

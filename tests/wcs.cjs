@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync('src/scripts/script_148.js','utf8'),{window,document});
+const w=window.DocklineWCS;
+const s={orders:[{id:1,deadlineVersion:1,acceptedAt:0,qty:5,shipped:0,pickDeadlineAt:500},{id:2,deadlineVersion:1,acceptedAt:50,qty:5,shipped:0,pickDeadlineAt:200}],boxes:[{id:11,orderId:1},{id:12,orderId:2}],jobs:[{id:21,kind:'retrieve',flow:4,step:0,agentId:null,boxId:11},{id:22,kind:'retrieve',flow:4,step:0,agentId:null,boxId:12}],agents:[]};
+assert.equal(w.rank(s,100).compare(...s.jobs),0);
+assert.equal(w.configure(s,'deadline'),true);
+const before=JSON.stringify(s);assert.equal(w.rank(s,100).compare(...s.jobs),1);assert.equal(JSON.stringify(s),before);
+assert.equal(w.rank(s,100).compare(s.jobs[0],{kind:'dockLoad'}),0);
+assert.equal(w.configure(s,'invalid'),false);
+const agents=[{id:1,kind:'agv',trafficWait:12,trafficBlocker:2},{id:2,kind:'lift',trafficWait:15,trafficBlocker:1},{id:3,kind:'agv',trafficWait:11,trafficBlocker:1}];
+assert.deepEqual(JSON.parse(JSON.stringify(w.cycles(agents))),[[1,2]]);
+agents[1].trafficWait=2;assert.equal(w.cycles(agents).length,0);
+console.log('PASS: native mode, deadline ordering, immutable ranking and circular wait evidence');
