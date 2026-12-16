@@ -1,3 +1,8 @@
+## v3.8.2 — Intelligent battery management
+
+- Opt-in AGV route-energy eligibility, healthy charger reachability, exclusive seeking targets and idle opportunity charging.
+- Native task battery drain and charge restored counters; isolated and save/import tests.
+
 ## v3.8.1 — Fleet dispatch optimization
 
 - Opt-in native within-role robot candidate scoring and persistent assignment/approach-distance counters.

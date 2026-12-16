@@ -2247,18 +2247,21 @@ function automationTick(dt){
   }
  }
  for(const bot of state.agents){if(bot.kind!=='agv'||bot.work)continue;
-  const stations=all('charge');if(!stations.length){bot.chargeMode=null;continue;}
-  if(!bot.chargeMode&&bot.battery>=30)continue;
-  if(bot.chargeMode&&bot.battery>=99.9){bot.chargeMode=null;bot.chargeNext=null;bot.trafficTile=null;a.stats.charged++;continue;}
+  const stations=all('charge');if(!stations.length){bot.chargeMode=null;delete bot.chargeTarget382;continue;}
+  const energy=window.DocklineEnergy382,managed=energy?.enabled(state);
+  if(managed&&(bot.trafficYield||window.DocklineIncidents?.blockedRobot(activeSiteId,bot.id)))continue;
+  if(!bot.chargeMode&&bot.battery>=30&&!(managed&&energy.opportunity(state,bot)))continue;
+  if(bot.chargeMode&&bot.battery>=99.9){delete bot.chargeTarget382;bot.chargeMode=null;bot.chargeNext=null;bot.trafficTile=null;a.stats.charged++;continue;}
   if(!bot.chargeMode)bot.chargeMode='seeking';
   // Chargers are physically occupied by at most one AGV at a time.
   const sorted=stations.map(p=>({p,key:K(...p),r:path([Math.round(bot.x),Math.round(bot.y)],p,'agv')})).filter(x=>x.r).sort((u,v)=>u.r.length-v.r.length);
-  const chosen=sorted.find(x=>!state.agents.some(other=>other!==bot&&other.kind==='agv'&&Math.hypot(other.x-x.p[0],other.y-x.p[1])<.15));
+  const free=sorted.filter(x=>!state.agents.some(other=>other!==bot&&other.kind==='agv'&&Math.hypot(other.x-x.p[0],other.y-x.p[1])<.15));
+  const chosen=managed?energy.choose(state,bot,free.filter(x=>window.DocklineEquipment229?.healthy?.('charge',x.key)!==false)):free[0];
   if(!chosen)continue;
   if(Math.hypot(bot.x-chosen.p[0],bot.y-chosen.p[1])<.1){
    bot.x=chosen.p[0];bot.y=chosen.p[1];bot.chargeMode='charging';bot.chargeNext=null;bot.trafficTile=null;
    const smart=a.chargers[chosen.key],rate=smart?(.48+.32*smart.level)*(a.mode==='eco'?.85:a.mode==='throughput'?1.2:1):.16;
-   if(!window.DocklineEquipment229?.healthy?.('charge',chosen.key))continue;bot.battery=Math.min(100,bot.battery+rate*dt);window.DocklineEquipment229?.worked?.('charge',chosen.key,Math.max(.001,rate*dt));if(smart)smart.charged=(smart.charged||0)+rate*dt;
+   if(!window.DocklineEquipment229?.healthy?.('charge',chosen.key))continue;const beforeCharge=bot.battery;bot.battery=Math.min(100,bot.battery+rate*dt);window.DocklineEnergy382?.record(state,'charged',bot.battery-beforeCharge);window.DocklineEquipment229?.worked?.('charge',chosen.key,Math.max(.001,rate*dt));if(smart)smart.charged=(smart.charged||0)+rate*dt;
    continue;
   }
   bot.chargeMode='seeking';
@@ -3299,6 +3302,10 @@ function chooseAgentForLeg(j,leg,b){
    if(window.DocklineTaskRecovery?.excluded(j,a,gameTimeAbsolute()))continue;
    const route=path([a.x,a.y],leg.from,a.kind);
    const loadedRoute=route&&path(leg.from,leg.to,a.kind);if(!route||!loadedRoute)continue;
+   if(role==='agv'&&window.DocklineEnergy382?.enabled(state)&&automationState().enabled){
+    const returns=all('charge').filter(p=>window.DocklineEquipment229?.healthy?.('charge',K(...p))!==false).map(p=>path(leg.to,p,'agv')).filter(Boolean);
+    if(!window.DocklineEnergy382.eligible(a,route,loadedRoute,returns,.16/(1+.25*rdLevel('battery'))))continue;
+   }
    const focus=employeeDefaults(a)?.focus||'balanced';const bonus=role==='worker'?(stage==='inbound'&&focus==='inbound'||['outbound','picking','packing'].includes(stage)&&focus==='outbound'?-3:focus==='balanced'?0:2):0;const nativeScore=route.length/Math.max(.5,staffEfficiency(a,stage))+bonus;
    const fleet=window.DocklineFleet381,optimized=fleet?.enabled(state)&&['agv','lift','packbot'].includes(role);
    const score=optimized?fleet.score(state,a,route,loadedRoute,rdRobotSpeed(a)*(window.DocklineIncidents?.robotFactor(activeSiteId,a)??1),leg.service,gameTimeAbsolute()):nativeScore;
@@ -3982,7 +3989,7 @@ function advanceAgent(a,dt){
  const move=speed*dt;
  if(d<=move+.001){
   a.x=dest[0];a.y=dest[1];a.route.shift();a.trafficTile=null;
-  if(a.kind==='agv')a.battery=Math.max(5,a.battery-.16/(1+.25*rdLevel('battery')));
+  if(a.kind==='agv'){const beforeDrain=a.battery;a.battery=Math.max(5,a.battery-.16/(1+.25*rdLevel('battery')));window.DocklineEnergy382?.record(state,'used',beforeDrain-a.battery);}
  }else{a.x+=dx/d*move;a.y+=dy/d*move;}
 }
 

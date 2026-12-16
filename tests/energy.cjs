@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync('src/scripts/script_150.js','utf8'),{window,document});
+const e=window.DocklineEnergy382,a={id:1,kind:'agv',battery:40,chargeMode:'seeking'},b={id:2,kind:'agv',battery:20,chargeMode:'seeking'},s={agents:[a,b],jobs:[]};
+const r=[[0,0],[1,0]],options=[{key:'A',r},{key:'B',r}];
+assert.equal(e.required(r,r,[r],.16),15.48);assert.equal(e.eligible(a,r,r,[],.16),false);assert.equal(e.eligible({battery:15},r,r,[r],.16),false);assert.equal(e.eligible(a,r,r,[r],.16),true);
+assert.equal(e.configure(s,true),true);assert.equal(e.choose(s,a,options).key,'A');assert.equal(e.choose(s,b,options).key,'B');assert.equal(e.choose(s,b,options).key,'B');
+assert.equal(e.opportunity(s,a),false);b.battery=90;assert.equal(e.opportunity(s,a),true);s.jobs.push({agentId:null});assert.equal(e.opportunity(s,a),false);
+e.record(s,'used',.16);e.record(s,'charged',2);assert.equal(e.snapshot(s).used,.16);assert.equal(e.snapshot(s).charged,2);
+e.configure(s,false);assert.equal(a.chargeTarget382,undefined);assert.equal(e.enabled(s),false);
+console.log('PASS: energy reserve, exclusive charger targets, opportunity policy and counters');

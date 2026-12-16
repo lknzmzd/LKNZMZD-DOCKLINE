@@ -343,6 +343,20 @@ def fleet_dispatch(browser):
     ctx.close()
     print("PASS: fleet optimization configuration survives native export/import",flush=True)
 
+def energy_management(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),e=DocklineEnergy382;
+      e.configure(s,true);q.persist();
+      return {enabled:e.enabled(s),panel:!!document.getElementById('dl382Energy'),save:q.exportCompany()};
+    }""")
+    assert v["enabled"] and v["panel"],v
+    upload(p,v["save"])
+    assert p.evaluate("DocklineEnergy382.enabled(DocklineQA.state())")
+    assert not errors,errors
+    ctx.close()
+    print("PASS: native energy policy persists through save/import",flush=True)
+
 if __name__=="__main__":
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
@@ -363,4 +377,5 @@ if __name__=="__main__":
         task_recovery(browser)
         wcs(browser)
         fleet_dispatch(browser)
+        energy_management(browser)
         browser.close()
