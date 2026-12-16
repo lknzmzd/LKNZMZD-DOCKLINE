@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.7.5 — Order Exception & Recovery**
+**v3.7.6 — Intelligent Task Recovery**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -73,3 +73,6 @@ Orders → Tracked waves & fulfillment exceptions. Release a persistent wave, mo
 
 ### Order recovery
 Orders → Order exception & recovery. Pause and cancel only newly released, never-assigned base-rack customer orders with provable intact reservations, before deadlines. No refund or penalty changes; no automatic recovery of in-flight cargo. History bounded to 100 cancellations.
+
+### Task recovery
+Tasks → Intelligent task recovery. Opt-in bounded requeue of verified untouched first retrieval legs after sustained route/equipment blockage, with reachable replacement and prior-owner cooldown. Native dispatcher chooses the replacement. No active cargo rollback or deadlock clearance.

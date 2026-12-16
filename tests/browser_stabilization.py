@@ -298,6 +298,23 @@ def recovery(browser):
     ctx.close()
     print("PASS: native untouched cancellation and persisted wave outcome",flush=True)
 
+def task_recovery(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),api=DocklineTaskRecovery,rack=Object.keys(s.racks)[0];
+      const id=s.nextId++,boxId=s.nextId++;
+      s.boxes=s.boxes.filter(b=>b.sku!=='APP');
+      const b={id:boxId,sku:'APP',qty:4,gross:10,status:'stored',location:{rack,level:1,column:2},target:null,unknown:false};
+      s.boxes.push(b);s.outOffers=[{id,lines:[{sku:'APP',qty:2}],qty:2,fee:1000,pickHours:8,packHours:16}];
+      q.takeOrder(id);const j=s.jobs.find(j=>j.boxId===boxId);
+      q.assignTasks();const a=s.agents.find(a=>a.id===j.agentId);
+      return {assigned:!!a,marked:j.prePick376?.agent===a?.id,stock:b.qty,step:j.step,panel:!!document.getElementById('dl376TaskRecovery')};
+    }""")
+    assert v["assigned"] and v["marked"] and v["stock"]==4 and v["step"]==0 and v["panel"],v
+    assert not errors,errors
+    ctx.close()
+    print("PASS: native first-leg assignment records recovery provenance",flush=True)
+
 if __name__=="__main__":
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
@@ -315,4 +332,5 @@ if __name__=="__main__":
         auto_replenishment(browser)
         tracked_waves(browser)
         recovery(browser)
+        task_recovery(browser)
         browser.close()

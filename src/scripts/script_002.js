@@ -3296,6 +3296,7 @@ function chooseAgentForLeg(j,leg,b){
   const available=state.agents.filter(a=>a.kind===role&&!a.work&&!a.trafficYield&&staffAvailable(a) &&!(a.kind==='pickArm'&&!automationState().enabled)&&!(a.kind==='agv'&&a.chargeMode)&&!window.DocklineIncidents?.blockedRobot(activeSiteId,a.id) &&
    (!(role==='worker'&&(j.kind==='receive'||(j.kind==='putaway'&&j.flow===2&&j.step===0)))||!b?.inboundDock||canHelpDock(a,b.inboundDock)) && (!['picker','packer','packMachine','packbot','pickArm'].includes(role)||!!leg.stationKey&&a.stationKey===leg.stationKey));
   for(const a of available){
+   if(window.DocklineTaskRecovery?.excluded(j,a,gameTimeAbsolute()))continue;
    const route=path([a.x,a.y],leg.from,a.kind);
    if(!route||!path(leg.from,leg.to,a.kind))continue;
    const focus=employeeDefaults(a)?.focus||'balanced';const bonus=role==='worker'?(stage==='inbound'&&focus==='inbound'||['outbound','picking','packing'].includes(stage)&&focus==='outbound'?-3:focus==='balanced'?0:2):0;const score=route.length/Math.max(.5,staffEfficiency(a,stage))+bonus;
@@ -3508,7 +3509,7 @@ function assignTasks(){
   const selected=chooseAgentForLeg(j,leg,b);if(!selected)continue;
   const {a,route:r}=selected;
   if(j.kind==='receive'){b.status='toScale';b.scaleTarget=K(...leg.to);}
-  j.agentId=a.id;if(j.kind==='retrieve')delete j.origin375;if(j.kind==='relocate372')j.everAssigned373=true;a.work=j.id;a.phase='toStart';a.from=leg.from;a.to=leg.to;
+  j.agentId=a.id;if(j.kind==='retrieve'){delete j.origin375;window.DocklineTaskRecovery?.assigned(state,j,b,a,gameTimeAbsolute());}if(j.kind==='relocate372')j.everAssigned373=true;a.work=j.id;a.phase='toStart';a.from=leg.from;a.to=leg.to;
   a.route=trafficAwarePath(a,r).slice(1);a.service=leg.service*(a.kind==='worker'?1.3:a.kind==='pickArm'?1/(2.5+.65*(a.autoLevel||1)+.15*rdLevel('sensors')):a.kind==='packMachine'?1/3:['lift','packbot'].includes(a.kind)?1/(a.speedLevel||1):1)*rdServiceMultiplier(a)/staffEfficiency(a,leg.stage);a.wait=0;a.carrying=false;
   if(j.kind==='liftTest')continue;
   if(j.kind==='auditCarry'&&((j.direction==='in'&&j.step===0)||(j.direction==='out'&&j.step===1)))b.cacheRack=b.location.rack;
@@ -4101,7 +4102,7 @@ function simulate(dt){
  advanceConveyors(dt);
  window.DocklineThroughput220?.observe?.(dt,state,activeSiteId,gameTimeAbsolute());
  state.dispatchClock=(state.dispatchClock||0)+dt;
- if(state.dispatchClock>=.24){state.dispatchClock%=.24;assignTasks();}
+ if(state.dispatchClock>=.24){state.dispatchClock%=.24;window.DocklineTaskRecovery?.tick(state,gameTimeAbsolute(),{blocked:a=>!!window.DocklineIncidents?.blockedRobot(activeSiteId,a.id),idle:idleAgent,leg:j=>jobLegs(j)[j.step],reachable:(a,l)=>!!(path([a.x,a.y],l.from,a.kind)&&path(l.from,l.to,a.kind)),available:a=>staffAvailable(a)&&!window.DocklineIncidents?.blockedRobot(activeSiteId,a.id)});assignTasks();}
  // Sort by ID for deterministic right-of-way and reserve the next route tile.
  for(const a of (window.DocklineTraffic235?.sortAgents?.(state,state.agents)||[...state.agents].sort((a,b)=>a.id-b.id))){if(window.DocklineTraffic235?.preAdvance?.(state,a,dt))continue;if(!window.DocklineSupplier234?.advanceAgent?.(a,dt))advanceAgent(a,dt);}
  state.time+=dt;

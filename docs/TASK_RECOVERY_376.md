@@ -1,0 +1,3 @@
+# Task recovery 3.7.6
+
+Site-local opt-in scans every five simulated seconds. A reciprocal owner on the first retrieval leg must remain before pickup at an integer tile, with unchanged reserved carton address and quantities and a reachable eligible replacement. After 60 simulated seconds of explicit route or equipment blockage, reopen the native job without moving cargo. Prior owner excluded for 120 seconds; maximum three requeues. Native role policy still governs dispatch. No forced assignment, no mid-cargo recovery, no proof of deadlock, no general AGV reassignment, no throughput claim. History bounded to 100. CI required before playable release.

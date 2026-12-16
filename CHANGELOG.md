@@ -1,3 +1,8 @@
+## v3.7.6 — Intelligent task recovery
+
+- Opt-in first-leg pre-pick recovery, physical custody guard, retry ceiling, prior-owner cooldown and bounded history.
+- Native assignment provenance and isolated/browser regression checks. No in-flight cargo reassignment.
+
 ## v3.7.5 — Order exception and recovery
 
 - Correct release metadata mismatch that blocked v3.7.4 browser validation.
