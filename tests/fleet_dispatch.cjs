@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync('src/scripts/script_149.js','utf8'),{window,document});
+const f=window.DocklineFleet381,a={id:1,kind:'agv',battery:95,x:0,y:0},b={id:2,kind:'agv',battery:15,x:0,y:0};
+const s={agents:[a,b],maintenance:{version:1,assets:{'robot:1':{condition:95},'robot:2':{condition:50}}}};
+const route=[[0,0],[1,0],[2,0]],loaded=[[2,0],[3,0]];
+assert.equal(f.enabled(s),false);assert.equal(f.configure(s,true),true);assert.equal(f.configure(s,'true'),false);
+const before=JSON.stringify(s);assert.ok(f.score(s,a,route,loaded,1,1,0)<f.score(s,b,route,loaded,1,1,0));assert.equal(JSON.stringify(s),before);
+assert.ok(f.score(s,a,route,loaded,2,1,0)<f.score(s,a,route,loaded,1,1,0));
+f.record(s,a,route,0,true);assert.equal(s.fleet381.stats[1].plannedEmpty,2);assert.equal(s.fleet381.stats[1].optimized,1);
+assert.ok(f.score(s,a,route,loaded,1,1,0)>f.score(s,a,route,loaded,1,1,31));
+assert.equal(f.snapshot(JSON.parse(JSON.stringify(s)))[0].count,1);
+const congested={agents:[a,{id:9,kind:'lift',x:1,y:0}]};assert.ok(f.score(congested,a,route,loaded,1,1,0)>f.score({agents:[a]},a,route,loaded,1,1,0));
+console.log('PASS: fleet ranking speed, battery, condition, congestion, recent assignment and persistence');

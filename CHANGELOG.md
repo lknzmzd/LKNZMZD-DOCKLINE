@@ -1,3 +1,8 @@
+## v3.8.1 — Fleet dispatch optimization
+
+- Opt-in native within-role robot candidate scoring and persistent assignment/approach-distance counters.
+- Regression checks for score inputs and configuration persistence. No measured throughput claim.
+
 ## v3.8.0 — Intelligent warehouse control system
 
 - Site-local WCS policy with native retrieval priority integration, equipment registry and circular wait diagnostics.

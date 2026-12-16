@@ -3298,9 +3298,11 @@ function chooseAgentForLeg(j,leg,b){
   for(const a of available){
    if(window.DocklineTaskRecovery?.excluded(j,a,gameTimeAbsolute()))continue;
    const route=path([a.x,a.y],leg.from,a.kind);
-   if(!route||!path(leg.from,leg.to,a.kind))continue;
-   const focus=employeeDefaults(a)?.focus||'balanced';const bonus=role==='worker'?(stage==='inbound'&&focus==='inbound'||['outbound','picking','packing'].includes(stage)&&focus==='outbound'?-3:focus==='balanced'?0:2):0;const score=route.length/Math.max(.5,staffEfficiency(a,stage))+bonus;
-   if(!selected||score<selected.score)selected={a,route,role,score};
+   const loadedRoute=route&&path(leg.from,leg.to,a.kind);if(!route||!loadedRoute)continue;
+   const focus=employeeDefaults(a)?.focus||'balanced';const bonus=role==='worker'?(stage==='inbound'&&focus==='inbound'||['outbound','picking','packing'].includes(stage)&&focus==='outbound'?-3:focus==='balanced'?0:2):0;const nativeScore=route.length/Math.max(.5,staffEfficiency(a,stage))+bonus;
+   const fleet=window.DocklineFleet381,optimized=fleet?.enabled(state)&&['agv','lift','packbot'].includes(role);
+   const score=optimized?fleet.score(state,a,route,loadedRoute,rdRobotSpeed(a)*(window.DocklineIncidents?.robotFactor(activeSiteId,a)??1),leg.service,gameTimeAbsolute()):nativeScore;
+   if(!selected||score<selected.score)selected={a,route,role,score,nativeScore,optimized};
   }
   if(selected)return selected; // stage policy picks preference, then fallback
  }
@@ -3509,6 +3511,7 @@ function assignTasks(){
   if(leg.stationKey&&claimedStations317.has(leg.stage+'|'+leg.stationKey))continue;
   const selected=chooseAgentForLeg(j,leg,b);if(!selected)continue;
   const {a,route:r}=selected;
+  window.DocklineFleet381?.record(state,a,r,gameTimeAbsolute(),selected.optimized===true);
   if(j.kind==='receive'){b.status='toScale';b.scaleTarget=K(...leg.to);}
   j.agentId=a.id;if(j.kind==='retrieve'){delete j.origin375;window.DocklineTaskRecovery?.assigned(state,j,b,a,gameTimeAbsolute());}if(j.kind==='relocate372')j.everAssigned373=true;a.work=j.id;a.phase='toStart';a.from=leg.from;a.to=leg.to;
   a.route=trafficAwarePath(a,r).slice(1);a.service=leg.service*(a.kind==='worker'?1.3:a.kind==='pickArm'?1/(2.5+.65*(a.autoLevel||1)+.15*rdLevel('sensors')):a.kind==='packMachine'?1/3:['lift','packbot'].includes(a.kind)?1/(a.speedLevel||1):1)*rdServiceMultiplier(a)/staffEfficiency(a,leg.stage);a.wait=0;a.carrying=false;

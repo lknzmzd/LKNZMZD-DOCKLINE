@@ -329,6 +329,20 @@ def wcs(browser):
     ctx.close()
     print("PASS: WCS policy persists through native save/import",flush=True)
 
+def fleet_dispatch(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),f=DocklineFleet381;
+      f.configure(s,true);q.persist();
+      return {enabled:f.enabled(s),panel:!!document.getElementById('dl381Fleet'),save:q.exportCompany()};
+    }""")
+    assert v["enabled"] and v["panel"],v
+    upload(p,v["save"])
+    assert p.evaluate("DocklineFleet381.enabled(DocklineQA.state())")
+    assert not errors,errors
+    ctx.close()
+    print("PASS: fleet optimization configuration survives native export/import",flush=True)
+
 if __name__=="__main__":
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
@@ -348,4 +362,5 @@ if __name__=="__main__":
         recovery(browser)
         task_recovery(browser)
         wcs(browser)
+        fleet_dispatch(browser)
         browser.close()

@@ -1,0 +1,3 @@
+# Fleet dispatch 3.8.1
+
+Native capability, availability, route, station and automation ratio checks remain authoritative. Optional score ranks eligible AGV/lift/packbot candidates within each role; travel proxy uses native robot speed and incident factor plus nominal service, soft penalties for low projected battery, known condition below 80, recent assignment and occupied approach tiles. Battery consumption proxy ignores charging/R&D; no hard battery safety guarantee. Unknown health adds no penalty. Native mode retains native score. Counts track native general-dispatch assignments, not dock/supplier/manual or actual traveled distance. No utilization time or real comparative throughput study yet. English UI. CI required before playable release.

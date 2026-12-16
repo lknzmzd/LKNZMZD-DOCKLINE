@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.8.0 — Intelligent Warehouse Control System**
+**v3.8.1 — Fleet Dispatch Optimization**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -79,3 +79,6 @@ Tasks → Intelligent task recovery. Opt-in bounded requeue of verified untouche
 
 ### WCS
 Tasks → Warehouse control system. Native, deadline and deadline-plus-age policies; optional native retrieval queue reordering, equipment ownership counts and sustained traffic wait cycle diagnostics. Native role, route, custody and dock priorities remain authoritative.
+
+### Fleet dispatch
+Tasks → Fleet dispatch optimization. Optional within-role scoring for native eligible AGV, lift and packbot candidates using route-time proxy, battery, known condition, recent assignment and nearby traffic. No role preference override or charging change. Counts are assignment and planned approach distance, not measured utilization.
