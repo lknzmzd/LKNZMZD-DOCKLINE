@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync('src/scripts/script_151.js','utf8'),{window,document});
+const t=window.DocklineTraffic383,a={id:1,kind:'agv',x:0,y:0,work:11,route:[[1,0]],trafficWait:6,trafficBlocker:2},b={id:2,kind:'lift',x:1,y:0,work:12,route:[[0,0]],trafficWait:6,trafficBlocker:1},s={agents:[a,b]};
+assert.equal(t.graph(s).size,2);assert.deepEqual(JSON.parse(JSON.stringify(t.cycles(t.graph(s)))),[[1,2]]);
+for(let n=0;n<=30;n+=5)t.observe(s,n);
+assert.equal(s.traffic383.history.length,1);assert.equal(s.traffic383.active[0].confirmed,true);
+t.observe(s,35);assert.equal(s.traffic383.history.length,1);
+b.x=2;t.observe(s,40);assert.equal(s.traffic383.active.length,0);
+b.x=1;t.observe(s,100);assert.equal(s.traffic383.active[0].confirmed,false);
+a.work=null;a.chargeMode='seeking';a.chargeNext=[1,0];assert.equal(t.graph(s).size,2);
+a.chargeNext=null;assert.equal(t.graph(s).size,1);
+assert.ok(t.snapshot(JSON.parse(JSON.stringify(s))).hot.length);
+console.log('PASS: verified wait edges, persistent cycles, stale edge rejection and charging evidence');

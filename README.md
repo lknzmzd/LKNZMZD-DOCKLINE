@@ -4,7 +4,7 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.8.2 — Intelligent Battery Management**
+**v3.8.3 — Advanced Traffic Control**
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
@@ -85,3 +85,6 @@ Tasks → Fleet dispatch optimization. Optional within-role scoring for native e
 
 ### Battery management
 Tasks → Intelligent battery management. Opt-in native AGV task reserve, exclusive charger targets and idle opportunity charging; requires native automation. Recorded percentage-point drain/charge counters, not kWh. No emergency tow or energy guarantee.
+
+### Traffic control
+Tasks → Traffic control & deadlock diagnostics. Verified physical blocker edges, five-second samples, persistent circular waits and hotspot counts. Charging movement participates in native traffic permission and does not compete with native yield movement. No automatic deadlock clearance.

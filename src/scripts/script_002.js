@@ -2246,26 +2246,30 @@ function automationTick(dt){
    if(!scanBox(box)){unit.elapsed=0;break;}unit.processed=(unit.processed||0)+1;a.stats.sorted++;
   }
  }
- for(const bot of state.agents){if(bot.kind!=='agv'||bot.work)continue;
+ for(const bot of state.agents){if(bot.kind!=='agv'||bot.work||bot.trafficYield||window.DocklineIncidents?.blockedRobot(activeSiteId,bot.id))continue;
   const stations=all('charge');if(!stations.length){bot.chargeMode=null;delete bot.chargeTarget382;continue;}
   const energy=window.DocklineEnergy382,managed=energy?.enabled(state);
   if(managed&&(bot.trafficYield||window.DocklineIncidents?.blockedRobot(activeSiteId,bot.id)))continue;
   if(!bot.chargeMode&&bot.battery>=30&&!(managed&&energy.opportunity(state,bot)))continue;
   if(bot.chargeMode&&bot.battery>=99.9){delete bot.chargeTarget382;bot.chargeMode=null;bot.chargeNext=null;bot.trafficTile=null;a.stats.charged++;continue;}
-  if(!bot.chargeMode)bot.chargeMode='seeking';
+  if(!bot.chargeMode){bot.chargeMode='seeking';bot.trafficWait=0;bot.trafficBlocker=null;}
   // Chargers are physically occupied by at most one AGV at a time.
   const sorted=stations.map(p=>({p,key:K(...p),r:path([Math.round(bot.x),Math.round(bot.y)],p,'agv')})).filter(x=>x.r).sort((u,v)=>u.r.length-v.r.length);
   const free=sorted.filter(x=>!state.agents.some(other=>other!==bot&&other.kind==='agv'&&Math.hypot(other.x-x.p[0],other.y-x.p[1])<.15));
   const chosen=managed?energy.choose(state,bot,free.filter(x=>window.DocklineEquipment229?.healthy?.('charge',x.key)!==false)):free[0];
   if(!chosen)continue;
   if(Math.hypot(bot.x-chosen.p[0],bot.y-chosen.p[1])<.1){
-   bot.x=chosen.p[0];bot.y=chosen.p[1];bot.chargeMode='charging';bot.chargeNext=null;bot.trafficTile=null;
+   bot.x=chosen.p[0];bot.y=chosen.p[1];bot.chargeMode='charging';bot.chargeNext=null;bot.trafficTile=null;bot.trafficWait=0;bot.trafficBlocker=null;
    const smart=a.chargers[chosen.key],rate=smart?(.48+.32*smart.level)*(a.mode==='eco'?.85:a.mode==='throughput'?1.2:1):.16;
    if(!window.DocklineEquipment229?.healthy?.('charge',chosen.key))continue;const beforeCharge=bot.battery;bot.battery=Math.min(100,bot.battery+rate*dt);window.DocklineEnergy382?.record(state,'charged',bot.battery-beforeCharge);window.DocklineEquipment229?.worked?.('charge',chosen.key,Math.max(.001,rate*dt));if(smart)smart.charged=(smart.charged||0)+rate*dt;
    continue;
   }
   bot.chargeMode='seeking';
-  const next=bot.chargeNext||chosen.r[1];if(!next||robotOccupier(bot,next))continue;
+  const next=bot.chargeNext||chosen.r[1];if(!next)continue;
+  if(!traversable(tile(...next),'agv',...next))continue;
+  const chargeBlocker=robotOccupier(bot,next);if(chargeBlocker){bot.trafficWait=(bot.trafficWait||0)+dt;bot.trafficBlocker=chargeBlocker.id;continue;}
+  if(window.DocklineTraffic235&&!window.DocklineTraffic235.permit(state,bot,next,dt))continue;
+  bot.trafficWait=0;bot.trafficBlocker=null;
   const dx=next[0]-bot.x,dy=next[1]-bot.y,d=Math.hypot(dx,dy);const speed=rdRobotSpeed(bot)*dt;
   if(d<=speed+.001){bot.x=next[0];bot.y=next[1];bot.chargeNext=null;bot.trafficTile=null;}
   else if(d>0){bot.x+=dx/d*speed;bot.y+=dy/d*speed;bot.chargeNext=[...next];bot.trafficTile=[...next];}
@@ -3880,7 +3884,7 @@ function trafficPassingBay(blocker,requester){
  return {route,parking:chosen.k.split(',').map(Number)};
 }
 function requestTrafficYield(requester,blocker){
- if(!blocker||!movingRobot(blocker)||blocker.trafficYield)return false;
+ if(!blocker||!movingRobot(blocker)||blocker.trafficYield||blocker.chargeMode||blocker.chargeNext)return false;
  // Opposing active robots: the lower ID has right-of-way.  Idle robots may
  // always be requested to clear a road.  Do not force a robot in mid-move.
  // Right of way is a preference, not a permanent lock. If the lower-ID
@@ -4117,6 +4121,7 @@ function simulate(dt){
  // Sort by ID for deterministic right-of-way and reserve the next route tile.
  for(const a of (window.DocklineTraffic235?.sortAgents?.(state,state.agents)||[...state.agents].sort((a,b)=>a.id-b.id))){if(window.DocklineTraffic235?.preAdvance?.(state,a,dt))continue;if(!window.DocklineSupplier234?.advanceAgent?.(a,dt))advanceAgent(a,dt);}
  state.time+=dt;
+ window.DocklineTraffic383?.observe(state,gameTimeAbsolute());
  if(!simulatingBackground){window.DocklineWorld?.tick(dt);window.DocklineContracts?.tick();}
  checkStageDeadlines();
  if(Math.floor((state.time+1e-6)/HOUR)>oldHour){

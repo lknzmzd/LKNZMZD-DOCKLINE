@@ -357,6 +357,20 @@ def energy_management(browser):
     ctx.close()
     print("PASS: native energy policy persists through save/import",flush=True)
 
+def traffic_control(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),t=DocklineTraffic383;
+      t.observe(s,q.gameTimeAbsolute());q.persist();
+      return {panel:!!document.getElementById('dl383Traffic'),last:s.traffic383.last,save:q.exportCompany()};
+    }""")
+    assert v["panel"] and v["last"]>=0,v
+    upload(p,v["save"])
+    assert p.evaluate("Number.isFinite(DocklineQA.state().traffic383.last)")
+    assert not errors,errors
+    ctx.close()
+    print("PASS: traffic diagnostics metadata persists through native import",flush=True)
+
 if __name__=="__main__":
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
@@ -378,4 +392,5 @@ if __name__=="__main__":
         wcs(browser)
         fleet_dispatch(browser)
         energy_management(browser)
+        traffic_control(browser)
         browser.close()

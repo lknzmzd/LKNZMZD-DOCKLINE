@@ -1,3 +1,9 @@
+## v3.8.3 — Advanced traffic control
+
+- Integrate charger movement with native traffic permission and protect charger/yield ownership.
+- Persistent verified wait graph, next-tile conflict preview and bounded hotspot/history sampling.
+- Isolated and save/import tests; no new intersection reservation protocol.
+
 ## v3.8.2 — Intelligent battery management
 
 - Opt-in AGV route-energy eligibility, healthy charger reachability, exclusive seeking targets and idle opportunity charging.
