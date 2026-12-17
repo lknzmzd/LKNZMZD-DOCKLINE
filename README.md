@@ -97,3 +97,6 @@ Tasks → Warehouse performance observations. Start/finish while paused. Measure
 
 ### Simulation laboratory
 Run `python scripts/simulation_lab.py --save company.json --seconds 300 --output lab-report.json` after building HTML and installing Playwright/Chromium. Isolated browser contexts, baseline equality check, paired policy observations and JSON delta output. No live save mutation.
+
+### Repeated experiments
+`python scripts/simulation_replicates.py --save company.json --seconds 300 --replications 5 --output replication-report.json` runs isolated paired experiments with deterministic active-site seed schedules and exploratory paired statistics. No fully deterministic replay or statistical regression guarantee.

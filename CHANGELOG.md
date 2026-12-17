@@ -1,3 +1,8 @@
+## v3.9.1 — Statistical simulation laboratory
+
+- Repeated paired experiments with active-site native RNG seed control, descriptive statistics and exploratory paired t intervals.
+- Unit tests and two-pair CI smoke test. No performance claim.
+
 ## v3.9.0 — Simulation laboratory
 
 - Isolated offline paired simulation runner, equal duration, post-import baseline verification and JSON comparison.
