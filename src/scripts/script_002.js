@@ -381,6 +381,7 @@ function dockActionDone(j,role){
    if(!o.crossPackSiteId)state.shipped+=items;
   }
   qc268DockCommitted(j,role,batch);
+  window.DocklineMetrics385?.shipment(state,o,dl368ShippedBefore);
   window.DocklineV368?.event?.(activeSiteId,state,'outbound',{loads:batch.length,units:o.shipped-dl368ShippedBefore,itemPicking:!!o.itemPicking,transfer:!!o.crossPackSiteId,completed:dl368ShippedBefore<o.qty&&o.shipped>=o.qty,acceptedAt:o.acceptedAt});
   j.agentId=null;if(v)v.load=(v.load||0)+batch.length;
   log('Outbound truck loading',`Worker loaded ${batch.length} package(s) for order #${o.id} · ${o.shipped}/${o.qty}.`);
@@ -2272,6 +2273,7 @@ function automationTick(dt){
   if(window.DocklineTraffic235&&!window.DocklineTraffic235.permit(state,bot,next,dt))continue;
   bot.trafficWait=0;bot.trafficBlocker=null;
   const dx=next[0]-bot.x,dy=next[1]-bot.y,d=Math.hypot(dx,dy);const speed=rdRobotSpeed(bot)*dt;
+  window.DocklineMetrics385?.movement(state,bot,Math.min(d,speed+.001),false,true);
   if(d<=speed+.001){bot.x=next[0];bot.y=next[1];bot.chargeNext=null;bot.trafficTile=null;}
   else if(d>0){bot.x+=dx/d*speed;bot.y+=dy/d*speed;bot.chargeNext=[...next];bot.trafficTile=[...next];}
  }
@@ -3993,6 +3995,7 @@ function advanceAgent(a,dt){
  const dx=dest[0]-a.x,dy=dest[1]-a.y,d=Math.hypot(dx,dy);
  const speed=(['agv','lift','packbot'].includes(a.kind)?rdRobotSpeed(a):staffEfficiency(a,staffSkillFor(a.kind==='picker'?'picking':a.kind==='packer'?'packing':'inbound')))*(window.DocklineIncidents?.robotFactor(activeSiteId,a)??1);
  const move=speed*dt;
+ window.DocklineMetrics385?.movement(state,a,d<=move+.001?d:move,!!a.carrying,false);
  if(d<=move+.001){
   a.x=dest[0];a.y=dest[1];a.route.shift();a.trafficTile=null;
   if(a.kind==='agv'){const beforeDrain=a.battery;a.battery=Math.max(5,a.battery-.16/(1+.25*rdLevel('battery')));window.DocklineEnergy382?.record(state,'used',beforeDrain-a.battery);}
@@ -4122,6 +4125,7 @@ function simulate(dt){
  if(state.dispatchClock>=.24){state.dispatchClock%=.24;window.DocklineTaskRecovery?.tick(state,gameTimeAbsolute(),{blocked:a=>!!window.DocklineIncidents?.blockedRobot(activeSiteId,a.id),idle:idleAgent,leg:j=>jobLegs(j)[j.step],reachable:(a,l)=>!!(path([a.x,a.y],l.from,a.kind)&&path(l.from,l.to,a.kind)),available:a=>staffAvailable(a)&&!window.DocklineIncidents?.blockedRobot(activeSiteId,a.id)});assignTasks();}
  // Sort by ID for deterministic right-of-way and reserve the next route tile.
  for(const a of (window.DocklineTraffic235?.sortAgents?.(state,state.agents)||[...state.agents].sort((a,b)=>a.id-b.id))){if(window.DocklineTraffic235?.preAdvance?.(state,a,dt))continue;if(!window.DocklineSupplier234?.advanceAgent?.(a,dt))advanceAgent(a,dt);}
+ window.DocklineMetrics385?.tick(state,dt);
  state.time+=dt;
  window.DocklineTraffic383?.observe(state,gameTimeAbsolute());
  if(!simulatingBackground){window.DocklineWorld?.tick(dt);window.DocklineContracts?.tick();}

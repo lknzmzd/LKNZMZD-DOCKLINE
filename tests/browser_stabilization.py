@@ -385,6 +385,21 @@ def intersection_control(browser):
     ctx.close()
     print("PASS: intersection policy persists through native import",flush=True)
 
+def metrics(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),m=DocklineMetrics385;
+      m.start(s,q.gameTimeAbsolute(),'test');q.advanceElapsed(.6);
+      m.stop(s,q.gameTimeAbsolute());q.persist();
+      return {panel:!!document.getElementById('dl385Metrics'),report:m.report(s.metrics385.history[0]),save:q.exportCompany()};
+    }""")
+    assert v["panel"] and abs(v["report"]["seconds"]-.6)<1e-6,v
+    upload(p,v["save"])
+    assert p.evaluate("DocklineQA.state().metrics385.history.length")==1
+    assert not errors,errors
+    ctx.close()
+    print("PASS: native simulation observation clock and persistence",flush=True)
+
 if __name__=="__main__":
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
@@ -408,4 +423,5 @@ if __name__=="__main__":
         energy_management(browser)
         traffic_control(browser)
         intersection_control(browser)
+        metrics(browser)
         browser.close()

@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync('src/scripts/script_153.js','utf8'),{window,document});
+const m=window.DocklineMetrics385,a={kind:'agv',work:1,trafficWait:2,trafficBlocker:2},b={kind:'agv',work:null,chargeMode:'seeking'},s={agents:[a,b]};
+assert.equal(m.start(s,0,'native'),true);assert.equal(m.start(s,0,'duplicate'),false);
+m.movement(s,a,2,true,false);m.movement(s,b,3,false,true);m.movement(s,{kind:'worker'},8,false,false);
+m.shipment(s,{itemPicking:true,qty:4,shipped:4},2);m.shipment(s,{itemPicking:true,qty:2,shipped:2,worldDestination:2},0);
+m.tick(s,10);const r=m.report(s.metrics385.active);assert.equal(r.distance,5);assert.equal(r.loadedDistance,2);assert.equal(r.chargerDistance,3);assert.equal(r.empty,.6);assert.equal(r.claimed,.5);assert.equal(r.charging,.5);assert.equal(r.wait,.5);assert.equal(r.ordersPerHour,30);assert.equal(r.units,2);
+s.fleet381={enabled:true};m.tick(s,1);assert.equal(m.stop(s,11),true);assert.equal(s.metrics385.history[0].mixed,true);assert.equal(m.stop(s,11),false);
+assert.equal(m.report(JSON.parse(JSON.stringify(s.metrics385.history[0]))).distance,5);
+console.log('PASS: observed movement, local shipment counts, exposure ratios and mixed-policy flag');

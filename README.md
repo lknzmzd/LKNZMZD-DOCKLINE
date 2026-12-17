@@ -91,3 +91,6 @@ Tasks → Traffic control & deadlock diagnostics. Verified physical blocker edge
 
 ### Intersection lookahead
 Tasks → Intersection lookahead control. Optional two-tile entry gate for single road junctions, integrated with native task and charging movement. Ten-second native fallback does not bypass occupancy. No global reservation protocol.
+
+### Warehouse performance observations
+Tasks → Warehouse performance observations. Start/finish while paused. Measures native AGV movement distance, carrying flag, charging travel, claimed and reported waiting exposure, local item-order loading. Compare separate runs from identical exported saves; no automated replay or established performance gain.

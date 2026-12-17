@@ -1,3 +1,8 @@
+## v3.8.5 — Warehouse performance observations
+
+- Opt-in observation windows with native movement, local shipment and robot exposure counters.
+- Persistent policy snapshots and mixed-policy flag, recent observation history, isolated and browser clock tests.
+
 ## v3.8.4 — Intersection lookahead control
 
 - Opt-in junction entry gate for task and charging robots; exit occupancy and reservation check, bounded delay and native fallback.
