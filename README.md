@@ -94,3 +94,6 @@ Tasks → Intersection lookahead control. Optional two-tile entry gate for singl
 
 ### Warehouse performance observations
 Tasks → Warehouse performance observations. Start/finish while paused. Measures native AGV movement distance, carrying flag, charging travel, claimed and reported waiting exposure, local item-order loading. Compare separate runs from identical exported saves; no automated replay or established performance gain.
+
+### Simulation laboratory
+Run `python scripts/simulation_lab.py --save company.json --seconds 300 --output lab-report.json` after building HTML and installing Playwright/Chromium. Isolated browser contexts, baseline equality check, paired policy observations and JSON delta output. No live save mutation.
