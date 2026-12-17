@@ -100,3 +100,6 @@ Run `python scripts/simulation_lab.py --save company.json --seconds 300 --output
 
 ### Repeated experiments
 `python scripts/simulation_replicates.py --save company.json --seconds 300 --replications 5 --output replication-report.json` runs isolated paired experiments with deterministic active-site seed schedules and exploratory paired statistics. No fully deterministic replay or statistical regression guarantee.
+
+### Scenario matrix
+`python scripts/simulation_scenarios.py --save company.json --agv-additions 0 1 2 --orders 0 2 --seconds 300 --replications 2 --output scenario-report.json`. Native purchases and stock-backed one-time demand releases in isolated browser contexts. Unfeasible scenarios abort rather than fabricate stock or funds.

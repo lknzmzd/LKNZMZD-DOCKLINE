@@ -1,3 +1,8 @@
+## v3.9.2 — Warehouse scenario laboratory
+
+- Bounded AGV addition and initial demand scenario matrix using native purchases and order release.
+- Per-scenario paired reports, purchase cost, baseline validation and CI smoke test.
+
 ## v3.9.1 — Statistical simulation laboratory
 
 - Repeated paired experiments with active-site native RNG seed control, descriptive statistics and exploratory paired t intervals.

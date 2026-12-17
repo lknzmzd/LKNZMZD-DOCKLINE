@@ -66,6 +66,8 @@ jobs:
           python scripts/simulation_lab.py --seconds 1.2 --output "$RUNNER_TEMP/lab-smoke.json"
           python -m unittest discover -s tests -p test_simulation_replicates.py
           python scripts/simulation_replicates.py --seconds 1.2 --replications 2 --output "$RUNNER_TEMP/replicate-smoke.json"
+          python -m unittest discover -s tests -p test_simulation_scenarios.py
+          python scripts/simulation_scenarios.py --agv-additions 0 1 --orders 0 --seconds 1.2 --replications 1 --output "$RUNNER_TEMP/scenario-smoke.json"
       - name: Report generated HTML drift
         run: |
           if ! git diff --quiet -- index.html; then
