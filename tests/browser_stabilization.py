@@ -371,6 +371,20 @@ def traffic_control(browser):
     ctx.close()
     print("PASS: traffic diagnostics metadata persists through native import",flush=True)
 
+def intersection_control(browser):
+    ctx,p,errors=boot(browser)
+    v=p.evaluate("""()=>{
+      const q=DocklineQA,s=q.state(),t=DocklineTraffic384;
+      t.configure(s,true);q.persist();
+      return {panel:!!document.getElementById('dl384Traffic'),enabled:t.enabled(s),save:q.exportCompany()};
+    }""")
+    assert v["panel"] and v["enabled"],v
+    upload(p,v["save"])
+    assert p.evaluate("DocklineTraffic384.enabled(DocklineQA.state())")
+    assert not errors,errors
+    ctx.close()
+    print("PASS: intersection policy persists through native import",flush=True)
+
 if __name__=="__main__":
     with sync_playwright() as pw:
         browser=pw.chromium.launch(headless=True)
@@ -393,4 +407,5 @@ if __name__=="__main__":
         fleet_dispatch(browser)
         energy_management(browser)
         traffic_control(browser)
+        intersection_control(browser)
         browser.close()

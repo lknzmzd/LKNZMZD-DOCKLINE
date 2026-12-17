@@ -1,3 +1,8 @@
+## v3.8.4 — Intersection lookahead control
+
+- Opt-in junction entry gate for task and charging robots; exit occupancy and reservation check, bounded delay and native fallback.
+- Persistent policy and hold diagnostics; isolated and save/import tests.
+
 ## v3.8.3 — Advanced traffic control
 
 - Integrate charger movement with native traffic permission and protect charger/yield ownership.

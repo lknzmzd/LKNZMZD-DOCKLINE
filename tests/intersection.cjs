@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const window={},document={readyState:'loading',addEventListener(){}};
+vm.runInNewContext(fs.readFileSync('src/scripts/script_152.js','utf8'),{window,document});
+const t=window.DocklineTraffic384,a={id:1,kind:'agv',x:0,y:1},b={id:2,kind:'lift',x:2,y:1};
+const s={grid:[['rack','road','rack'],['road','road','road'],['rack','road','rack']],agents:[a,b]};
+const route=[[1,1],[2,1]];
+assert.equal(t.intersection(s,[1,1]),true);assert.equal(t.evaluate(s,a,route).allow,false);
+assert.equal(t.permit(s,a,route,0),true);t.configure(s,true);
+for(let n=0;n<10;n+=.5)assert.equal(t.permit(s,a,route,n),false);
+assert.equal(t.permit(s,a,route,10),true);assert.equal(s.traffic384.fallbacks,1);
+assert.equal(t.permit(s,a,route,10.5),true);assert.equal(s.traffic384.fallbacks,1);
+b.x=2;b.y=0;assert.equal(t.permit(s,a,route,11),true);
+b.trafficTile=[2,1];assert.equal(t.evaluate(s,a,route).allow,false);
+a.trafficTile=[1,1];assert.equal(t.evaluate(s,a,route).allow,true);delete a.trafficTile;
+b.x=1;b.y=1;assert.equal(t.evaluate(s,a,route).allow,true);
+console.log('PASS: intersection gate, physical reservations, timeout fallback and native custody');

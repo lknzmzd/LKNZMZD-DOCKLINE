@@ -88,3 +88,6 @@ Tasks → Intelligent battery management. Opt-in native AGV task reserve, exclus
 
 ### Traffic control
 Tasks → Traffic control & deadlock diagnostics. Verified physical blocker edges, five-second samples, persistent circular waits and hotspot counts. Charging movement participates in native traffic permission and does not compete with native yield movement. No automatic deadlock clearance.
+
+### Intersection lookahead
+Tasks → Intersection lookahead control. Optional two-tile entry gate for single road junctions, integrated with native task and charging movement. Ten-second native fallback does not bypass occupancy. No global reservation protocol.

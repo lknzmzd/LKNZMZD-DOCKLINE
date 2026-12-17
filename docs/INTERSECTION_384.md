@@ -1,0 +1,3 @@
+# Intersection lookahead 3.8.4
+
+Opt-in gate checks two consecutive route tiles at entry to a single road-network junction (three or more road-compatible neighbors). If the immediate junction is free but its exit occupied or reserved by another AGV/lift, defer entry for at most ten simulated seconds, then return to native movement controls. Existing partial steps, yields, occupied immediate entries and adjacent junctions are excluded. Both ordinary movement and charging approach use this gate; charging partial steps bypass it. It does not allocate exclusive future reservations, guarantee clearance, or override native occupancy. Hold counts are episode counts, not measured delay savings. No global planner or dynamic directional zones. CI required before playable release.

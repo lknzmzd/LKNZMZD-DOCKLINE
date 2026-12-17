@@ -2268,6 +2268,7 @@ function automationTick(dt){
   const next=bot.chargeNext||chosen.r[1];if(!next)continue;
   if(!traversable(tile(...next),'agv',...next))continue;
   const chargeBlocker=robotOccupier(bot,next);if(chargeBlocker){bot.trafficWait=(bot.trafficWait||0)+dt;bot.trafficBlocker=chargeBlocker.id;continue;}
+  if(window.DocklineTraffic384&&!window.DocklineTraffic384.permit(state,bot,bot.chargeNext?[bot.chargeNext]:chosen.r.slice(1),gameTimeAbsolute()))continue;
   if(window.DocklineTraffic235&&!window.DocklineTraffic235.permit(state,bot,next,dt))continue;
   bot.trafficWait=0;bot.trafficBlocker=null;
   const dx=next[0]-bot.x,dy=next[1]-bot.y,d=Math.hypot(dx,dy);const speed=rdRobotSpeed(bot)*dt;
@@ -3965,6 +3966,7 @@ function advanceAgent(a,dt){
   a.blockedPhase=a.phase;a.phase='routeBlocked';a.route=[];
   a.trafficTile=null;return;
  }
+ if(movingRobot(a)&&window.DocklineTraffic384&&!window.DocklineTraffic384.permit(state,a,a.route,gameTimeAbsolute()))return;
  if(window.DocklineTraffic235&&!window.DocklineTraffic235.permit(state,a,dest,dt))return;
  if(movingRobot(a)){
   if(!a.trafficTile){
