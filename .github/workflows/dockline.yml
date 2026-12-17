@@ -63,6 +63,7 @@ jobs:
         run: |
           python tests/browser_benchmark.py
           python tests/browser_stabilization.py
+          python scripts/simulation_lab.py --seconds 1.2 --output "$RUNNER_TEMP/lab-smoke.json"
       - name: Report generated HTML drift
         run: |
           if ! git diff --quiet -- index.html; then

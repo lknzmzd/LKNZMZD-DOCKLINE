@@ -1,3 +1,8 @@
+## v3.9.0 — Simulation laboratory
+
+- Isolated offline paired simulation runner, equal duration, post-import baseline verification and JSON comparison.
+- CI smoke experiment; no statistical or performance improvement claim.
+
 ## v3.8.5 — Warehouse performance observations
 
 - Opt-in observation windows with native movement, local shipment and robot exposure counters.
