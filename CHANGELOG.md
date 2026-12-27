@@ -1,3 +1,11 @@
+## v4.0.0 — Freight Routes
+
+- New guided receiving and dispatch loop using real warehouse jobs, with responsive controls, a mission panel, route medals and scan-to-load progress.
+- Twelve destination choices, priority dispatch, deadline feedback and a zoomable offline world map. Retained the local region and original operations tools.
+- Added an isometric industrial district, terminal markings, roadway traffic, lower-clutter station labels, floor focus and weather controls.
+- Preserved v5 company saves. Added optional route metadata and a loading timestamp to campaign orders, with no second payment ledger.
+- Added focused rule and offline browser tests. See the README for gameplay scope.
+
 ## v3.9.1 — Statistical simulation laboratory
 
 - Repeated paired experiments with active-site native RNG seed control, descriptive statistics and exploratory paired t intervals.

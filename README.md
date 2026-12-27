@@ -4,7 +4,29 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v3.8.3 — Advanced Traffic Control**
+**v4.0.0 — Freight Routes**
+
+### Play your first shift
+
+Open `index.html` in a recent Chrome or Edge browser. The game runs offline. On a new company, choose **Book truck** to pay €1,100 for a scheduled delivery. Two handlers, a picker and a packer start on the floor. Use **Play / Pause**, change speed, or advance twelve game minutes at a time. The crew unloads cartons, weighs and repacks them when needed, then stocks the racks. Hiring a handler costs €950 plus wages.
+
+When enough units reach storage, accept a shipment. Pick a standard order for a longer window or a priority order for a higher fee and tighter deadlines. Watch the five stages and follow the crew with the camera. The truck has to load the actual packages before the game pays the dispatch fee. The simulation also pays inbound contracts separately, settles payroll and applies late penalties.
+
+**World map** shows the twelve export destinations from the Hamburg hub. Pick a marker or use the destination list. Rotterdam and Warsaw are available from the start. Loading a shipment for a new city opens another route until all twelve are available. Each dispatch earns one medal, plus one for on-time service and one more for on-time priority service. Repeat orders can earn medals. Only distinct cities increase coverage. **Region** opens the original land, roads, deliveries and supermarket simulation.
+
+**Manage** opens warehouse operations. The floor tools show the level selector and blockage diagnostics. Tap a person, truck or carton to inspect it. Use the settings button to change warehouses, change the weather, export a backup or import a company. The original interface retains its language selector. The new career guidance is in English.
+
+### Simulation boundaries
+
+The freight campaign runs per warehouse and permits one active freight order at a time. Existing customer orders and contracts still work independently. Quotes use known, unreserved ground-floor units. The game uses estimated distances, including a detour factor for road routes, and fictional rates. A priority quote increases the gross fee by 32% before the carrier allowance. The fee displayed is payable at loading, before any late penalties. The map shows schematic links on [Natural Earth land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the public domain. The game does not simulate international transit after handoff or use live road data. Passing traffic and surrounding buildings are scenery. Dock vehicles, stations, staff, cargo and inventory use the warehouse simulation.
+
+Career history is derived from completed orders in each v5 company save. Existing saves do not require conversion. Back up your game with Export before switching browsers or replacing a local file.
+
+### Development and regression tests
+
+- Freight rules and unlocks — `node src/test_freight.cjs`
+- Offline desktop and mobile journey — `python src/test_terminal.py` with Playwright and Chromium
+- The v4 release adds `src/terminal.js`, `src/terminal.css`, `src/freight.js`, `src/campus.js` and `src/geography.js` as ordered blocks. Warehouse integration stays in `src/scripts/script_002.js`.
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.
