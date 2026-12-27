@@ -119,8 +119,9 @@
     // The rival quotes a service deadline, shared by standard and pre-filed customs.
     const race=duration+290+qty*14+Math.round((index-90)*2)+(eu?0:45);
     const prize=Math.round(gross*.14);
-    return {code,mode,km:path.km,qty,priority,express,level,handling,litre,demand,race,prize,competitor:companies.indexOf(competitor),
+    const base={code,mode,km:path.km,qty,priority,express,level,handling,litre,demand,race,prize,competitor:companies.indexOf(competitor),
       index,queue,delay,inspection,duration,energy,customs,dock,gross,bonus,costs,payout,total:handling+payout};
+    return window.DocklineOwnership?window.DocklineOwnership.rate(s,base,options):base;
   }
   function launch(s,o,site){
     if(!o.line500||o.departed500||o.shipped<o.qty||!Number.isFinite(o.loadedAt400))return false;
@@ -128,17 +129,18 @@
     const start=o.loadedAt400;
     const sail=start+q.delay,arrive=sail+q.duration,clear=arrive+q.inspection;
     n.jobs.push({id,site,order:o.id,q,start,sail,arrive,clear,deadline:o.acceptedAt+q.race,finish:null,stored:false});
+    window.DocklineOwnership?.depart(s,n.jobs.at(-1));
     o.departed500=id;
     return true;
   }
-  const stage=(j,t)=>j.finish!=null?(j.stored?'In warehouse':'Delivered'):
-    t<j.sail?'Port queue':t<j.arrive?'In transit':t<j.clear?'Customs':'At terminal';
+  const stage=(j,t)=>j.blocked|| (j.finish!=null?(j.stored?'In warehouse':'Delivered'):
+    t<j.sail?(j.q.reverse&&j.q.vehicle?'Positioning':'Port queue'):t<j.arrive?'In transit':t<j.clear?'Customs':'At terminal');
   const ratio=(j,t)=>Math.max(0,Math.min(1,(t-j.sail)/(j.arrive-j.sail)));
   const capacity=d=>d?.level===2?100:d?.level===1?35:0;
   const buildCost=d=>d?.level===1?14000:7800;
   function build(s,code,confirmPrice){
     const r=F.route(code),prev=read(s).depots[code],cost=buildCost(prev);
-    if(!r||F.progress(s).visited.size<r.unlock||prev?.until||prev?.level>=2||s.cash<cost||cost!==confirmPrice||
+    if(!r||(s.overseas600?s.overseas600!==code:F.progress(s).visited.size<r.unlock&&!prev?.level)||prev?.until||prev?.level>=2||s.cash<cost||cost!==confirmPrice||
       window.DocklineFinance?.canInvest?.()===false)return false;
     const d=prev||{level:0,units:0,handled:0};
     s.cash-=cost;s.expenses+=cost;
@@ -150,11 +152,20 @@
   function tick(s){
     const n=s.world?.global500;if(!n)return;
     const t=now(s);
-    for(const d of Object.values(n.depots))if(d.until&&t>=d.until){d.level++;d.until=0}
+    for(const [code,d] of Object.entries(n.depots))if(d.until&&t>=d.until){
+      d.level++;d.until=0;
+      window.DocklineOwnership?.commission(s,code);
+      window.DocklineQA?.refreshSiteUI?.();
+    }
     for(let i=n.jobs.length-1;i>=0;i--){
       const j=n.jobs[i],q=j.q;
       if(t<j.clear)continue;
       const d=n.depots[q.code];
+      const transfer=window.DocklineOwnership?.handoff(s,j,t);
+      if(transfer){
+        if(transfer!=='complete'){j.blocked=transfer;continue}
+        j.finish=t;
+      }
       if(j.finish==null){
         if(d?.level){
           if(d.units+q.qty>capacity(d))continue;
@@ -166,21 +177,25 @@
       // Only a live job can settle. Remove it before the next company tick.
       n.jobs.splice(i,1);
       const award=t<=j.deadline?q.prize:0;
+      const vehicle=window.DocklineOwnership?.byId(s,q.vehicle);
+      if(vehicle)vehicle.profit+=q.payout+award;
       n.units+=q.qty;n.delivered++;n.margin+=q.payout+award;
       if(award)n.won++;
       s.cash+=q.payout+award;s.earned+=q.gross+q.bonus+award;s.expenses+=q.costs;
       window.DocklineFinance?.tagRevenue(q.gross+q.bonus+award,j.site,'fleet.customer_revenue','International delivery');
       window.DocklineFinance?.tagExpense(q.costs,j.site,'fleet.export','Fuel, clearance and transport');
-      n.recent.unshift({id:j.id,code:q.code,mode:q.mode,qty:q.qty,payout:q.payout+award,award,at:t});
+      n.recent.unshift({id:j.id,reverse:!!q.reverse,code:q.code,mode:q.mode,qty:q.qty,payout:q.payout+award,award,at:t});
       if(n.recent.length>12)n.recent.pop();
     }
   }
   function validQuote(q){
     const r=q&&F.route(q.code);
     return !!r&&modes(q.code).includes(q.mode)&&q.qty===r.qty&&q.km===lane(q.code,q.mode).km&&
-      ['race','prize','handling','energy','customs','dock','gross','bonus','costs','payout','duration','inspection','delay','queue','index','demand','level','competitor'].every(
-        k=>Number.isSafeInteger(q[k])&&q[k]>=0&&q[k]<1000000)&&q.competitor<3&&Number.isFinite(q.litre)&&q.duration>0&&
-      q.costs===q.energy+q.customs+q.dock&&q.payout===q.gross+q.bonus-q.costs&&q.total===q.handling+q.payout;
+      ['race','prize','handling','energy','customs','dock','gross','bonus','costs','duration','inspection','delay','queue','index','demand','level','competitor'].every(
+        k=>Number.isSafeInteger(q[k])&&q[k]>=0&&q[k]<1000000)&&q.competitor<3&&Number.isSafeInteger(q.payout)&&Number.isFinite(q.litre)&&q.duration>0&&
+      (!q.vehicle||(Number.isSafeInteger(q.vehicle)&&q.vehicle>0&&window.DocklineOwnership?.model(q.model)?.mode===q.mode&&
+      [q.crew,q.wear,q.stops,q.burn,q.fuelAfter].every(n=>Number.isSafeInteger(n)&&n>=0)&&q.wear<=100&&q.fuelAfter<=100))&&
+      q.costs===q.energy+q.customs+q.dock+(q.crew||0)&&q.payout===q.gross+q.bonus-q.costs&&q.total===q.handling+q.payout;
   }
   function valid(s){
     if(!s.orders.every(o=>!o.line500||(validQuote(o.line500)&&o.line500.code===o.freight400?.route&&o.line500.qty===o.qty&&o.fee===o.line500.handling)))return false;
@@ -198,7 +213,12 @@
       if(!order||order.departed500!==j.id||order.loadedAt400!==j.start||order.shipped<order.qty||
         order.acceptedAt+j.q.race!==j.deadline||!order.line500||Object.keys(j.q).some(k=>order.line500[k]!==j.q[k]))return false;
       seen.add(j.id);
-      if(j.stored)counts[j.q.code]=(counts[j.q.code]||0)+j.q.qty;
+      if(j.blocked&&!['Waiting for floor','Terminal full','Manifest on hold','Waiting for dock','Unloading & storing','Manual receiving'].includes(j.blocked))return false;
+      if(j.receipt){
+        const target=j.q.reverse?s:s.multiSiteSaves?.[window.DocklineOwnership.codeId(j.q.code)];
+        if(j.receipt!=='DL6-'+j.id||!target?.deliveries?.some?.(d=>d?.regionalShipmentId===j.receipt))return false;
+      }
+      if(j.stored||(j.receipt&&!j.q.reverse))counts[j.q.code]=(counts[j.q.code]||0)+j.q.qty;
     }
     for(const j of n.recent){
       if(!j||!F.route(j.code)||!modes(j.code).includes(j.mode)||![j.id,j.qty,j.payout,j.award].every(Number.isSafeInteger)||!Number.isFinite(j.at)||seen.has(j.id))return false;

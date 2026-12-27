@@ -1,9 +1,9 @@
-/* Dockline 5.0 • responsive game controls, route selection and shift guidance */
+/* Dockline 6.0 • responsive game controls, route selection and shift guidance */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
   const F=window.DocklineFreight,Q=window.DocklineQA;
-  const euro=n=>'€'+Math.round(n).toLocaleString('en-US');
+  const euro=n=>(n<0?'−':'')+'€'+Math.round(Math.abs(n)).toLocaleString('en-US');
   const pad=n=>String(n).padStart(2,'0');
   const fmt=n=>n.toLocaleString('en-US');
   const paths={
@@ -82,7 +82,8 @@
   const action=(id,label,cls='')=>'<button type="button" class="'+cls+'" data-ft="'+id+'">'+label+'</button>';
   const small=(id,name,label)=>'<button type="button" data-ft="'+id+'" aria-label="'+label+'" title="'+label+'">'+icon(name)+'</button>';
   let selected,priority=false,site=null,mapOpen=false,recap=null,seen=0;
-  let chart,tracking=0,mode='Road',tab='route',express=false,delivered=0,tm=0;
+  const E=window.DocklineOwnership;
+  let vehicle=0,chart,tracking=0,mode='Road',tab='route',express=false,delivered=0,tm=0;
   const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
   function status(msg){
     text('ftNotify',msg);$('ftNotify').hidden=false;clearTimeout(tm);
@@ -132,12 +133,13 @@
       <div class="ft-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffb138" d="m20 1 17 9-17 9L3 10zm-17 13 15 8v17L3 31zm34 0-15 8v17l15-8Z"/><path stroke="#111d2b" stroke-width="3" d="m2 20 9 5m-9 1 9 5M13 5l16 9v8"/></svg>DOCKLINE</div>
       <div id="ftBalance" class="ft-stat">${icon('coin')}<div><small>Balance</small><b id="ftCash"></b></div></div>
       <div id="ftRank" class="ft-stat">${icon('medal')}<div><small>Route medals</small><b id="ftMedals">0</b></div></div>
+      <button data-ft="garage" title="My fleet" aria-label="My fleet">${icon('truck')}<span>My fleet</span></button>
       <div id="ftClock" class="ft-stat">${icon('time')}<div><small id="ftDay"></small><b id="ftNow"></b></div></div>
       ${action('run','','ft-play')}${action('speed','','ft-speed')}
       ${small('audio','mute','Toggle sound')}${small('settings','manage','Game settings')}`,header);
     header.prepend(controls);
     buttons();
-    node('div','ftTools',`<div class="ft-site">${icon('floor')}<b id="ftLocation"></b></div>
+    node('div','ftTools',`<button data-ft="locations" class="ft-site" title="Manage warehouses">${icon('floor')}<b id="ftLocation"></b>${icon('chevron')}</button>
       ${small('layers','manage','Floor and traffic tools')}${small('view','map','Switch top and isometric view')}`,scene);
     node('div','ftLens',action('minus','−')+action('plus','+')+small('fit','fit','Fit warehouse')+small('follow','route','Follow moving crew or truck'),scene);
     const panel=node('aside','ftPanel',`
@@ -154,7 +156,8 @@
         <div id="ftRate"></div>
         </div>
        </div>
-       <div id="gfOptions" hidden><div id="gfModes"></div><div id="gfTime"></div><button id="gfFast" data-ft="gf-file" hidden></button>
+       <div id="gfOptions" hidden><div id="gfModes"></div>
+        <div id="ogLine"><select id="ogCarrier" aria-label="Vehicle for this shipment"></select>${action('garage','My fleet')}</div><div id="gfTime"></div><button id="gfFast" data-ft="gf-file" hidden></button>
         <details id="gfDetails"><summary>Price breakdown</summary><div id="gfBreakdown"></div></details>
        </div>
        <div id="ftSteps"></div>
@@ -181,6 +184,7 @@
         <h3>How to play</h3><p>Receive a truck, store its cartons and book an order. Your team picks, packs and loads it. Each new destination unlocks another route. Complete priority jobs on time to earn all three medals.</p>
         <p>Space pauses the clock. Drag to pan, scroll or pinch to zoom. Select a worker or carton to follow it. Use Manage to hire staff and Build to expand.</p>
         <p>The warehouse earns its fee at loading. Track the next leg in World map → Fleet. Delivery settles the remaining income after fuel, terminal and customs costs. Transport uses estimated distances and runs at 24× warehouse time. Choose Warehouses to build a distribution hub and earn premiums on new orders.</p>
+        <p>Buy a truck, ship or plane in My fleet. Choose it on a compatible route before accepting the order. Refill and service it between round trips. Tap the warehouse name to enter your other sites. Remote crews can ship stock back to Hamburg.</p>
         ${action('guide','Open warehouse guide')}
       </main>`,body);
     config.setAttribute('aria-label','Game settings');
@@ -199,9 +203,11 @@
       $('ftSite').append(choice);
     }
     node('div','ftNotify','',body).setAttribute('role','status');$('ftNotify').hidden=true;
+    $('ogCarrier').onchange=e=>{vehicle=Number(e.target.value);refresh()};
     $('ftDest').onchange=e=>choose(e.target.value);
     body.addEventListener('click',click);
     document.addEventListener('keydown',e=>{
+      if($('ogGarage')?.open)return;
       if(e.key==='Escape'&&mapOpen&&!config.open){atlas(false);return}
       if(e.code!=='Space'||e.repeat||e.defaultPrevented||e.target!==body||config.open||!$('dl348Scrim').hidden)return;
       if(document.querySelector('[aria-modal=true]:not([hidden])')?.getClientRects().length)return;
@@ -223,6 +229,9 @@
   function market(s,o){
     if(o?.line500)return o.line500;
     if(!G.modes(selected).includes(mode))mode=F.route(selected).mode;
+    const q=G.quote(s,selected,priority,{mode,express,vehicle});
+    if(q)return q;
+    vehicle=0;status('That vehicle is unavailable. Showing the contract rate.');
     return G.quote(s,selected,priority,{mode,express});
   }
   function showTab(next){
@@ -231,7 +240,25 @@
     restore();refresh();
     $('gfBody').scrollTop=0;$('ftScroll').scrollTop=0;
   }
+  function garage(){
+    const s=Q.state(),p=F.progress(s);
+    window.DocklineGarage.open({code:selected,refresh,
+      lock:p.active?'Order already booked':F.quote(s,selected).locked?'Route locked':'',
+      assign(v){
+        mode=E.model(v.model).mode;vehicle=v.id;recap=null;
+        showTab('route');chart.fit(G.lane(selected,mode));
+        status(E.model(v.model).name+' #'+v.id+' selected. Accept the order to reserve it.');
+      }
+    });
+  }
+  function enter(id){
+    if(Q.operationBusy())return;
+    if(!Q.switchSite(id)){status('Finish your current action before changing warehouses.');return}
+    tab='route';atlas(false);restore();refresh();resize();$('ftScroll').scrollTop=0;
+    status('Managing '+(Q.state().overseas600?F.route(Q.state().overseas600).city:'Hamburg')+' warehouse');
+  }
   function inspect(id){
+    if(id>=1e9){garage();return}
     tracking=id;showTab('fleet');
   }
   function target(){
@@ -244,9 +271,9 @@
     chart.update(selected,mode,tab==='fleet'?tracking:0);
     text('ftTotal',(preview?'Traffic preview':Q.operationBusy()?'Advancing':s.running?'In motion':'Paused')+'  ·  '+n.jobs.length+' in transit');
     text('gfFuel','€'+G.fuel(s).toFixed(2)+'/L');
-    text('ftMapMode',progress.visited.size+' / '+F.routes.length+' cities');
-    set('ftDest',F.routes.map(a=>'<option value="'+a.code+'">'+a.city+(progress.visited.has(a.code)?' ✓':a.unlock>progress.visited.size?' · '+a.unlock+(a.unlock===1?' city required':' cities required'):' · '+a.qty+(a.qty===1?' unit':' units'))+'</option>').join(''));
-    $('ftDest').value=selected;$('ftDest').disabled=!!progress.active;
+    text('ftMapMode',s.overseas600?'Return route':progress.visited.size+' / '+F.routes.length+' cities');
+    set('ftDest',s.overseas600?'<option value="'+s.overseas600+'">'+F.route(s.overseas600).city+' → Hamburg</option>':F.routes.map(a=>'<option value="'+a.code+'">'+a.city+(progress.visited.has(a.code)?' ✓':a.unlock>progress.visited.size?' · '+a.unlock+(a.unlock===1?' city required':' cities required'):' · '+a.qty+(a.qty===1?' unit':' units'))+'</option>').join(''));
+    $('ftDest').value=selected;$('ftDest').disabled=!!progress.active||!!s.overseas600;
     text('gfFleetTab','Fleet'+(n.jobs.length?' ('+n.jobs.length+')':''));
     for(const b of $('gfTabs').children)b.setAttribute('aria-pressed',String(b.dataset.ft==='gf-'+tab));
     $('gfTabs').hidden=false;
@@ -256,6 +283,7 @@
       const t=G.now(s),op=G.board(s);
       let h='<div class="gf-totals"><div><small>Delivered</small><b>'+fmt(n.delivered)+'</b></div><div><small>Transport net</small><b>'+euro(n.margin)+'</b></div></div>';
       h+=pair('Rival times beaten',n.won+' / '+n.delivered);
+      h+=mainButton('garage','My fleet · '+E.vehicles(s).length+' owned');
       if(tracking<0){
         const v=G.fleet[-tracking-1],who=op[v.rival],pos=G.rivalPos(v,t);
         h+='<div class="gf-box"><small>Competitor · '+labels[v.mode]+'</small><h3>'+who.name+'</h3>'+
@@ -266,8 +294,9 @@
       if(!n.jobs.length)h+='<p>Loaded export orders appear here. Tap a vehicle to inspect it or choose a route to dispatch your own cargo.</p>'+action('gf-route','Plan a shipment');
       for(const j of [...n.jobs].sort((a,b)=>Number(b.id===tracking)-Number(a.id===tracking))){
         const q=j.q,percent=G.ratio(j,t)*100;
-        h+='<div class="gf-box '+(tracking===j.id?'gf-selected':'')+'"><small>DL '+pad(j.id)+' · '+labels[q.mode]+' · '+q.qty+' units</small><h3>'+F.route(q.code).city+'</h3>'+
-          pair(G.stage(j,t),Math.round(percent)+'%')+bar(percent)+pair('Time left',clock((j.finish??j.clear)-t))+
+        h+='<div class="gf-box '+(tracking===j.id?'gf-selected':'')+'"><small>DL '+pad(j.id)+' · '+labels[q.mode]+' · '+q.qty+' units</small><h3>'+(q.reverse?F.route(q.code).city+' → Hamburg':F.route(q.code).city)+'</h3>'+
+          (q.vehicle?pair('Vehicle',E.model(q.model).name+' #'+q.vehicle):'')+
+          pair(G.stage(j,t),Math.round(percent)+'%')+bar(percent)+(j.blocked?action('gf-enter-'+E.destination(j),'Open receiving floor'):pair('Time left',clock((j.finish??j.clear)-t)))+
           pair('Net on delivery',euro(q.payout))+
           pair('Beat '+op[q.competitor].name,t<=j.deadline?clock(j.deadline-t):'Expired')+
           (t<=j.deadline?pair('Time bonus','+'+euro(q.prize)):'')+
@@ -280,26 +309,35 @@
       for(const [i,r] of op.entries())h+='<button class="gf-rival" data-ft="gf-rival-'+i+'"><span>'+r.name+'<small>'+fmt(r.trips)+' legs · '+r.wins+' regional wins</small></span><b>'+r.index+'%</b></button>';
       if(n.recent.length){
         h+='<h3>Recent deliveries</h3>';
-        for(const v of n.recent)h+=pair(F.route(v.code).city+' · '+v.mode+(v.award?' ★':''),'+'+euro(v.payout));
+        for(const v of n.recent)h+=pair(F.route(v.code).city+(v.reverse?' → HAM':'')+' · '+v.mode+(v.award?' ★':''),euro(v.payout));
       }
       set('gfBody',h);
     }else if(tab==='depots'){
       text('ftTitle','Destination warehouses');
-      const r=F.route(selected),d=n.depots[selected],cost=G.buildCost(d),lock=r.unlock>progress.visited.size;
+      const r=F.route(selected),d=n.depots[selected],cost=G.buildCost(d),lock=!d?.level&&r.unlock>progress.visited.size;
       let h='<small>International network</small><h2>'+r.city+'</h2>';
       h+='<div class="gf-building">'+depotArt(d?.level||0,d?.until)+'</div>';
-      if(d?.level)h+=pair('Warehouse level',d.level+' / 2')+pair('In storage',d.units+' / '+G.capacity(d)+' units')+bar(100*d.units/G.capacity(d))+pair('Units distributed',d.handled);
+      if(d?.level)h+=pair('Warehouse level',d.level+' / 2')+pair('Inbound buffer',d.units+' / '+G.capacity(d)+' units')+bar(100*d.units/G.capacity(d))+pair('Units distributed',d.handled);
+      if(d?.level){
+        const id=E.codeId(selected),floor=Q.siteState(id);
+        if(floor)h+=pair('On hand',F.stock(floor).reduce((sum,l)=>sum+l[1],0)+' units')+
+          pair('Staff & equipment',floor.agents.length+' active')+mainButton('gf-enter-'+id,'Enter '+r.city+' warehouse');
+      }
       if(lock)h+='<p>Serve '+r.unlock+' cities to open construction here.</p>'+action('other','Select an open city');
       else if(d?.until)h+='<h3>'+(d.level?'Expansion':'Construction')+' underway</h3>'+bar(100*(G.now(s)-d.since)/(d.until-d.since))+pair('Time to opening',clock(d.until-G.now(s)))+advanceButton();
       else if(d?.level!==2){
         const more=d?.level===1;
-        h+='<h3>'+(more?'Expand to 100 units':'Build a 35-unit warehouse')+'</h3><p>Earn '+(more?'€184':'€92')+' extra per unit on new bookings. Cut port waits by up to '+(more?'5':'3')+' game minutes. Local distribution takes '+(more?'3':'6')+' game minutes.</p>'+
+        h+='<h3>'+(more?'Expand to 100 inbound units':'Open a staffed warehouse')+'</h3><p>Earn '+(more?'€184':'€92')+' extra per unit on new bookings. Cut port waits by up to '+(more?'5':'3')+' game minutes. '+(more?'Unlock a larger building footprint and a third floor.':'Includes two handlers, a picker and a packer on hourly pay. Receive up to 35 units at once and ship stock back to Hamburg.')+'</p>'+
         pair('Building time',clock(more?180:90))+
         (s.cash<cost?'<p>You need '+euro(cost-s.cash)+' more to build here.</p>':window.DocklineFinance?.canInvest?.()===false?'<p>New construction is suspended during receivership.</p>':mainButton('gf-build-'+cost,(more?'Expand':'Build')+' · '+euro(cost)));
-      }else h+='<p>Fully expanded. Each new booking earns €184 extra per unit and uses the fast distribution lane.</p>';
+      }else h+='<p>Fully expanded. Each new booking earns €184 extra per unit and benefits from reduced port queues.</p>';
       h+='<h3>Network locations</h3>';
       if(!Object.keys(n.depots).length)h+='<p>Choose an unlocked city on the map. A warehouse stores arrivals before local delivery.</p>';
-      for(const [code,lot] of Object.entries(n.depots))h+=action('gf-lot-'+code,F.route(code).city+' · '+(lot.until?'Building':'Level '+lot.level),'gf-rival');
+      h+=action('gf-enter-1','Hamburg · Headquarters','gf-rival');
+      for(const [code,lot] of Object.entries(n.depots)){
+        if(lot.level&&code!==selected)h+=action('gf-enter-'+E.codeId(code),F.route(code).city+' · Enter level '+lot.level,'gf-rival');
+        else if(!lot.level&&!s.overseas600)h+=action('gf-lot-'+code,F.route(code).city+' · Building','gf-rival');
+      }
       h+='<h3>Regional construction</h3><p>Buy land and build a warehouse with a playable floor in your home region.</p>'+action('gf-region','Open regional map');
       set('gfBody',h);
     }
@@ -316,9 +354,22 @@
     if(locked)return;
     const h=G.modes(q.code).map(k=>'<button data-ft="gf-mode-'+k+'" aria-pressed="'+(k===q.mode)+'" '+(fixed?'disabled':'')+'>'+labels[k]+'</button>').join('');
     set('gfModes',h);
+    const s=Q.state(),select=$('ogCarrier');
+    let options='<option value="0">Contract carrier</option>';
+    for(const v of E.vehicles(s)){
+      const m=E.model(v.model);
+      if(m.mode!==q.mode)continue;
+      const error=fixed?'':E.plan(s,v,q).error;
+      options+='<option value="'+v.id+'" '+(error?'disabled':'')+'>'+m.name+' #'+v.id+(error?' · '+error:'')+'</option>';
+    }
+    if(fixed&&q.vehicle&&!E.byId(s,q.vehicle))options+='<option value="'+q.vehicle+'">'+E.model(q.model).name+' #'+q.vehicle+'</option>';
+    set('ogCarrier',options);select.disabled=fixed;
+    select.value=String(q.vehicle||0);
     const type=q.mode==='Sea'?'Sea via '+G.ports[q.code]:q.mode==='Road'?'Road transport':'Air freight';
     set('gfTime',pair(type,clock(q.delay+q.duration+q.inspection))+
-      (q.queue?pair('Port queue · '+q.queue+' ahead',clock(q.delay)):'')+
+      (q.queue?pair('Port queue · '+q.queue+' ahead',clock(q.delay-(q.reverse&&q.vehicle?q.duration:0))):'')+
+      (q.vehicle?pair('Round trip · '+fmt(2*q.km)+' km',q.fuelAfter+'% fuel left')+
+        pair('Refueling stops',q.stops)+(q.reverse?pair('Empty positioning',clock(q.duration)):''):'')+
       (q.inspection?pair('Customs · '+(q.express?'Pre-filed':'Standard'),clock(q.inspection)):'')+
       (!fixed?'<div class="gf-race">Beat '+G.board(Q.state())[q.competitor].name+' · +'+euro(q.prize)+'<br>Deliver within '+clock(q.race)+' of booking</div>':''));
     $('gfFast').hidden=fixed||!q.customs;
@@ -326,6 +377,7 @@
     text('gfFast',q.express?'✓ Pre-filed · remove €95':'Pre-file customs · €95');
     set('gfBreakdown','<small>Price at '+(fixed?'booking':'current rates')+'</small>'+
       pair('Local demand',q.demand+'%')+pair(G.board(Q.state())[q.competitor].name,q.index+'%')+
+      (q.vehicle?pair('Round-trip crew','−'+euro(q.crew))+'<p>Uses fuel from your tank. Only fuel bought en route is charged here.</p>':'')+
       pair('Fuel · €'+q.litre.toFixed(2)+'/L','−'+euro(q.energy))+pair('Terminal fee','−'+euro(q.dock))+
       (q.customs?pair('Customs fees','−'+euro(q.customs)):'')+
       pair('Freight revenue',euro(q.gross))+(q.bonus?pair('Warehouse premium','+'+euro(q.bonus)):'')+
@@ -334,16 +386,17 @@
   }
   function globalClick(a,s){
     if(a.startsWith('gf-mode-')){
-      if(G.modes(selected).includes(a.slice(8))){mode=a.slice(8);refresh();chart.fit(G.lane(selected,mode))}
+      if(G.modes(selected).includes(a.slice(8))){mode=a.slice(8);vehicle=0;refresh();chart.fit(G.lane(selected,mode))}
     }else if(a==='gf-file')express=!express;
     else if(a.startsWith('gf-track-')){tracking=Number(a.slice(9));chart.fit(target())}
     else if(a.startsWith('gf-rival-')){tracking=-Number(a.slice(9))-1;chart.fit(target());$('gfBody').scrollTop=0}
+    else if(a.startsWith('gf-enter-'))enter(Number(a.slice(9)));
     else if(a.startsWith('gf-lot-')){choose(a.slice(7));$('gfBody').scrollTop=0}
     else if(a==='gf-region'){$('dl348World').click()}
     else if(a==='gf-skip'){
       if(Q.operationBusy())return;
       const n=G.read(s),t=G.now(s);
-      const events=[...Object.values(n.depots).map(d=>d.until),...n.jobs.flatMap(j=>[j.sail,j.arrive,j.clear,j.finish])].filter(v=>v>t);
+      const events=[...Object.values(n.depots).map(d=>d.until),...n.jobs.flatMap(j=>[j.blocked?t+60:0,j.sail,j.arrive,j.clear,j.finish])].filter(v=>v>t);
       if(events.length)Q.advanceSeconds(Math.min(1800,Math.ceil(Math.min(...events)-t)+.2)).then(refresh).catch(()=>status('Could not advance this shift.'));
     }else if(a.startsWith('gf-build-')){
       if(!Q.operationBusy()&&G.build(s,selected,Number(a.slice(9)))){
@@ -356,8 +409,12 @@
   }
   function choose(code){
     if(!F.route(code))return;
+    if(Q.state().overseas600&&code!==Q.state().overseas600){
+      if(Q.siteState(E.codeId(code))){enter(E.codeId(code));return}
+      status('Return to Hamburg HQ to open another route.');return;
+    }
     if(F.progress(Q.state()).active){status('Finish the current shipment before changing routes.');return}
-    selected=code;mode=F.route(code).mode;express=false;recap=null;tracking=0;
+    vehicle=0;selected=code;mode=F.route(code).mode;express=false;recap=null;tracking=0;
     if(tab==='fleet')tab='route';
     restore();refresh();$('ftScroll').scrollTop=0;
     if(mapOpen)chart.fit(G.lane(selected,mode));
@@ -395,6 +452,8 @@
     if(Q.operationBusy()&&['run','speed','hire','receive','book','advance','auto','reset','import'].includes(a))return;
     if(a.startsWith('gf-')){globalClick(a,s);refresh();return}
     switch(a){
+      case "locations":showTab("depots");break;
+      case "garage":garage();break;
       case 'ftMap': case 'choose':showTab('route');break;
       case 'ftFloor':case 'warehouse':atlas(false);break;
       case 'in':chart.zoom(1.48);break;
@@ -432,7 +491,8 @@
         break;
       }
       case 'book':
-        if(Q.bookFreight400(selected,priority,{mode,express,expected:Number(btn.dataset.price)})){
+        if(Q.bookFreight400(selected,priority,{mode,express,vehicle,expected:Number(btn.dataset.price)})){
+          vehicle=0;
           if(!s.running)$('run').click();
           atlas(false);status('Order accepted. Your crew is picking the shipment.');
         }else status('Rates or stock changed. Review the updated quote.');
@@ -440,8 +500,8 @@
       case 'advance':
         Q.advanceSeconds(60).then(refresh).catch(()=>status('Could not advance the shift. Check operations.'));
         break;
-      case 'next':priority=false;showTab('route');choose(p.next.code);break;
-      case 'other':priority=false;choose(p.next.code);break;
+      case 'next':priority=false;showTab('route');choose(s.overseas600||p.next.code);break;
+      case 'other':priority=false;choose(s.overseas600||p.next.code);break;
       case 'zoomRoute':chart.fit(target());break;
     }
     refresh();
@@ -450,17 +510,17 @@
   function refresh(){
     const s=Q.state(),p=F.progress(s),o=p.active,busy=Q.operationBusy();
     if(site!==s){
-      site=s;selected=o?.freight400.route||p.next.code;priority=!!o?.freight400.priority;seen=p.completed.length;recap=null;
+      vehicle=0;site=s;selected=s.overseas600||o?.freight400.route||p.next.code;priority=!!o?.freight400.priority;seen=p.completed.length;recap=null;
       mode=o?.line500?.mode||F.route(selected).mode;express=!!o?.line500?.express;delivered=G.read(s).delivered;tracking=0;
     }
     const network=G.read(s);
     if(network.delivered>delivered){
       const last=network.recent[0];
-      if(last)status('Delivered to '+F.route(last.code).city+' · +'+euro(last.payout)+(last.award?' including time bonus':' net'));
+      if(last)status('Delivered to '+(last.reverse?'Hamburg':F.route(last.code).city)+' · '+euro(last.payout)+(last.award?' including time bonus':' net'));
       delivered=network.delivered;
     }
     if(p.completed.length>seen){
-      recap=p.latest;seen=p.completed.length;restore();status('Shipment loaded · '+F.route(recap.freight400.route).city);
+      recap=p.latest;seen=p.completed.length;restore();status('Shipment loaded · '+(s.overseas600?'Hamburg':F.route(recap.freight400.route).city));
     }
     if(o){selected=o.freight400.route;priority=o.freight400.priority===true;recap=null}
     if(recap)selected=recap.freight400.route;
@@ -494,9 +554,10 @@
     text('ftFx','Effects · '+(prefs.effects?'on':'off'));
     text('ftLocation',($('siteSelect').selectedOptions[0]?.textContent||'HQ')+'  /  L0'+(window.DocklineArchitecture?.activeFloor?.()||1));
     if(!mapOpen||tab==='route')text('ftTitle',mapOpen?'Route planner':recap?'Shipment complete':first?'First shipment':'Freight dispatch');
-    text('ftMode','Hamburg  →  '+r.code);
-    text('ftBadge',deal.mode+' · '+fmt(deal.km)+' km');
-    text('ftCity',r.city);
+    const dest=s.overseas600?'Hamburg':r.city;
+    text('ftMode',s.overseas600?r.code+'  →  HAM':'Hamburg  →  '+r.code);
+    text('ftBadge',(deal.vehicle?'#'+deal.vehicle+' ':'')+deal.mode+' · '+fmt(deal.km)+' km');
+    text('ftCity',dest);
     $('ftServices').hidden=!!o||!!recap||quote.locked;
     for(const el of $('ftServices').children)el.setAttribute('aria-pressed',String((el.dataset.ft==='priority')===priority));
     const fee=current&&!current.line500?current.fee:deal.total;
@@ -507,10 +568,10 @@
     let title='',hint='',main='',extra='';
     if(recap){
       const medals=1+Number(p.perfect(recap))+Number(p.perfect(recap)&&recap.freight400.priority===true);
-      title='Loaded for '+r.city;
+      title='Loaded for '+dest;
       const live=network.jobs.find(j=>j.id===recap.departed500);
-      hint=medals+' / 3 medals · '+euro(recap.fee)+' handling. '+(live?euro(deal.payout)+' more on delivery.':recap.line500?'Delivery complete.':'Next route · '+p.next.city+'.');
-      main=capAction('next','Choose next route');
+      hint=medals+' / 3 medals · '+euro(recap.fee)+' handling. '+(live?euro(deal.payout)+' at delivery.':recap.line500?'Delivery complete.':'Next route · '+p.next.city+'.');
+      main=capAction('next',s.overseas600?'Plan return freight':'Choose next route');
       if(live)extra=action('gf-follow',icon('route')+' Track shipment');
     }else if(o){
       title=['','','Picking the order','Packing the order','Loading the truck'][step];
@@ -532,11 +593,12 @@
     }else if(!quote.missing){
       title='Ready for dispatch';
       hint=quote.lines.map(l=>l.qty+' × '+F.products[l.sku]).join(', ')+'. Pick in '+quote.pickHours+'h, pack in '+quote.packHours+'h. '+(priority?'Priority handling. Late fees apply.':'Net quote includes delivery.');
+      if(deal.payout<0)hint='Delivery costs exceed the freight payment by '+euro(-deal.payout)+'. Compare carriers before booking.';
       main=capAction('book','Accept order · '+euro(fee)).replace('<button','<button data-price="'+fee+'"');
     }else if(incoming.length){
       const truck=incoming.filter(b=>b.status==='truck').length;
       title=truck?'Unloading the truck':'Stocking the racks';
-      hint=truck+' aboard · '+(incoming.length-truck)+' in receiving. You need '+quote.missing+' more stored unit'+(quote.missing===1?'':'s')+' for '+r.city+'.';
+      hint=truck+' aboard · '+(incoming.length-truck)+' in receiving. You need '+quote.missing+' more stored unit'+(quote.missing===1?'':'s')+' for '+dest+'.';
       if(!s.autoReceiving){hint='Enable automatic weighing and storage, or manage incoming cartons manually.';main=capAction('auto','Enable auto receiving')}
     }else{
       title=first?'Book your first truck':'Restock the warehouse';
@@ -556,9 +618,9 @@
     $('ftScroll').classList.toggle('ft-locked',quote.locked);
     text('ftTask',title);text('ftHint',hint);
     set('ftActions',main+(extra?'<div class="ft-row">'+extra+'</div>':''));
-    set('ftCounts','<div>'+icon('box')+'<b>'+fmt(ground)+'</b>In stock</div><div>'+icon('team')+'<b>'+crew+'</b>Handlers</div><div>'+icon('route')+'<b>'+p.visited.size+'/12</b>Cities</div>');
+    set('ftCounts','<div>'+icon('box')+'<b>'+fmt(ground)+'</b>In stock</div><div>'+icon('team')+'<b>'+crew+'</b>Handlers</div><div>'+icon('route')+'<b>'+E.lots(s).length+'/12</b>Hubs</div>');
     set('ftHistory',mapOpen?action('zoomRoute',icon('route')+' Focus route'):
-      action('choose',icon('globe')+' Plan route')+action('gf-fleet',icon('truck')+' Fleet · '+network.jobs.length));
+      (s.overseas600?action('gf-enter-1',icon('floor')+' Hamburg HQ'):action('choose',icon('globe')+' Plan route'))+action('gf-fleet',icon('truck')+' Fleet · '+network.jobs.length));
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

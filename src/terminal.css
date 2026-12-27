@@ -298,3 +298,44 @@ body.ft-on #ftPanel #gfFast[aria-pressed=true]{background:#244537;color:var(--mi
  #ftZoom{top:6px}
 }
 .gf-race{font-size:12px;line-height:1.55;border-left:2px solid #e8ab42;padding:2px 0 2px 10px;color:#fedda4;margin-top:8px}
+
+/* Vehicle market and company workshop */
+body.ft-on #ftTop [data-ft=garage]{color:#ffcb71;border-color:#967440}
+#ogLine{display:flex;gap:7px;margin:9px 0}
+#ogCarrier{background:#122335;color:#e5f1fb;font:600 13px/1.3 "Segoe UI",sans-serif;border:1px solid #456076;border-radius:8px;flex:auto;width:0;min-width:0;padding:6px}
+#ogGarage{color:#f4f9ff;background:#101e2d;border:1px solid #426078;border-radius:17px;width:min(970px,96vw);padding:0;max-height:92dvh;max-width:96vw;box-shadow:0 20px 90px #050c16a8;font:14px/1.45 "Segoe UI",Arial,sans-serif;letter-spacing:normal;overflow:hidden}
+#ogGarage[open]{display:flex;flex-direction:column}
+#ogGarage::backdrop{background:#05101dc9;backdrop-filter:blur(4px)}
+#ogGarage .og-head,#ogGarage .og-nav{display:flex;gap:10px;align-items:center;padding:16px 21px 0}
+#ogGarage h2{margin:0 auto 0 0;color:#f5f9ff;font:bold 24px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.4px}
+#ogGarage #ogCash{color:#7fe4c0;font-size:18px}
+#ogGarage button{color:#f4faff;background:#243a51;border:1px solid #42576e;min-width:0;border-radius:8px;cursor:pointer;font:650 13px/1.2 "Segoe UI",Arial,sans-serif;min-height:38px;white-space:normal;padding:8px 11px;box-shadow:none}
+#ogGarage button:is([aria-pressed=true],[data-act=buy],[data-act=confirm],[data-act=assign]:enabled){color:#10202e;background:var(--gold);border-color:#ffc361}
+#ogGarage button:disabled{opacity:.55;cursor:default}
+#ogGarage button:enabled:hover{filter:brightness(1.17)}
+#ogGarage button[data-act=sell]{color:#ffb6a4}
+#ogGarage #ogNotice{padding:12px 21px;color:#bccfde;line-height:1.55;font-size:13px;border-bottom:1px solid #314356}
+#ogNotice div{display:flex;gap:9px;margin-top:8px}
+#ogList{grid-auto-rows:max-content;align-content:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:18px 21px 22px;overflow:auto;overscroll-behavior:contain}
+#ogList article{border:1px solid #374f64;border-radius:12px;background:#172a3d;overflow:hidden;min-width:0}
+#ogList article svg{height:88px;width:100%;display:block;background:linear-gradient(170deg,#263f58,#577d8e)}
+#ogGarage .og-specs{padding:12px 14px 14px}
+#ogGarage small{color:#7fe4c0;letter-spacing:1.4px;text-transform:uppercase;font:700 11px "Segoe UI",Arial,sans-serif}
+#ogGarage h3{margin:2px 0 7px;font:700 19px/1.2 "Segoe UI",Arial,sans-serif;color:#f7fbff}
+#ogGarage .og-specs>button{margin-top:9px;width:100%}
+#ogGarage .og-controls{display:flex;gap:6px;margin-top:7px}
+#ogGarage .og-controls button{flex:1;font-size:12px;padding:6px}
+#ogGarage .og-level{display:flex;align-items:center;font-size:13px;gap:10px;color:#abc1d2;padding:4px 0}
+.og-level meter{flex:1;min-width:32px}
+.og-level b{color:#fff}
+@media(max-width:1090px){body.ft-on #ftTop [data-ft=garage] span{display:none}}
+@media(max-width:855px){#ogList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){body.ft-on #ftTop .ft-brand{font-size:0;gap:0}}
+@media(max-width:590px){
+ #ogList{grid-template-columns:1fr;padding:12px}
+ #ogGarage :is(.og-nav,.og-head){padding:12px 12px 0}
+ #ogGarage #ogNotice{padding:10px 12px}
+ #ogGarage h2{font-size:20px}
+ body.ft-on #ftTools button.ft-site{font-size:11px;gap:4px}
+}
+@media(max-width:360px){body.ft-on #ftTop .ft-brand{display:none}}
