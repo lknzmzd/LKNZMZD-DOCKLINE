@@ -1,0 +1,217 @@
+/* Dockline 4.0 • navigation and career sidebar. The simulation drawers retain their own styles. */
+body.dl348-game-first.ft-on{--dl348-top:68px;--nav:#111d2b;--panel:#142231;--line:#304152;--gold:#ffb640;--mint:#69dfb0;--muted:#a9bac9;--ft-width:clamp(300px,24vw,365px);background:var(--nav)}
+body.ft-on :is(#ftTop,#ftPanel,#ftSettings,#ftAtlas,#ftShow,#ftTools,#ftLens,#ftNotify,#dl348Toolbar){font-family:Inter,"Segoe UI",Arial,sans-serif;letter-spacing:normal;color:#f5f7fb;line-height:1.35;font-size:14px;font-variant-numeric:tabular-nums}
+.ft-icon{display:inline-block;width:19px;height:19px;vertical-align:middle;flex-shrink:0}
+body.ft-on :is(#ftTop,#ftPanel,#ftSettings,#ftAtlas,#ftTools,#ftLens,#dl348Toolbar) button,body.ft-on #ftShow{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:38px;min-width:38px;padding:8px 11px;background:#213244;border:1px solid #384b5c;border-radius:8px;
+  box-shadow:none;line-height:1.2;font-family:inherit;font-weight:650;font-size:13px;
+  color:#e4edf7;white-space:nowrap;cursor:pointer;transform:none;transition:background .16s,color .16s
+}
+body.ft-on button[data-ft]:hover,body.ft-on #dl348Toolbar button:hover{background:#33495e;color:white}
+body.ft-on button:focus-visible,body.ft-on select:focus-visible{outline:3px solid #ffd06a;outline-offset:-3px}
+body.ft-on .ft-icon{pointer-events:none}
+body.ft-on [data-ft]:disabled{opacity:.6;cursor:progress}
+body.ft-on :is(#ftPanel,#ftAtlas,.ft-row,#ftTools,#ftLens,#ftSettings,#ftShow)[hidden],body.ft-on #ftPanel [hidden]{display:none!important}
+body.dl348-game-first.ft-on>.header{background:#101b28!important;padding:0 20px!important;gap:10px!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none}
+body.dl348-game-first.ft-on>.header :is(.brand,.stats,.operating-status){display:none!important}
+body.dl348-game-first.ft-on>.header .header-right{display:flex!important;gap:0!important;min-width:0!important}
+body.ft-on #languageButton{background:#213244;border-radius:8px;color:#dce7f1;border:1px solid #384b5c;width:40px;height:40px}
+#ftTop{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.ft-brand{font-size:21px;font-weight:950;letter-spacing:-.7px;display:flex;align-items:center;gap:10px;margin-right:24px}
+.ft-brand svg{width:34px;height:36px}
+.ft-stat{display:flex;align-items:center;gap:11px;padding:0 19px;border-left:1px solid var(--line)}
+.ft-stat .ft-icon{width:22px;height:22px;color:var(--gold)}
+.ft-stat b{font-size:17px;font-weight:700;line-height:1.3}
+#ftTop small,#ftPanel small,#ftAtlas small{font-weight:750;font-size:10px;text-transform:uppercase;display:block;letter-spacing:1.4px;color:var(--muted)}
+#ftClock{margin-left:auto;border:0}
+#ftClock .ft-icon{color:#8da9c0}
+#ftTop button[data-ft]{height:40px}
+body.ft-on #ftTop .ft-play,body.ft-on #ftActions .ft-main{background:var(--gold);color:#18202a;border:0;font-weight:750}
+body.ft-on #ftTop .ft-play{min-width:96px;font-size:14px}
+body.ft-on #ftTop .ft-play:hover,body.ft-on #ftActions .ft-main:hover{background:#ffcb6b}
+#ftTop .ft-speed{font-size:15px!important;min-width:45px!important}
+body.dl348-game-first.ft-on .layout{grid-template-columns:minmax(0,1fr) var(--ft-width)!important;gap:0!important;padding:0!important}
+body.dl348-game-first.ft-on .layout>.mapcol{border:none!important;border-radius:0!important;box-shadow:none!important;gap:0!important;padding:0!important}
+body.dl348-game-first.ft-on .mapcol>:is(.maphead,.health-row),body.ft-on #dl348Toolbar :is(#dl348Warehouse,#dl348Run),body.ft-on #dl348Camera{display:none!important}
+body.dl348-game-first.ft-on #dl348Toolbar{height:56px;min-height:56px;padding:0 14px;gap:2px;background:#172534;box-shadow:0 2px 6px #05122033;border-color:var(--line);scrollbar-width:none;z-index:90}
+#dl348Toolbar::-webkit-scrollbar{display:none}
+body.ft-on #dl348Toolbar button{background:transparent;color:#bdcbda;padding:0 11px;gap:7px;line-height:1.25;height:100%;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:13px}
+body.ft-on #dl348Toolbar .ft-nav[aria-pressed=true]{color:var(--gold);border-bottom-color:var(--gold);background:#fbb03b0c}
+body.ft-on #dl348Toolbar .ft-nav:hover{background:#223447}
+body.ft-on #dl348Toolbar #dl348Guide{margin-left:auto}
+body.ft-on #dl348Toolbar #dl348Focus{font-size:0}
+body.ft-on #dl348Toolbar #dl348Focus::before{content:"⛶";font:22px/1 system-ui}
+body.ft-on .mapcol>.scene{border-radius:0!important;border:none!important;margin:0!important;isolation:isolate}
+body.ft-on #scene :is(#mapHelp,#dl349Hint,#minimap,#mobileMapControls,#cinTime,.cinematic-vignette){display:none!important}
+body.ft-on:not(.ft-layers) #scene :is(#dl205FloorNav,#dl206CrossSection,#dl353Toggle,#dl354Toggle){display:none!important}
+body.ft-on.ft-layers #dl205FloorNav{top:68px!important;max-width:calc(100% - 24px)!important;left:12px!important;overflow:auto}
+body.ft-on.ft-layers #dl206CrossSection{right:12px!important;bottom:64px!important}
+body.ft-on.ft-layers #dl354Toggle{bottom:59px!important}
+body.ft-on.ft-layers #dl353Toggle{bottom:14px!important}
+#ftTools,#ftLens,#ftZoom{position:absolute;display:flex;gap:6px;align-items:center;z-index:45}
+#ftTools{left:16px;top:16px}
+#ftLens{right:16px;bottom:16px}
+body.ft-on :is(#ftTools,#ftLens,#ftZoom) button,.ft-site,body.ft-on #ftShow{background:#101e2ef2;border:1px solid #d5f1ff33;box-shadow:0 2px 10px #0e1e2c36;padding:8px;height:40px;min-width:40px}
+.ft-site{padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:12px}
+.ft-site .ft-icon{color:var(--gold)}
+#ftLens button:nth-child(-n+2),#ftZoom button:nth-child(-n+2){font-size:21px!important}
+body.ft-on #ftLens button[aria-pressed=true]{color:var(--gold)}
+#ftPanel{display:flex;flex-direction:column;grid-column:2;grid-row:1;min-height:0;min-width:0;background:#111e2c;border-left:1px solid var(--line);box-shadow:-5px 0 15px #101f2a22;position:relative;z-index:100}
+.ft-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 16px 0 20px;flex-shrink:0;height:56px}
+.ft-heading strong{font-size:16px;display:flex;gap:10px;align-items:center}
+.ft-heading strong svg{color:var(--gold)}
+body.ft-on #ftPanel .ft-heading button,body.ft-on #ftCard button[data-ft=choose]{background:transparent;border:0;min-width:30px;color:var(--muted);padding:6px}
+#ftScroll{padding:18px 19px 24px;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#4a6074 transparent;overscroll-behavior:contain}
+#ftCard{border-radius:13px;background:#1c2c3d;overflow:hidden;border:1px solid #34495c}
+.ft-art{display:block;width:100%;height:auto}
+.ft-inner{padding:15px}
+.ft-between,.ft-destination,#ftRate,.ft-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#ftPanel #ftMode{color:var(--gold);letter-spacing:1.1px}
+#ftBadge{font-size:11px;color:#c5d3df}
+.ft-destination h2,#ftMapTitle h2{color:#fff;font:750 27px/1.2 "Segoe UI",Arial,sans-serif;margin:3px 0;letter-spacing:-.9px}
+#ftServices{display:flex;background:#111e2c;border-radius:8px;padding:3px;margin:10px 0 13px}
+body.ft-on #ftServices button{flex:1;border:0;min-height:32px;background:transparent;color:#a6b9cb;font-size:12px;padding:5px;border-radius:6px}
+body.ft-on #ftServices button[aria-pressed=true]{background:#344a5f;color:#fff;box-shadow:0 1px 5px #0002}
+#ftRate{flex-wrap:wrap;font-size:12px;justify-content:flex-start;color:#cfdae5}
+#ftRate .ft-icon{width:16px}
+#ftRate b{font-size:16px;color:var(--mint);margin-left:auto}
+#ftSteps{display:flex;justify-content:space-between;margin:23px -6px 21px;position:relative}
+#ftSteps:before{content:"";position:absolute;top:13px;height:2px;background:#36495a;left:10%;right:10%}
+#ftSteps div{text-align:center;width:20%;font-size:11px;color:#9eb0c1;z-index:1}
+#ftSteps i{display:flex;justify-content:center;align-items:center;margin:auto auto 6px;border-radius:50%;background:#213447;border:1px solid #405669;width:27px;height:27px;font:700 12px/1 Arial}
+#ftSteps .current{color:var(--gold);font-weight:700}
+#ftSteps .current i{color:#13202c;background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px #ffb6401f}
+#ftSteps .done{color:var(--mint)}
+#ftSteps .done i{background:#21453f;border-color:#40826e}
+#ftSteps .ft-icon{width:15px}
+#ftTask,#ftSettings h3{margin:0 0 7px;font:700 18px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.3px;color:#f2f6fa}
+#ftHint,#ftSettings p,#ftMapTitle p{margin:0 0 16px;font-size:13px;line-height:1.55;color:#b1c2d1;overflow-wrap:anywhere}
+body.ft-on #ftActions .ft-main{width:100%;font-size:14px;display:flex;justify-content:space-between;padding:12px 14px;min-height:46px}
+.ft-row{margin-top:8px;flex-wrap:wrap}
+.ft-row button{flex:1;font-size:12px!important}
+#ftCounts{display:flex;margin:20px 0 6px;align-items:center;text-align:center;border-top:1px solid var(--line);padding-top:18px;font-size:11px;color:var(--muted)}
+#ftCounts div{flex:1}
+#ftCounts div+div{border-left:1px solid var(--line)}
+#ftCounts .ft-icon{color:#91a7bc;width:17px}
+#ftCounts b{display:block;font-size:18px;color:#eff4f9;margin:3px 0 1px}
+body.ft-on #ftHistory button{color:#aabed2;background:transparent;border:0;font-size:12px;width:100%;margin-top:8px}
+body.ft-on #ftHistory button:hover{background:#243a4b}
+body.ft-on #ftShow{position:absolute;right:14px;top:70px;z-index:120;display:none}
+body.ft-on:is(.ft-mini,.dl348-focus-only) #ftPanel{display:none}
+body.ft-on:is(.ft-mini,.dl348-focus-only) .layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+body.ft-on.ft-mini #ftShow{display:flex}
+body.ft-on .mapcol{position:relative}
+body.ft-on #ftNotify{position:fixed;bottom:16px;left:16px;z-index:8090;max-width:min(360px,calc(100vw - 32px));border-radius:10px;background:#152838;color:#f9f8f3;padding:13px 15px;box-shadow:0 6px 25px #0b182c55;border-left:4px solid var(--gold);pointer-events:none}
+#ftSettings{border:1px solid #496174;padding:0;max-height:88dvh;overflow:auto;width:min(460px,94vw);background:#142332;border-radius:14px;margin:auto}
+#ftSettings::backdrop{background:#061424aa}
+#ftSettings main{padding:20px;display:block}
+#ftSettings h3{font-size:16px;margin-top:22px}
+#ftSettings h3:first-child{margin-top:0}
+#ftSettings select,#ftChoose select{background:#1c3043;color:white;border:1px solid #496174;border-radius:8px;padding:9px;width:100%;max-width:100%;min-height:40px;font-size:14px}
+#ftAtlas{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 48%,#173b52,#0d2133 83%);z-index:210;overflow:hidden}
+#ftOcean{display:block;position:absolute;top:10%;left:0;width:100%;height:78%;touch-action:none;cursor:grab}
+#ftOcean:active{cursor:grabbing}
+#ftOcean [data-route]{cursor:pointer}
+#ftMapTitle{position:absolute;top:22px;left:24px;pointer-events:none;z-index:2}
+#ftMapTitle small{color:var(--gold)}
+#ftMapTitle h2{margin:6px 0}
+#ftZoom{top:16px;right:16px}
+#ftChoose{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);border:1px solid #466372;background:#101e2df2;border-radius:12px;padding:10px;display:flex;align-items:center;gap:10px;max-width:95%;width:max-content}
+#ftChoose select{width:225px}
+#ftMapMode{font-size:12px;color:#c8d8e6;white-space:nowrap;margin:0 5px}
+.ft-dash{animation:ft-route 3s linear infinite}
+@keyframes ft-route{to{stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){.ft-dash{animation:none}}
+@media(max-width:1300px){
+ body.ft-on #dl348Toolbar button{font-size:12px;padding:0 8px;gap:5px}
+ body.ft-on #dl348Toolbar .ft-icon{width:17px}
+ body.dl348-game-first.ft-on #dl348Toolbar{padding:0 6px}
+}
+@media(max-width:1160px){
+ body.ft-on #dl348Toolbar .ft-nav{flex-direction:column;font-size:11px;gap:3px;padding:3px 9px 0}
+ #ftMapMode{display:none}
+}
+@media(max-width:965px){
+ #ftRank{display:none}
+ .ft-brand{margin-right:5px}
+ body.ft-on #dl348Toolbar .ft-nav{font-size:10px;padding:3px 6px 0}
+ body.ft-on #dl348Toolbar #dl348Guide,body.ft-on #dl348Toolbar #dl348Focus{display:none!important}
+}
+@media(max-width:840px) and (orientation:portrait){
+ body.dl348-game-first.ft-on .layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) min(39dvh,315px)!important}
+ body.dl348-game-first.ft-on:is(.ft-mini,.dl348-focus-only) .layout{grid-template-rows:minmax(0,1fr)!important}
+ #ftPanel{grid-column:1;grid-row:2;border-top:1px solid var(--line);border-left:none}
+ #ftPanel .ft-heading{position:absolute;top:4px;right:6px;height:32px;border:0;padding:0;z-index:3}
+ #ftPanel .ft-heading strong,.ft-art,#ftCounts .ft-icon{display:none}
+ #ftPanel .ft-heading button{transform:rotate(90deg)!important}
+ #ftScroll{padding:12px 16px 20px}
+ #ftCard{position:relative;border:none;background:transparent;border-radius:0}
+ .ft-inner{padding:0}
+ .ft-between{justify-content:flex-start;gap:12px}
+ .ft-destination h2{font-size:21px}
+ .ft-destination{justify-content:flex-start;gap:2px}
+ #ftServices{position:absolute;right:0;top:20px;margin:0;background:#0b1724;width:44%}
+ #ftServices button{font-size:11px!important;min-height:29px!important}
+ #ftRate b{font-size:15px}
+ #ftSteps{margin:9px -5px 10px}
+ #ftSteps i{width:22px;height:22px;margin-bottom:3px;font-size:11px}
+ #ftSteps:before{top:10px}
+ #ftSteps div{font-size:10px}
+ #ftTask{font-size:15px;margin-bottom:4px}
+ #ftHint{font-size:12px;line-height:1.35;margin-bottom:10px}
+ #ftCounts{margin:12px 0;padding-top:10px}
+ body.ft-on #ftActions .ft-main{min-height:40px;padding:10px 14px}
+ #ftNotify{bottom:calc(min(39dvh,315px) + 10px)!important}
+}
+@media(max-width:760px){
+ body.dl348-game-first.ft-on{--dl348-top:55px}
+ body.dl348-game-first.ft-on>.header{padding:0 9px!important;gap:6px!important}
+ #ftTop{gap:5px}
+ .ft-stat{padding:0 6px;gap:0}
+ .ft-stat .ft-icon,#ftTop [data-ft=audio],body.dl348-game-first.ft-on>.header .header-right{display:none!important}
+ #ftTop small{font-size:8px;letter-spacing:.7px}
+ .ft-stat b{font-size:14px}
+ #ftTop .ft-brand{font-size:14px;margin-right:0;gap:4px}
+ .ft-brand svg{width:21px}
+ body.ft-on #ftTop button[data-ft]{height:35px;min-width:35px!important;padding:6px;min-height:35px}
+ #ftTop .ft-play span{display:none}
+ #ftClock{margin-left:auto}
+ body.dl348-game-first.ft-on #dl348Toolbar{min-height:51px;height:51px;gap:0;padding:0 4px}
+ body.ft-on #dl348Toolbar .ft-nav{flex:1 0 auto;min-width:45px;font-size:10px;padding:2px 6px 0}
+ #ftTools{top:9px;left:9px}
+ #ftLens{right:9px;bottom:9px}
+ .ft-site,body.ft-on :is(#ftTools,#ftLens,#ftZoom) button{min-width:35px;height:35px;min-height:35px;padding:6px}
+ #ftMapTitle{top:12px;left:12px}
+ #ftMapTitle small,#ftMapMode{display:none}
+ #ftMapTitle h2{font-size:17px;letter-spacing:0}
+ #ftMapTitle p{font-size:11px}
+ #ftChoose{bottom:8px;width:96%;padding:5px;gap:5px}
+ #ftChoose select{flex:1;min-width:0;font-size:12px}
+ #ftChoose button{font-size:11px!important;padding:6px!important}
+ #ftZoom{top:12px;right:8px}
+ #ftOcean{top:14%;height:70%}
+ body.ft-on.ft-layers #dl206CrossSection{bottom:100px!important}
+}
+@media(max-width:370px){
+ #ftTop .ft-brand{font-size:0}
+ .ft-brand svg{width:26px}
+ .ft-destination h2{font-size:17px}
+}
+@media(max-height:700px) and (orientation:landscape){
+ .ft-art{display:none}
+ #ftScroll{padding:12px}
+ #ftSteps{margin:13px 0}
+ #ftPanel .ft-heading{height:40px}
+ #ftMapMode{display:none}
+}
+
+#ftPanel .ft-locked #ftTask{margin-top:22px}
+#ftSettings #ftSite{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#ftSettings #ftSite select{flex:1 1 125px;min-width:110px!important;display:block!important;position:static!important;height:40px!important;opacity:1!important;clip-path:none!important;visibility:visible!important}
+@media(max-width:480px){
+  body.ft-on #dl348Toolbar .ft-nav{padding-left:4px;padding-right:4px;font-size:9.5px;min-width:40px}
+  body.ft-on #dl348Toolbar .ft-nav .ft-icon{height:18px}
+  .ft-site{font-size:11px}
+  body.ft-on #ftTools button,body.ft-on #ftLens button{border-radius:8px}
+}

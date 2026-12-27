@@ -1068,5 +1068,30 @@
     "token": "__DOCKLINE_357_EDITABLE_0214__",
     "file": "src/scripts/script_153.js",
     "type": "script"
+  },
+  {
+    "token": "__DOCKLINE_400_TERMINAL_STYLE__",
+    "file": "src/terminal.css",
+    "type": "style"
+  },
+  {
+    "token": "__DOCKLINE_400_CAMPUS__",
+    "file": "src/campus.js",
+    "type": "script"
+  },
+  {
+    "token": "__DOCKLINE_400_GEOGRAPHY__",
+    "file": "src/geography.js",
+    "type": "script"
+  },
+  {
+    "token": "__DOCKLINE_400_FREIGHT__",
+    "file": "src/freight.js",
+    "type": "script"
+  },
+  {
+    "token": "__DOCKLINE_400_TERMINAL__",
+    "file": "src/terminal.js",
+    "type": "script"
   }
 ]
