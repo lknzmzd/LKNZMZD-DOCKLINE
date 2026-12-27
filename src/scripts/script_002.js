@@ -1061,7 +1061,7 @@ function switchSite(id,{background=false}={}){
  if(!background&&typeof fork250Active==='function'&&fork250Active()){
   const returned=fork250Release();if(!returned.ok){toast(returned.reason||'Forklift handback blocked',true);return false;}
  }
- const dest=multiSiteStates.get(id),lot=state.world?.sites?.find(x=>x.id===id);
+ const dest=multiSiteStates.get(id),lot=state.world?.sites?.find(x=>x.id===id)||window.DocklineOwnership.lot(state,id);
  if(!dest||!lot?.constructed||!['warehouse','packing'].includes(lot.type))return false;
  const previous=state;
  synchronizeCompany(previous,dest);
@@ -1076,7 +1076,7 @@ function withSite(id,fn){
 }
 // v6.17: parcel-bound construction with backward-compatible site metadata.
 const FACILITY_COST={yard:4200,office:3600,storage:5200,automation:11000,floor:24000};
-function facilityLot(){return state.world?.sites?.find(l=>l.id===activeSiteId);}
+function facilityLot(){return state.world?.sites?.find(l=>l.id===activeSiteId)||window.DocklineOwnership.lot(state,activeSiteId);}
 function facilityLimits(lot=facilityLot()){
  if(!lot)return {w:42,h:30,floors:1};
  // Preserve the original HQ dimensions and all existing tile coordinates.
@@ -1157,11 +1157,13 @@ function registerNewSite(lot){
   const local=fresh();
   sizeNewFacility(lot,local);ensureFacility(lot);
   local.events=[];local.trucks=[];local.truckScheduleDay=null;
-  // A new warehouse must be staffed by the player; the HQ starter crew is not duplicated.
-  local.agents=[];local.stationOperatorsVersion=1;
+  // Overseas contracts include a starter crew on the normal hourly payroll.
+  if(lot.overseas600){local.overseas600=lot.overseas600;local.seed+=lot.id;}
+  else{local.agents=[];local.stationOperatorsVersion=1;}
   ensureStationControl(local);
   local.siteLabel=lot.name;local.siteId=lot.id;
   synchronizeCompany(originalState,local);
+  if(lot.overseas600){activeSiteId=lot.id;ensureOperations(local);sanitizeInterior(local);refreshTrucks();}
   multiSiteStates.set(lot.id,local);
   return true;
  }finally{state=originalState;activeSiteId=originalId;}
@@ -1186,6 +1188,7 @@ function dl369ImportCompany(data){
   // Do not apply the legacy migration repeatedly to already migrated site snapshots.
   sanitizeInterior(snapshot);ensureStationControl(snapshot);ensureOperations(snapshot);multiSiteStates.set(+id,snapshot);
  }
+ window.DocklineOwnership.hydrate(state,registerNewSite);
  // v3.1.9: reconcile each independent site on import, without running cargo/jobs.
  for(const [id,local] of multiSiteStates){
   state=local;activeSiteId=id;dl314ReconcileWorkerJobs();
@@ -1444,7 +1447,7 @@ function dl369Rows(s){
 function validate(s,regional=false){
  // HQ bounds are unchanged. Legitimate parcel-sized warehouses can be 64x48.
  const valid=s&&s.v===5&&Number.isInteger(s.w)&&s.w>=26&&s.w<=(regional?64:42)&&Number.isInteger(s.h)&&s.h>=18&&s.h<=(regional?48:30)&&Array.isArray(s.grid)&&s.grid.length===s.h&&s.grid.every(r=>Array.isArray(r)&&r.length===s.w&&r.every(t=>t==='floor'||Object.hasOwn(TILE,t)&&!['inspect','erase'].includes(t)))&&Array.isArray(s.boxes)&&s.boxes.length<20000&&Array.isArray(s.jobs)&&Array.isArray(s.agents)&&Array.isArray(s.trucks)&&Array.isArray(s.deliveries)&&Array.isArray(s.orders)&&s.racks&&typeof s.racks==='object'&&!Array.isArray(s.racks)&&Object.values(s.racks).every(r=>r&&Number.isInteger(r.levels)&&r.levels>=4&&r.levels<=24&&r.levels%4===0)&&Number.isFinite(s.cash)&&Number.isInteger(s.day)&&s.day>0&&s.day<100000&&(!s.world||(typeof s.world==='object'&&!Array.isArray(s.world)&&((!('sites' in s.world)&&s.world.version!==1)||(Array.isArray(s.world.sites)&&s.world.sites.every(p=>p&&typeof p==='object')&&(!('shipments' in s.world)||Array.isArray(s.world.shipments))&&(!('links' in s.world)||Array.isArray(s.world.links))))));
- if(!valid||!dl369Rows(s)||!window.DocklineExportNetwork.valid(s))return false;
+ if(!valid||!dl369Rows(s)||!window.DocklineExportNetwork.valid(s)||!window.DocklineOwnership.check(s))return false;
  if(!regional&&s.multiSiteSaves!==undefined){
   const sites=s.multiSiteSaves;
   if(!sites||typeof sites!=='object'||Array.isArray(sites)||Object.keys(sites).length>100)return false;
@@ -2191,6 +2194,7 @@ function takeOrder(id){
  const lines=nativeOrderLines(offer),alloc=allocatePickLines(lines,offer.id,!!offer.freight400);if(!alloc)return toast('Insufficient available units for this order.',true);
  for(const {b,pickQty} of alloc)if(b.status==='upperStored'){const ready=window.DocklineVertical?.preparePick?.(b,pickQty);if(!ready?.ok)return toast(ready?.error||'Upper-floor freight system unavailable.',true);}
  const order={...offer,lines,shipped:0,itemPicking:true};applyOrderDeadlines(order,alloc.length);state.orders.push(order);
+ if(order.line500)window.DocklineOwnership.reserve(state,order,activeSiteId);
  const cancellationSafe=alloc.every(({b})=>b.status==='stored'&&validRackLocation(b.location)&&!b.target&&!b.cacheRack&&!b.relocation372&&b.orderId==null);if(cancellationSafe)order.cancellable375=true;
  for(const {b,pickQty} of alloc){
   if(b.status==='upperStored'){window.DocklineVertical?.reservePick?.(b,pickQty,order.id);continue;}
@@ -3745,6 +3749,7 @@ function finishLeg(a){
    window.DocklineV368?.event?.(activeSiteId,state,'putaway',{cartons:1});
    log('Box stored',`#${b.id} → ${addr(b.location)} (${role==='lift'?'big lift':'worker'}, ${b.gross} kg).`);
    const d=state.deliveries.find(x=>x.id===b.deliveryId);
+   window.DocklineOwnership.putaway(state,d,b);
    if(d&&!d.paid&&deliveryBoxes(d).every(x=>['stored','reserved','retrieving','lowered','atPick','atPack','packing','shipped'].includes(x.status))){
     state.cash+=d.fee;state.earned+=d.fee;d.paid=true;d.step='done';
     log('Inbound completed',d.supplier+' storage service fee '+MONEY(d.fee)+' collected.');
@@ -4872,8 +4877,8 @@ function shiftClock(){
 }
 function renderSiteSelector(){
  const sel=$('siteSelect');if(!sel)return;
- const candidates=(state.world?.sites||[]).filter(s=>s.constructed&&['warehouse','packing'].includes(s.type));
- const markup=candidates.map(t=>`<option value="${t.id}">${t.id===1?'01 · HQ':String(t.id).padStart(2,'0')+' · '+t.name}</option>`).join('');
+ const candidates=(state.world?.sites||[]).filter(s=>s.constructed&&['warehouse','packing'].includes(s.type)).concat(window.DocklineOwnership.lots(state));
+ const markup=candidates.map(t=>`<option value="${t.id}">${t.overseas600?t.name:t.id===1?'01 · HQ':String(t.id).padStart(2,'0')+' · '+t.name}</option>`).join('');
  const signature=candidates.map(t=>t.id+':'+t.name).join('|');
  if(sel.dataset.siteSignature!==signature){sel.innerHTML=markup;sel.dataset.siteSignature=signature;}
  sel.value=String(activeSiteId);
