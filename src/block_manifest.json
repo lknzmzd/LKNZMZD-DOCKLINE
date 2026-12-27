@@ -280,6 +280,16 @@
     "type": "style"
   },
   {
+    "token": "__DOCKLINE_400_FREIGHT__",
+    "file": "src/freight.js",
+    "type": "script"
+  },
+  {
+    "token": "__DOCKLINE_500_NETWORK__",
+    "file": "src/network.js",
+    "type": "script"
+  },
+  {
     "token": "__DOCKLINE_357_EDITABLE_0057__",
     "file": "src/scripts/script_001.js",
     "type": "script"
@@ -1085,8 +1095,8 @@
     "type": "script"
   },
   {
-    "token": "__DOCKLINE_400_FREIGHT__",
-    "file": "src/freight.js",
+    "token": "__DOCKLINE_500_ATLAS__",
+    "file": "src/atlas.js",
     "type": "script"
   },
   {

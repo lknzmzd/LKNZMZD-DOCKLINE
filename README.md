@@ -4,29 +4,42 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v4.0.0 — Freight Routes**
+**v5.0.0 — Global Fleet**
 
 ### Play your first shift
 
-Open `index.html` in a recent Chrome or Edge browser. The game runs offline. On a new company, choose **Book truck** to pay €1,100 for a scheduled delivery. Two handlers, a picker and a packer start on the floor. Use **Play / Pause**, change speed, or advance twelve game minutes at a time. The crew unloads cartons, weighs and repacks them when needed, then stocks the racks. Hiring a handler costs €950 plus wages.
+Download [index.html](https://github.com/lknzmzd/LKNZMZD-DOCKLINE/releases/download/v5.0.0/index.html) and open it in a recent Chrome or Edge browser. The game runs offline. To continue a company from a different browser or local file, use Settings → Export save in the original game and Settings → Import save here.
 
-When enough units reach storage, accept a shipment. Pick a standard order for a longer window or a priority order for a higher fee and tighter deadlines. Watch the five stages and follow the crew with the camera. The truck has to load the actual packages before the game pays the dispatch fee. The simulation also pays inbound contracts separately, settles payroll and applies late penalties.
+1. Open **World map** and pick Rotterdam. Compare **Truck** with **Ship**. The first map view previews traffic until you start the clock. Drag, pinch or scroll to zoom, and tap the route icon to fit your selected corridor.
+2. Select **Book truck** to pay €1,100 for a scheduled inbound delivery. The choice of outbound transport is separate. Two handlers, a picker and a packer start on the warehouse floor. Watch the crew unload, weigh and stock cartons. Change simulation speed or advance twelve game minutes.
+3. Accept an order once enough stock is available. Standard gives the crew more time. Priority increases the handling fee by 32% and tightens the deadlines. Hiring an extra handler costs €950 plus wages.
+4. The crew picks, packs and loads the physical order. This earns the handling payment and launches one international shipment. Choose **Track shipment**, or use **World map → Fleet**. Several consignments can travel while you prepare another order.
+5. The remaining transport income arrives after port and customs delays, travel and local distribution. Deliver faster than the rival's quoted time to earn a 14% bonus on gross transport revenue. Missing that target only costs the bonus. Warehouse late penalties still apply.
 
-**World map** shows the twelve export destinations from the Hamburg hub. Pick a marker or use the destination list. Rotterdam and Warsaw are available from the start. Loading a shipment for a new city opens another route until all twelve are available. Each dispatch earns one medal, plus one for on-time service and one more for on-time priority service. Repeat orders can earn medals. Only distinct cities increase coverage. **Region** opens the original land, roads, deliveries and supermarket simulation.
+### Run a global network
 
-**Manage** opens warehouse operations. The floor tools show the level selector and blockage diagnostics. Tap a person, truck or carton to inspect it. Use the settings button to change warehouses, change the weather, export a backup or import a company. The original interface retains its language selector. The new career guidance is in English.
+**Routes** cover 12 destinations from Hamburg with 22 transport options. Rotterdam and Warsaw are open immediately. Loading for each new city unlocks another route, including Baku after two distinct cities. Earn a medal per shipment, one more for on-time handling and a third for on-time priority service. Career progress remains per warehouse. Shipment tracking and the international balance are company-wide.
 
-### Simulation boundaries
+**Price breakdown** shows the current costs and income. Fuel prices, customer demand, regional competitor pricing and congestion affect new quotes. A quote locks when you accept the order. The displayed total combines the handling fee and net transport income before any time bonus or warehouse penalties. International customs pre-filing costs €95 extra and shortens the inspection. Rival vehicles move on scheduled routes and compete through simulated rates and delivery targets.
 
-The freight campaign runs per warehouse and permits one active freight order at a time. Existing customer orders and contracts still work independently. Quotes use known, unreserved ground-floor units. The game uses estimated distances, including a detour factor for road routes, and fictional rates. A priority quote increases the gross fee by 32% before the carrier allowance. The fee displayed is payable at loading, before any late penalties. The map shows schematic links on [Natural Earth land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) in the public domain. The game does not simulate international transit after handoff or use live road data. Passing traffic and surrounding buildings are scenery. Dock vehicles, stations, staff, cargo and inventory use the warehouse simulation.
+**Fleet** shows active orders, locations, rival time limits and the latest twelve deliveries. Tap a vehicle to inspect it. Use **Advance to event** to move toward the next departure, arrival, clearance, warehouse opening or delivery in steps of up to six game hours. Payroll, other orders and the regional simulation advance too.
 
-Career history is derived from completed orders in each v5 company save. Existing saves do not require conversion. Back up your game with Export before switching browsers or replacing a local file.
+**Warehouses** lets you build a destination warehouse in any unlocked city. A €7,800 facility opens in 18 game minutes with capacity for 35 units. A €14,000 expansion takes 36 game minutes and raises capacity to 100. New orders earn €92 per unit per completed level, and ships spend less time queueing. Arrivals occupy storage during local distribution. Full warehouses hold further arrivals at the terminal until capacity opens.
+
+**Region** retains the original parcel and construction simulation, including warehouses with playable floors, local roads, trade infrastructure and separately managed imports and exports. **Manage** opens warehouse operations. Settings include weather controls, warehouse selection and save backups. The new route and fleet controls are in English.
+
+### Map, timing and saves
+
+The map uses [Natural Earth](https://www.naturalearthdata.com/) public-domain data. The embedded layers include Natural Earth II shaded relief, land and borders at 1:50m, plus generalized 1:10m rivers and major roads with additional European road detail. Vehicle routes use estimated road and maritime corridors and spherical flight paths. Distances, port traffic, prices and customs times are game estimates. Transport runs at 24× warehouse time to keep long journeys playable. Local distribution and construction use the ordinary game clock.
+
+The fleet chart tracks the guided campaign and its simulated competitors. Regional trade contracts keep their original management screens. Overseas warehouses are automated storage and distribution facilities. Full floor construction is available in Region. Existing v4 campaign orders retain their original payout terms. The v5 company save format gains optional network and booking fields, including cargo in transit, pending construction and settlement records.
 
 ### Development and regression tests
 
-- Freight rules and unlocks — `node src/test_freight.cjs`
-- Offline desktop and mobile journey — `python src/test_terminal.py` with Playwright and Chromium
-- The v4 release adds `src/terminal.js`, `src/terminal.css`, `src/freight.js`, `src/campus.js` and `src/geography.js` as ordered blocks. Warehouse integration stays in `src/scripts/script_002.js`.
+- Run freight rules and unlock checks with `node src/test_freight.cjs`.
+- Check all corridors, customs, costs, delivery timing, construction and save integrity with `node src/test_network.cjs`.
+- Run the offline phone and desktop journey with `python src/test_terminal.py` using Playwright and Chromium.
+- The global campaign uses `src/network.js`, `src/atlas.js`, `src/geography.js` and the terminal UI. The native clock, loading and save integration is in `src/scripts/script_002.js`.
 
 - Play: open `index.html` in Chrome or Edge. No installation required.
 - Edit: JavaScript and CSS blocks in `src/`, with original insertion order in `src/block_manifest.json`.

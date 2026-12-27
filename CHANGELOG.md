@@ -1,3 +1,11 @@
+## v5.0.0 — Global Fleet
+
+- Follow road, sea and air consignments on a zoomable offline terrain map with traffic, roads, rivers and borders.
+- Compare 22 transport options across twelve cities. Track three competing carriers, beat their quoted times for bonuses and manage fuel prices, demand, port queues and customs pre-filing.
+- Build and expand destination warehouses. Monitor occupied storage and distribution while working on another order.
+- Split handling and delivery payments with a single saved company clock and ledger. Existing v4 orders keep their original settlement terms.
+- Added network regression tests and expanded the desktop and phone browser journey.
+
 ## v4.0.0 — Freight Routes
 
 - New guided receiving and dispatch loop using real warehouse jobs, with responsive controls, a mission panel, route medals and scan-to-load progress.
