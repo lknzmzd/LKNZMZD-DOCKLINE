@@ -386,7 +386,10 @@ function dockActionDone(j,role){
   j.agentId=null;if(v)v.load=(v.load||0)+batch.length;
   log('Outbound truck loading',`Worker loaded ${batch.length} package(s) for order #${o.id} · ${o.shipped}/${o.qty}.`);
   if(o.shipped>=o.qty){
-   if(o.freight400 && dl368ShippedBefore<o.qty)o.loadedAt400=gameTimeAbsolute();
+   if(o.freight400 && dl368ShippedBefore<o.qty){
+    o.loadedAt400=gameTimeAbsolute();
+    if(o.line500)window.DocklineExportNetwork.launch(state,o,activeSiteId);
+   }
    if(o.crossReceiving){
     window.DocklineQA?.completeCrossWarehouseOrder(o.crossSourceSiteId,o.crossSourceOrderId);
    }else if(o.contractDeliverySiteId){window.DocklineWorld?.contractDispatch(o);}else if(o.worldDestination){window.DocklineWorld?.onHQDispatched(o);}else{state.cash+=o.fee;state.earned+=o.fee;window.DocklineFinance?.tagRevenue(o.fee,activeSiteId,'warehouse.contract','Warehouse dispatch completed');state.rep=cap(state.rep+1,0,100);}
@@ -1232,6 +1235,7 @@ function advanceCompanyStep(dt){
  // Propagate common financials to idle sites without overwriting their work queues.
  for(const local of multiSiteStates.values())synchronizeCompany(state,local);
  window.DocklineWorld?.tick(dt);
+ window.DocklineExportNetwork.tick(state);
  window.DocklineContracts?.tick();
  window.DocklineFinance?.reconcile();
  // Company-wide callbacks above can change the authoritative cash/earnings.
@@ -1440,7 +1444,7 @@ function dl369Rows(s){
 function validate(s,regional=false){
  // HQ bounds are unchanged. Legitimate parcel-sized warehouses can be 64x48.
  const valid=s&&s.v===5&&Number.isInteger(s.w)&&s.w>=26&&s.w<=(regional?64:42)&&Number.isInteger(s.h)&&s.h>=18&&s.h<=(regional?48:30)&&Array.isArray(s.grid)&&s.grid.length===s.h&&s.grid.every(r=>Array.isArray(r)&&r.length===s.w&&r.every(t=>t==='floor'||Object.hasOwn(TILE,t)&&!['inspect','erase'].includes(t)))&&Array.isArray(s.boxes)&&s.boxes.length<20000&&Array.isArray(s.jobs)&&Array.isArray(s.agents)&&Array.isArray(s.trucks)&&Array.isArray(s.deliveries)&&Array.isArray(s.orders)&&s.racks&&typeof s.racks==='object'&&!Array.isArray(s.racks)&&Object.values(s.racks).every(r=>r&&Number.isInteger(r.levels)&&r.levels>=4&&r.levels<=24&&r.levels%4===0)&&Number.isFinite(s.cash)&&Number.isInteger(s.day)&&s.day>0&&s.day<100000&&(!s.world||(typeof s.world==='object'&&!Array.isArray(s.world)&&((!('sites' in s.world)&&s.world.version!==1)||(Array.isArray(s.world.sites)&&s.world.sites.every(p=>p&&typeof p==='object')&&(!('shipments' in s.world)||Array.isArray(s.world.shipments))&&(!('links' in s.world)||Array.isArray(s.world.links))))));
- if(!valid||!dl369Rows(s))return false;
+ if(!valid||!dl369Rows(s)||!window.DocklineExportNetwork.valid(s))return false;
  if(!regional&&s.multiSiteSaves!==undefined){
   const sites=s.multiSiteSaves;
   if(!sites||typeof sites!=='object'||Array.isArray(sites)||Object.keys(sites).length>100)return false;
@@ -2166,12 +2170,14 @@ function allocatePickLines(lines,orderId,freight=false){
  return allocations;
 }
 // Build a normal customer order. No parallel inventory, allocation, or settlement.
-function bookFreight400(route,priority){
+function bookFreight400(route,priority,options={}){
  if(dl369FastForwardBusy||dl369ImportBusy)return false;
  const quote=window.DocklineFreight?.quote(state,route,priority);
  if(!quote?.available)return false;
+ const line500=window.DocklineExportNetwork.quote(state,route,priority,options);
+ if(!line500||(options.expected!==undefined&&line500.total!==options.expected))return false;
  const id=state.nextId++;
- const offer={id,qty:quote.qty,lines:quote.lines,fee:quote.fee,pickHours:quote.pickHours,
+ const offer={id,qty:quote.qty,lines:quote.lines,line500,fee:line500.handling,pickHours:quote.pickHours,
   packHours:quote.packHours,freight400:{route,priority}};
  state.outOffers.push(offer);
  try{takeOrder(id);}finally{
