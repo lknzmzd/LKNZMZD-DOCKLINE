@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Dockline v5.0.0 — Global Fleet</title><meta name="dockline-release-title" content="Dockline v5.0.0 — Global Fleet"/><meta content="#07121b" name="theme-color"/><style>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Dockline v6.0.0 — Owner Operator</title><meta name="dockline-release-title" content="Dockline v6.0.0 — Owner Operator"/><meta content="#07121b" name="theme-color"/><style>
 
 :root{--bg:#07121b;--panel:#102331;--panel2:#142c3a;--stroke:#294554;--txt:#e6f3f3;--dim:#92aebb;--lime:#c9f682;--blue:#71d6eb;--amber:#ffc17a;--red:#ff8a89;--ok:#8ae7b7}
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{color:var(--txt);background:var(--bg);font:13px/1.4 Inter,system-ui,Arial,sans-serif}button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}h1,h2,h3,p{margin:0}button{border:1px solid var(--stroke);background:#1a3241;border-radius:9px;padding:9px 11px;font-weight:750}button:hover:not(:disabled){border-color:var(--lime)}button.primary{background:var(--lime);border-color:var(--lime);color:#1c3016}button.blue{background:#214756;border-color:#4c8192}button.selected{background:#c9f682;color:#14271c}button.small{font-size:11px;padding:6px 9px}button.warn{color:#ffd39e}button.bad{color:var(--red)}.eyebrow{color:var(--lime);font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:900}.muted,.hint{color:var(--dim)}.hint{font-size:11px}.logo{font-size:20px;font-weight:900;letter-spacing:-.9px}.logo b{color:var(--lime)}.header{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:#0d1d28;border-bottom:1px solid var(--stroke);gap:16px}.brand small{display:block;color:var(--dim);font-size:9px;letter-spacing:1.4px}.stats{display:flex;gap:18px;flex-wrap:wrap}.stat span{display:block;font-size:9px;color:var(--dim);letter-spacing:1.5px;font-weight:800}.stat strong{font-size:19px}.layout{display:grid;grid-template-columns:214px minmax(350px,1fr) 380px;height:calc(100vh - 74px);min-height:650px}.sidebar,.right{background:#0e202d;overflow:auto;border-right:1px solid var(--stroke);padding:13px}.right{border-right:0;border-left:1px solid var(--stroke)}.sidebar h2{font-size:18px;margin:6px 0}.sidebar .help{font-size:11px;color:var(--dim);margin:8px 0 14px}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tool{padding:10px 5px;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;background:#152b39}.tool .symbol{font-size:20px}.tool strong{font-size:11px}.tool small{font-size:10px;opacity:.72}.sub{margin-top:14px;background:#0c1b27;border:1px solid #25404e;border-radius:12px;padding:12px}.sub h3{font-size:13px;margin-bottom:9px}.sub .row{margin:6px 0}.mapcol{display:flex;flex-direction:column;min-width:0;overflow:hidden}.maphead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid var(--stroke);background:#112531;flex-wrap:wrap}.maphead h1{font-size:20px}.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.scene{position:relative;flex:1;min-height:370px;background:#122936;overflow:hidden;cursor:crosshair;touch-action:none}.scene canvas#floor{display:block;width:100%;height:100%}.badge-map{position:absolute;top:10px;left:10px;background:#0d2530de;border:1px solid #3c6268;padding:7px 10px;border-radius:9px;pointer-events:none;font-size:11px}.maphelp{position:absolute;bottom:10px;left:10px;background:#091c2bdc;padding:7px 9px;border-radius:7px;color:#b3ccd4;pointer-events:none;font-size:10px;max-width:70%}.scene .minimap{position:absolute;right:10px;bottom:12px;background:#0a1d29e8;border:1px solid #325061;border-radius:9px;width:160px;height:115px}.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:11px 14px;border-top:1px solid var(--stroke);background:#101f2b}.bar .grow{flex:1;min-width:120px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:sticky;top:-13px;background:#0e202d;padding:2px 0 10px;z-index:3}.tabs button{font-size:11px;padding:9px 3px}.tabs button.active{background:var(--lime);border-color:var(--lime);color:#132318}.pane{display:block}.pane.hidden{display:none}.panehead{margin:4px 0 13px}.panehead h2{font-size:20px}.panehead p{color:var(--dim);font-size:11px;margin-top:5px}.card{background:#142b39;border:1px solid #2a4755;border-radius:12px;padding:12px;margin-bottom:9px}.card h3{font-size:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.row.wrap{flex-wrap:wrap}.item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1px solid #26414c;padding:8px 0}.item:last-child{border-bottom:0}.subtext{font-size:11px;color:var(--dim);margin-top:3px}.chip{font-size:10px;font-weight:800;border-radius:999px;padding:3px 7px;background:#204352;color:var(--blue);white-space:nowrap}.chip.good{background:#204134;color:var(--ok)}.chip.warn{background:#413322;color:var(--amber)}.chip.bad{background:#48242a;color:var(--red)}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:9px 0}.flow>div{background:#14303a;border:1px solid #28515a;text-align:center;padding:7px 3px;font-size:9px;border-radius:7px;color:#b0c8ce}.flow b{display:block;font-size:14px;color:var(--lime)}.split{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #24404b}.split:last-child{border-bottom:0}.split strong{color:var(--txt)}.meter{height:7px;border-radius:999px;background:#1d3b47;overflow:hidden;margin-top:6px}.meter b{display:block;height:100%;background:var(--lime)}.address-list{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}.address-list button{padding:7px 2px;font-size:10px}.address-list .full{border-color:#6c4949;color:#ffb0ab}.address-list .tall{border-color:#56749d;color:#a8d8ff}.boxline{padding:9px 0;border-bottom:1px solid #2a4651}.boxline:last-child{border:0}.boxline.active{background:#1c3b41;border-radius:6px;padding:9px}.quick{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.note{color:#bed6de;background:#142e3a;border:1px solid #2c5058;border-radius:10px;padding:10px;margin-bottom:9px;font-size:11px}.note.warn{color:#ffdbac;background:#302718;border-color:#684b27}.event{padding:9px 0;border-bottom:1px solid #243c4b}.event strong{font-size:11px}.event p{font-size:11px;color:var(--dim);margin-top:4px}.feed{max-height:240px;overflow:auto}.toastbox{position:fixed;bottom:14px;right:14px;display:grid;gap:6px;z-index:30}.toast{background:#1e3c4a;padding:11px 14px;border:1px solid #6a94a2;border-radius:10px;max-width:340px;box-shadow:0 10px 24px #071017}.toast.bad{border-color:#c86666}.actions .small{padding:6px 8px}.foot{margin-top:14px;color:#7594a4;font-size:10px;line-height:1.65}.lineheight{line-height:1.6}
@@ -2823,7 +2823,7 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
 #dl357Chooser .dl357-foot{font-size:10px;color:#9fbbc0}
 @media(max-width:700px){#dl357Chooser{width:min(310px,calc(100% - 10px));max-height:min(300px,44%);padding:8px;gap:5px}#dl357Chooser .dl357-choice{min-height:48px}#dl357Chooser .dl357-list{gap:4px}}
 </style></head><body>
-<header class="header"><div class="brand"><div class="logo">DOCKLINE <b>WAREHOUSE</b></div><small>YOUR LOGISTICS COMPANY / V5.0.0</small></div><div class="stats"><div class="stat primary-stat"><span>DAY &amp; TIME</span><strong id="statDay">01 · 00:00</strong></div><div class="stat secondary-stat"><span>HOURLY WAGES</span><strong id="statPayroll">€75</strong></div><div class="stat primary-stat"><span>CASH BALANCE</span><strong id="statCash">€0</strong></div><div class="stat primary-stat"><span>BOXES ON RACKS</span><strong id="statStored">0</strong></div><div class="stat secondary-stat"><span>STORED ITEMS</span><strong id="statItems">0</strong></div><div class="stat primary-stat"><span>EMPTY / CAPACITY</span><strong id="statSlots" title="Physically empty / total permanent shelf spaces; many empty slots may be reserved">0 / 0</strong></div><div class="stat secondary-stat"><span>AGV / LIFT</span><strong id="statFleet">1 / 0</strong></div><div class="stat secondary-stat"><span>INBOUND BUFFER</span><strong id="statDocks">0/75</strong></div><div class="stat secondary-stat"><span>SHIPPED ITEMS</span><strong id="statShipped">0</strong></div></div><div class="header-right"><div aria-live="polite" class="operating-status" id="operationStatus" role="status">● Warehouse paused</div><button class="dl-header-button" id="dlCommandOpen" type="button">🏠 Company home</button><button aria-label="Open help and controls" class="help-button" id="openGuide" type="button">?  Help</button></div></header>
+<header class="header"><div class="brand"><div class="logo">DOCKLINE <b>WAREHOUSE</b></div><small>YOUR LOGISTICS COMPANY / V6.0.0</small></div><div class="stats"><div class="stat primary-stat"><span>DAY &amp; TIME</span><strong id="statDay">01 · 00:00</strong></div><div class="stat secondary-stat"><span>HOURLY WAGES</span><strong id="statPayroll">€75</strong></div><div class="stat primary-stat"><span>CASH BALANCE</span><strong id="statCash">€0</strong></div><div class="stat primary-stat"><span>BOXES ON RACKS</span><strong id="statStored">0</strong></div><div class="stat secondary-stat"><span>STORED ITEMS</span><strong id="statItems">0</strong></div><div class="stat primary-stat"><span>EMPTY / CAPACITY</span><strong id="statSlots" title="Physically empty / total permanent shelf spaces; many empty slots may be reserved">0 / 0</strong></div><div class="stat secondary-stat"><span>AGV / LIFT</span><strong id="statFleet">1 / 0</strong></div><div class="stat secondary-stat"><span>INBOUND BUFFER</span><strong id="statDocks">0/75</strong></div><div class="stat secondary-stat"><span>SHIPPED ITEMS</span><strong id="statShipped">0</strong></div></div><div class="header-right"><div aria-live="polite" class="operating-status" id="operationStatus" role="status">● Warehouse paused</div><button class="dl-header-button" id="dlCommandOpen" type="button">🏠 Company home</button><button aria-label="Open help and controls" class="help-button" id="openGuide" type="button">?  Help</button></div></header>
 <section class="dl-quickbar" aria-label="Beginner dashboard"><strong>YOUR NEXT STEP</strong><p>Start the simulation, receive products and deliver customer orders. All other systems are optional.</p><button id="dl257Open" type="button" class="dl-quiet">📦 Packing station</button><button id="dlQuickOpen" type="button">🏠 What should I do?</button><button id="dlGoNext" type="button" class="dl-quiet">Guide me →</button><button id="dlAssistantOpen" type="button" class="dl-quiet">🔧 Assistant</button><button id="dlTutorialOpen" type="button" class="dl-quiet">🎓 Tutorial</button><button id="dlModeQuick" type="button" class="dl-quiet">⚙ Advanced</button><small id="dlQuickStatus" aria-live="polite">Checking your company…</small></section><section class="dl240-hub" id="dl240Hub" aria-label="Warehouse hub"></section><section class="dla-wrap" id="dlAssistantWrap" aria-label="Smart warehouse assistant"><div id="dlAssistantBoard" aria-live="off"></div></section><section class="dlt-wrap" id="dlTutorialWrap" aria-label="Interactive beginner tutorial"><div id="dlTutorialPanel" aria-live="off"></div></section><section class="dlp-wrap" id="dlProgressionWrap" aria-label="Business profits and progression"><div id="dlProgressionBoard" aria-live="off"></div></section><section class="dlb-board" id="dlBeginnerBoard" aria-label="Beginner warehouse actions"><div id="dlBeginnerInner" aria-live="off"><p>Easy warehouse controls loading…</p></div></section><div class="layout"><aside class="sidebar" id="constructionPane"><div class="builder-title"><div class="eyebrow">BUILD &amp; DESIGN</div><h2>Construction tools</h2><button aria-label="Close construction tools" class="drawer-close" id="closeBuilder" type="button">✕ Close</button></div><details class="help-accordion"><summary>Where can I build?  ·  Rules</summary><p>Inbound and outbound docks MUST be built on exterior walls; trucks stay in the yard. Manage live. Industrial conveyors cost €2,800 per tile and can connect inbound → scale, picking → packing, and packing → outbound. A full dock rejects new trucks until 25 spaces are free. Forklifts unload up to 10 cartons per trip ONLY onto dedicated conveyor drop-off points (€4,800). If that drop-off is connected to a scale, the full batch can ride the conveyor together. Workers unload and load outbound one carton per action; forklifts cannot load outbound.</p></details><div class="tool-filters"><label for="toolSearch">Find a tool</label><input aria-label="Filter construction tools" autocomplete="off" id="toolSearch" placeholder="Search racks, conveyors, docks…" type="search"/></div><div class="sub interior-editor"><h3>🏗️ Interior editor · v6.51</h3><div id="interiorEditor"></div></div><div class="tools" id="tools"></div><div class="sub"><h3>Selected tile &amp; rack details</h3><div class="hint" id="selectionPanel">Select a rack on the map to inspect it.</div></div><div class="sub"><h3>New expansion</h3><p class="hint">Buy separate land on the World Map; your original warehouse stays in operation.</p><button class="primary small" type="button" id="worldOpenSide">Open World Map</button></div><div class="sub"><h3>Real estate &amp; facility construction · v6.17</h3><div id="facilityControls" class="facility-controls"></div></div><div class="sub"><h3>Warehouse footprint</h3><p class="hint" id="sizeText"></p><div class="quick"><button class="small" id="expand">+ Warehouse land</button></div><details class="help-accordion camera-accordion"><summary>Camera &amp; map controls</summary><div class="quick"><button class="small" id="fit">Fit map</button><button class="small" id="plus">Zoom +</button><button class="small" id="minus">Zoom −</button><button class="small" id="findAgv">Find AGV</button><button class="small" id="findTruck">Find Truck</button><button class="small" id="view">Top / 3D</button></div></details></div><div class="foot">Tip: Inspect = select or drag to pan. Mouse wheel = zoom. Shift + drag = pan with any tool. Right-click drag = pan.</div></aside>
 <main class="mapcol"><div class="maphead"><button aria-controls="constructionPane" aria-expanded="true" class="builder-toggle" id="builderToggle" type="button">☷  Build tools</button><div><div class="eyebrow">Live warehouse floor · multi-site</div><h1 id="currentSiteName">HQ warehouse</h1><label class="site-switch-label" for="siteSelect">Active warehouse</label><select id="siteSelect" class="site-switch" aria-label="Choose active warehouse"><option value="1">01 · HQ</option></select><p class="hint">Live simulation · inspect stations, follow vehicles, build or expand while work continues.</p></div><div class="actions"><button type="button" id="dlVisualToggle" class="dl-visual-button" aria-pressed="true">🎨 Colorful view</button><button type="button" id="dlDecorToggle" class="dl-visual-button" aria-pressed="true" title="Toggle warehouse decorations">✦ Decorations on</button><button type="button" id="dlRackTheme" class="dl-visual-button" title="Change rack color without changing game mechanics">▤ Gold racks</button><button type="button" id="dlRoofToggle" class="dl-visual-button" aria-pressed="true" title="Cycle cutaway roof mode">🏗 Roof: auto</button><button type="button" id="dlFlowToggle" class="dl-visual-button" aria-pressed="true" title="Toggle live flow overlay">📈 Flow: on</button><button class="contract-open-button" type="button" id="contractsOpen">📋 Contracts</button><button id="marketOpen" class="world-open-button" type="button" aria-label="Open supermarket" title="Open supermarket">🛒</button><button class="fleet-open-button" type="button" id="fleetOpen">🚚 Fleet</button><button class="world-open-button" type="button" id="worldOpen">🌍 World map · Land &amp; City</button><span class="chip" id="network">● AGV STATUS</span><span class="chip" id="liftBadge">● LIFT STATUS</span><span class="chip" id="rackStatus">● HEIGHT</span></div></div><nav class="dl205-easy-actions" id="dl205EasyActions" aria-label="Beginner warehouse controls"><span id="dl205EasyTitle">YOUR WAREHOUSE</span><button id="dl205QuickRun" type="button">▶ Start</button><button id="dl205QuickReceive" type="button">🚚 Receive</button><button id="dl205QuickOrders" type="button">📦 Orders</button><button id="dl205QuickPlan" type="button">🏗 Build & ROI</button><button id="dl205QuickMore" type="button">⚙ More options</button><span id="dl205EasyHelp">Start → Receive → Store → Ship</span></nav><div class="health-row"><div aria-live="polite" class="health-pill" id="healthSummary" role="status">Warehouse ready</div><button class="quick-link" id="jumpTasks" type="button">Inspect bottlenecks</button></div><section class="dl202-advisor" id="dl202Advisor" aria-label="Smart recommendations" data-expanded="false"><div class="dl202-top"><div><span class="dl202-kicker" id="dl202Kicker">💡 LIVE OPERATIONS ADVISOR</span><strong id="dl202Headline">Checking station workloads…</strong></div><button type="button" id="dl202Expand" aria-expanded="false" aria-controls="dl202Cards">Show recommendations</button></div><p class="dl202-note" id="dl202Summary">Advice uses actual station queues and worker assignments. Nothing is purchased automatically.</p><div id="dl202Cards" class="dl202-cards" hidden></div><p id="dl202Message" class="dl202-message" role="status" aria-live="polite"></p></section><section class="dl203-layout" id="dl203Layout" aria-label="Intelligent warehouse layout assistant"><div class="dl203-top"><div><span id="dl203Tag" class="dl203-tag">🏗 BUILDING ASSISTANT</span><strong id="dl203Headline">Where should I build next?</strong></div><button type="button" id="dl203Expand" aria-controls="dl203Panel" aria-expanded="false">Show suggestions</button></div><p id="dl203Intro" class="dl203-intro">Check suggested locations and construction costs before spending money.</p><div id="dl203Panel" hidden><div class="dl203-toolbar"><select id="dl203Tool" aria-label="Equipment to plan"><option value="pack">Packing station</option><option value="pick">Picking station</option><option value="sort">Weighing station</option><option value="conveyor">Conveyor</option><option value="rack">Rack</option></select><button id="dl203Refresh" type="button">Refresh locations</button></div><div class="dl203-info"><span id="dl203Cost"></span><span id="dl203Safe"></span></div><p class="dl203-intro" id="dl203Hint"></p><div id="dl203Choices" class="dl203-choices" aria-live="polite"></div><div class="dl203-footer"><span id="dl203Message" role="status" aria-live="polite"></span><button id="dl203Dismiss" type="button">Clear preview</button></div></div></section><section class="dl207-wizard" id="dl207Wizard" aria-label="Multi-floor setup wizard"><div class="dl207-head"><strong id="dl207Title">🏗 ONE-CLICK UPPER FLOOR</strong><button id="dl207Open" type="button" aria-expanded="false">Plan floor budget</button></div><div id="dl207Body" hidden><p id="dl207Intro">Preview stairs, storage and freight routes before spending.</p><section class="dl208-budget" id="dl208Budget" aria-label="Budget-aware warehouse expansion planner">
  <div class="dl208-top"><strong id="dl208Heading">💶 Expansion budget & next steps</strong><label class="dl208-reserve"><span id="dl208ReserveLabel">Keep for operations</span><input id="dl208Reserve" type="number" min="0" max="1000000" step="1000" value="20000" inputmode="numeric"/></label></div>
@@ -2926,7 +2926,7 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
       lines.push({sku,qty:n});
       missing-=n;
     }
-    const locked=p.visited.size<r.unlock;
+    const locked=s.overseas600?s.overseas600!==code:p.visited.size<r.unlock;
     const required=['inbound','outbound','pick','pack','sort'];
     const stations=required.every(t=>s.grid.some(row=>row.includes(t)));
     const crew=['worker','picker','packer'].every(role=>s.agents.some(a=>a.kind===role||
@@ -3063,8 +3063,9 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
     // The rival quotes a service deadline, shared by standard and pre-filed customs.
     const race=duration+290+qty*14+Math.round((index-90)*2)+(eu?0:45);
     const prize=Math.round(gross*.14);
-    return {code,mode,km:path.km,qty,priority,express,level,handling,litre,demand,race,prize,competitor:companies.indexOf(competitor),
+    const base={code,mode,km:path.km,qty,priority,express,level,handling,litre,demand,race,prize,competitor:companies.indexOf(competitor),
       index,queue,delay,inspection,duration,energy,customs,dock,gross,bonus,costs,payout,total:handling+payout};
+    return window.DocklineOwnership?window.DocklineOwnership.rate(s,base,options):base;
   }
   function launch(s,o,site){
     if(!o.line500||o.departed500||o.shipped<o.qty||!Number.isFinite(o.loadedAt400))return false;
@@ -3072,17 +3073,18 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
     const start=o.loadedAt400;
     const sail=start+q.delay,arrive=sail+q.duration,clear=arrive+q.inspection;
     n.jobs.push({id,site,order:o.id,q,start,sail,arrive,clear,deadline:o.acceptedAt+q.race,finish:null,stored:false});
+    window.DocklineOwnership?.depart(s,n.jobs.at(-1));
     o.departed500=id;
     return true;
   }
-  const stage=(j,t)=>j.finish!=null?(j.stored?'In warehouse':'Delivered'):
-    t<j.sail?'Port queue':t<j.arrive?'In transit':t<j.clear?'Customs':'At terminal';
+  const stage=(j,t)=>j.blocked|| (j.finish!=null?(j.stored?'In warehouse':'Delivered'):
+    t<j.sail?(j.q.reverse&&j.q.vehicle?'Positioning':'Port queue'):t<j.arrive?'In transit':t<j.clear?'Customs':'At terminal');
   const ratio=(j,t)=>Math.max(0,Math.min(1,(t-j.sail)/(j.arrive-j.sail)));
   const capacity=d=>d?.level===2?100:d?.level===1?35:0;
   const buildCost=d=>d?.level===1?14000:7800;
   function build(s,code,confirmPrice){
     const r=F.route(code),prev=read(s).depots[code],cost=buildCost(prev);
-    if(!r||F.progress(s).visited.size<r.unlock||prev?.until||prev?.level>=2||s.cash<cost||cost!==confirmPrice||
+    if(!r||(s.overseas600?s.overseas600!==code:F.progress(s).visited.size<r.unlock&&!prev?.level)||prev?.until||prev?.level>=2||s.cash<cost||cost!==confirmPrice||
       window.DocklineFinance?.canInvest?.()===false)return false;
     const d=prev||{level:0,units:0,handled:0};
     s.cash-=cost;s.expenses+=cost;
@@ -3094,11 +3096,20 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
   function tick(s){
     const n=s.world?.global500;if(!n)return;
     const t=now(s);
-    for(const d of Object.values(n.depots))if(d.until&&t>=d.until){d.level++;d.until=0}
+    for(const [code,d] of Object.entries(n.depots))if(d.until&&t>=d.until){
+      d.level++;d.until=0;
+      window.DocklineOwnership?.commission(s,code);
+      window.DocklineQA?.refreshSiteUI?.();
+    }
     for(let i=n.jobs.length-1;i>=0;i--){
       const j=n.jobs[i],q=j.q;
       if(t<j.clear)continue;
       const d=n.depots[q.code];
+      const transfer=window.DocklineOwnership?.handoff(s,j,t);
+      if(transfer){
+        if(transfer!=='complete'){j.blocked=transfer;continue}
+        j.finish=t;
+      }
       if(j.finish==null){
         if(d?.level){
           if(d.units+q.qty>capacity(d))continue;
@@ -3110,21 +3121,25 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
       // Only a live job can settle. Remove it before the next company tick.
       n.jobs.splice(i,1);
       const award=t<=j.deadline?q.prize:0;
+      const vehicle=window.DocklineOwnership?.byId(s,q.vehicle);
+      if(vehicle)vehicle.profit+=q.payout+award;
       n.units+=q.qty;n.delivered++;n.margin+=q.payout+award;
       if(award)n.won++;
       s.cash+=q.payout+award;s.earned+=q.gross+q.bonus+award;s.expenses+=q.costs;
       window.DocklineFinance?.tagRevenue(q.gross+q.bonus+award,j.site,'fleet.customer_revenue','International delivery');
       window.DocklineFinance?.tagExpense(q.costs,j.site,'fleet.export','Fuel, clearance and transport');
-      n.recent.unshift({id:j.id,code:q.code,mode:q.mode,qty:q.qty,payout:q.payout+award,award,at:t});
+      n.recent.unshift({id:j.id,reverse:!!q.reverse,code:q.code,mode:q.mode,qty:q.qty,payout:q.payout+award,award,at:t});
       if(n.recent.length>12)n.recent.pop();
     }
   }
   function validQuote(q){
     const r=q&&F.route(q.code);
     return !!r&&modes(q.code).includes(q.mode)&&q.qty===r.qty&&q.km===lane(q.code,q.mode).km&&
-      ['race','prize','handling','energy','customs','dock','gross','bonus','costs','payout','duration','inspection','delay','queue','index','demand','level','competitor'].every(
-        k=>Number.isSafeInteger(q[k])&&q[k]>=0&&q[k]<1000000)&&q.competitor<3&&Number.isFinite(q.litre)&&q.duration>0&&
-      q.costs===q.energy+q.customs+q.dock&&q.payout===q.gross+q.bonus-q.costs&&q.total===q.handling+q.payout;
+      ['race','prize','handling','energy','customs','dock','gross','bonus','costs','duration','inspection','delay','queue','index','demand','level','competitor'].every(
+        k=>Number.isSafeInteger(q[k])&&q[k]>=0&&q[k]<1000000)&&q.competitor<3&&Number.isSafeInteger(q.payout)&&Number.isFinite(q.litre)&&q.duration>0&&
+      (!q.vehicle||(Number.isSafeInteger(q.vehicle)&&q.vehicle>0&&window.DocklineOwnership?.model(q.model)?.mode===q.mode&&
+      [q.crew,q.wear,q.stops,q.burn,q.fuelAfter].every(n=>Number.isSafeInteger(n)&&n>=0)&&q.wear<=100&&q.fuelAfter<=100))&&
+      q.costs===q.energy+q.customs+q.dock+(q.crew||0)&&q.payout===q.gross+q.bonus-q.costs&&q.total===q.handling+q.payout;
   }
   function valid(s){
     if(!s.orders.every(o=>!o.line500||(validQuote(o.line500)&&o.line500.code===o.freight400?.route&&o.line500.qty===o.qty&&o.fee===o.line500.handling)))return false;
@@ -3142,7 +3157,12 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
       if(!order||order.departed500!==j.id||order.loadedAt400!==j.start||order.shipped<order.qty||
         order.acceptedAt+j.q.race!==j.deadline||!order.line500||Object.keys(j.q).some(k=>order.line500[k]!==j.q[k]))return false;
       seen.add(j.id);
-      if(j.stored)counts[j.q.code]=(counts[j.q.code]||0)+j.q.qty;
+      if(j.blocked&&!['Waiting for floor','Terminal full','Manifest on hold','Waiting for dock','Unloading & storing','Manual receiving'].includes(j.blocked))return false;
+      if(j.receipt){
+        const target=j.q.reverse?s:s.multiSiteSaves?.[window.DocklineOwnership.codeId(j.q.code)];
+        if(j.receipt!=='DL6-'+j.id||!target?.deliveries?.some?.(d=>d?.regionalShipmentId===j.receipt))return false;
+      }
+      if(j.stored||(j.receipt&&!j.q.reverse))counts[j.q.code]=(counts[j.q.code]||0)+j.q.qty;
     }
     for(const j of n.recent){
       if(!j||!F.route(j.code)||!modes(j.code).includes(j.mode)||![j.id,j.qty,j.payout,j.award].every(Number.isSafeInteger)||!Number.isFinite(j.at)||seen.has(j.id))return false;
@@ -3155,6 +3175,206 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
     return Object.keys(counts).every(code=>n.depots[code]);
   }
   window.DocklineExportNetwork={lane,modes,now,ports,board,fleet,rivalPos,quote,read,build,buildCost,capacity,fuel,launch,tick,stage,ratio,valid,line,flight};
+})();
+</script>
+<script id="dockline-enterprise">/* Dockline 6 • company vehicles and overseas warehouse interiors.
+   The original warehouse engine handles every physical carton and hire. */
+(() => {
+  'use strict';
+  const G=window.DocklineExportNetwork,F=window.DocklineFreight;
+  const qa=()=>window.DocklineQA;
+  const models=[
+    ['swift','Swift 75','Road',9800,5,85,1550,260,32],
+    ['titan','Titan 440','Road',24700,26,76,3300,540,47],
+    ['coaster','Coaster 14','Sea',36500,14,39,12000,1720,103],
+    ['meridian','Meridian 40','Sea',94000,40,44,26000,3500,142],
+    ['kite','Kite 12','Air',46500,12,580,4200,1740,78],
+    ['stratus','Stratus 30','Air',132000,30,920,14600,4320,129]
+  ].map(([key,name,mode,price,capacity,speed,range,tank,crew])=>({key,name,mode,price,capacity,speed,range,tank,crew}));
+  const model=key=>models.find(m=>m.key===key);
+  const vehicles=s=>s.world?.ownership600?.vehicles||[];
+  const byId=(s,id)=>vehicles(s).find(v=>v.id===id);
+  const codeId=code=>600001+F.routes.findIndex(r=>r.code===code);
+  const lots=s=>Object.values(s.world?.global500?.depots||{}).filter(d=>d.level&&d.lot600).map(d=>d.lot600);
+  const lot=(s,id)=>id>=600001?lots(s).find(l=>l.id===id):null;
+  function commission(s,code,register=qa()?.registerNewSite){
+    const d=G.read(s).depots[code],r=F.route(code);
+    if(!d?.level||!r||!register)return false;
+    const id=codeId(code);
+    const l=d.lot600??={id,overseas600:code,name:r.city+' · '+code,type:'warehouse',
+      w:2,h:2,constructed:true,area:400,stock:{},capacity:G.capacity(d),pricePaid:7800};
+    l.capacity=G.capacity(d);
+    if(d.level===2){l.w=3;l.h=3;l.area=900}
+    return register(l);
+  }
+  function hydrate(s,register){
+    for(const code of Object.keys(G.read(s).depots))commission(s,code,register);
+  }
+  function stateOf(s,v){
+    const t=G.now(s);
+    if(v.service>t)return 'In service';
+    if(v.end>t)return t<v.sail?(v.reverse?'Positioning':'Port queue'):t<v.arrive?'In transit':t<v.turn?'Turnaround':'Returning';
+    if(v.reserved){
+      const o=qa()?.siteState(v.reserved.site)?.orders.find(o=>o.id===v.reserved.order);
+      if(o&&o.shipped<o.qty&&o.line500?.vehicle===v.id)return 'Reserved';
+    }
+    return v.condition<35?'Service due':v.fuel<8?'Refuel':'Ready';
+  }
+  const idle=(s,v)=>['Ready','Service due','Refuel'].includes(stateOf(s,v));
+  const price=(s,v,kind)=>{
+    const m=model(v.model);
+    if(kind==='sell')return Math.round(m.price*(.38+.34*v.condition/100)*Math.max(.58,1-v.km/850000));
+    if(kind==='repair')return Math.round(m.price*.0016*(100-v.condition));
+    if(kind==='fuel')return Math.ceil(m.tank*(100-v.fuel)/100*G.fuel(s));
+    return null;
+  };
+  function transact(s,action,id,expected){
+    if(!s.world||qa()?.operationBusy?.())return false;
+    const v=byId(s,id),buy=action==='buy',m=model(buy?id:v?.model);
+    if(!m||(!buy&&(!v||!idle(s,v))))return false;
+    const amount=buy?m.price:price(s,v,action);
+    const sale=action==='sell';
+    if(!(amount>0)||amount!==expected||(!sale&&s.cash<amount))return false;
+    if(buy&&(vehicles(s).length>=50||window.DocklineFinance?.canInvest?.()===false))return false;
+    const reg=s.world.ownership600??={serial:1,vehicles:[]};
+    if(buy)reg.vehicles.push({id:reg.serial++,model:m.key,condition:100,fuel:100,km:0,trips:0,
+      service:0,end:0,profit:0,reserved:null,spent:0});
+    else if(sale)reg.vehicles.splice(reg.vehicles.indexOf(v),1);
+    else if(action==='repair'){v.condition=100;v.service=G.now(s)+60;v.spent+=amount}
+    else if(action==='fuel'){v.fuel=100;v.spent+=amount}
+    else return false;
+    const site=qa()?.currentSiteId?.()||1,fin=window.DocklineFinance;
+    if(sale){
+      s.cash+=amount;s.earned+=amount;
+      fin?.tagRevenue(amount,site,'fleet.resale',m.name+' resale');
+    }else{
+      s.cash-=amount;s.expenses+=amount;
+      if(buy)fin?.tagCapex(amount,site,'fleet.purchase',m.name+' purchase');
+      else fin?.tagExpense(amount,site,'fleet.'+action,m.name+' '+action);
+    }
+    qa()?.persist?.();
+    return true;
+  }
+  // Quote a round trip, including the empty leg. Each en-route stop replenishes fuel.
+  function plan(s,v,q){
+    const m=model(v.model),status=stateOf(s,v);
+    if(m.mode!==q.mode)return {error:'Wrong transport mode'};
+    if(m.capacity<q.qty)return {error:'Capacity '+m.capacity+' units'};
+    if(status!=='Ready')return {error:status};
+    const distance=q.km*2,load=1+.12*q.qty/m.capacity;
+    const burn=Math.max(7,Math.ceil(100*distance*load/m.range));
+    const stops=Math.floor((burn-1)/100),required=Math.min(burn,100);
+    if(v.fuel<required)return {error:'Refuel to '+required+'%'};
+    const fuelAfter=v.fuel+stops*100-burn;
+    const energy=Math.ceil(stops*m.tank*q.litre);
+    const crew=Math.ceil(m.crew*(1+distance/m.speed/18));
+    const duration=Math.max(20,Math.round(q.km/m.speed*12.5+stops*7));
+    const wear=Math.min(30,Math.ceil(3+burn*.031));
+    return {duration,crew,energy,wear,stops,fuelAfter,burn};
+  }
+  function rate(s,base,options){
+    const q={...base,network600:true,reverse:s.overseas600===base.code};
+    if(!options.vehicle)return q;
+    const v=byId(s,options.vehicle);
+    if(!v)return null;
+    const trip=plan(s,v,q);if(trip.error)return null;
+    // The operator retains the carrier's margin. Tank fuel was paid for at purchase/refill.
+    const extra=Math.round(q.gross*.24);
+    const costs=trip.energy+trip.crew+q.dock+q.customs;
+    const payout=q.gross+extra+q.bonus-costs;
+    return {...q,...trip,vehicle:v.id,model:v.model,gross:q.gross+extra,costs,payout,
+      delay:q.delay+(q.reverse?trip.duration:0),total:q.handling+payout};
+  }
+  function reserve(s,o,site){
+    const v=byId(s,o.line500?.vehicle);
+    if(v)v.reserved={site,order:o.id};
+  }
+  function depart(s,j){
+    const q=j.q,v=byId(s,q.vehicle);if(!v)return;
+    v.reserved=null;v.sail=j.sail;v.arrive=j.arrive;v.code=q.code;v.reverse=q.reverse;
+    v.turn=j.arrive+({Road:15,Sea:55,Air:30})[q.mode];
+    v.end=v.turn+(q.reverse?0:q.duration);
+    v.fuel=q.fuelAfter;v.condition=Math.max(0,v.condition-q.wear);
+    v.km+=2*q.km;v.trips++;
+  }
+  function destination(j){return j.q.reverse?1:codeId(j.q.code)}
+  function handoff(s,j,t){
+    const q=j.q,d=G.read(s).depots[q.code],Q=qa();
+    if(!q.network600||!Q||j.stored||(!q.reverse&&!d?.level))return null;
+    const target=destination(j);
+    const site=Q.siteState(target);
+    if(!site)return 'Waiting for floor';
+    if(!j.receipt){
+      if(j.retryAt>t)return j.blocked;
+      if(!q.reverse&&d.units+q.qty>G.capacity(d))return 'Terminal full';
+      const source=Q.siteState(j.site),o=source?.orders.find(o=>o.id===j.order);
+      if(!o)return 'Manifest on hold';
+      const token='DL6-'+j.id;
+      const receipt=Q.receiveRegionalShipment(target,{id:token,from:q.reverse?F.route(q.code).city:'Hamburg',
+        method:'truck',qty:q.qty,manifest:o.lines});
+      if(!receipt?.ok){j.retryAt=t+4;return 'Waiting for dock'}
+      // The sending warehouse already scanned this stock against the signed manifest.
+      const inbound=site.deliveries.find(del=>del.regionalShipmentId===token);
+      if(!inbound)return 'Waiting for dock';
+      for(const b of site.boxes)if(b.deliveryId===inbound.id)b.unknown=false;
+      j.receipt=token;j.receivedAt=t;
+      if(!q.reverse)d.units+=q.qty;
+    }
+    const del=site.deliveries.find(x=>x.regionalShipmentId===j.receipt);
+    if(!del?.stored600)return site.autoReceiving?'Unloading & storing':'Manual receiving';
+    if(!q.reverse){d.units-=q.qty;d.handled+=q.qty}
+    return 'complete';
+  }
+  function putaway(s,d,b){
+    if(typeof d?.regionalShipmentId!=='string'||!d.regionalShipmentId.startsWith('DL6-'))return;
+    b.inRack600=true;
+    if(d.boxIds.every(id=>s.boxes.some(x=>x.id===id&&x.inRack600))){
+      d.stored600=true;d.step='done';
+    }
+  }
+  function check(s){
+    const reg=s.world?.ownership600;
+    if(reg!==undefined){
+      if(!reg||!Number.isSafeInteger(reg.serial)||reg.serial<1||!Array.isArray(reg.vehicles)||reg.vehicles.length>50)return false;
+      const ids=new Set();
+      for(const v of reg.vehicles){
+        if(!v||!model(v.model)||!Number.isSafeInteger(v.id)||v.id<1||v.id>=reg.serial||ids.has(v.id)||
+          ![v.condition,v.fuel,v.km,v.trips,v.service,v.end,v.spent].every(n=>Number.isFinite(n)&&n>=0)||
+          !Number.isFinite(v.profit)||v.fuel>100||v.condition>100)return false;
+        if(v.end&&(!G.modes(v.code).includes(model(v.model).mode)||![v.sail,v.arrive,v.turn].every(Number.isFinite)||
+           v.sail>v.arrive||v.arrive>v.turn||v.turn>v.end))return false;
+        ids.add(v.id);
+      }
+    }
+    if(s.overseas600&&!F.route(s.overseas600))return false;
+    for(const o of s.orders){
+      const q=o.line500;if(!q?.network600)continue;
+      if(q.reverse!==!!s.overseas600||q.reverse&&s.overseas600!==q.code)return false;
+      if(q.vehicle&&o.shipped<o.qty&&s.world){
+        const v=byId(s,q.vehicle);
+        if(!v||v.model!==q.model||v.reserved?.order!==o.id)return false;
+      }
+    }
+    if(s.world?.global500){
+      for(const [id,floor] of Object.entries(s.multiSiteSaves||{})){
+        if(floor?.overseas600&&(+id!==codeId(floor.overseas600)||!s.world.global500.depots[floor.overseas600]?.lot600))return false;
+        if(!Array.isArray(floor?.orders))return false;
+        for(const o of floor.orders){
+          if(!o?.line500?.vehicle||o.shipped>=o.qty)continue;
+          const v=byId(s,o.line500.vehicle);
+          if(!v||v.model!==o.line500.model||v.reserved?.order!==o.id||v.reserved?.site!==+id)return false;
+        }
+      }
+      for(const [code,d] of Object.entries(s.world.global500.depots||{})){
+        if(!d?.lot600)continue;
+        const id=codeId(code),l=d.lot600;
+        if(l.id!==id||l.overseas600!==code||l.name!==F.route(code)?.city+' · '+code||l.type!=='warehouse'||!l.constructed||
+          s.multiSiteSaves?.[id]?.overseas600!==code)return false;
+      }
+    }
+    return true;
+  }
+  window.DocklineOwnership={models,model,vehicles,byId,lots,lot,codeId,commission,hydrate,stateOf,idle,price,transact,plan,rate,reserve,depart,handoff,destination,putaway,check};
 })();
 </script>
 <script>
@@ -4296,7 +4516,7 @@ function switchSite(id,{background=false}={}){
  if(!background&&typeof fork250Active==='function'&&fork250Active()){
   const returned=fork250Release();if(!returned.ok){toast(returned.reason||'Forklift handback blocked',true);return false;}
  }
- const dest=multiSiteStates.get(id),lot=state.world?.sites?.find(x=>x.id===id);
+ const dest=multiSiteStates.get(id),lot=state.world?.sites?.find(x=>x.id===id)||window.DocklineOwnership.lot(state,id);
  if(!dest||!lot?.constructed||!['warehouse','packing'].includes(lot.type))return false;
  const previous=state;
  synchronizeCompany(previous,dest);
@@ -4311,7 +4531,7 @@ function withSite(id,fn){
 }
 // v6.17: parcel-bound construction with backward-compatible site metadata.
 const FACILITY_COST={yard:4200,office:3600,storage:5200,automation:11000,floor:24000};
-function facilityLot(){return state.world?.sites?.find(l=>l.id===activeSiteId);}
+function facilityLot(){return state.world?.sites?.find(l=>l.id===activeSiteId)||window.DocklineOwnership.lot(state,activeSiteId);}
 function facilityLimits(lot=facilityLot()){
  if(!lot)return {w:42,h:30,floors:1};
  // Preserve the original HQ dimensions and all existing tile coordinates.
@@ -4392,11 +4612,13 @@ function registerNewSite(lot){
   const local=fresh();
   sizeNewFacility(lot,local);ensureFacility(lot);
   local.events=[];local.trucks=[];local.truckScheduleDay=null;
-  // A new warehouse must be staffed by the player; the HQ starter crew is not duplicated.
-  local.agents=[];local.stationOperatorsVersion=1;
+  // Overseas contracts include a starter crew on the normal hourly payroll.
+  if(lot.overseas600){local.overseas600=lot.overseas600;local.seed+=lot.id;}
+  else{local.agents=[];local.stationOperatorsVersion=1;}
   ensureStationControl(local);
   local.siteLabel=lot.name;local.siteId=lot.id;
   synchronizeCompany(originalState,local);
+  if(lot.overseas600){activeSiteId=lot.id;ensureOperations(local);sanitizeInterior(local);refreshTrucks();}
   multiSiteStates.set(lot.id,local);
   return true;
  }finally{state=originalState;activeSiteId=originalId;}
@@ -4421,6 +4643,7 @@ function dl369ImportCompany(data){
   // Do not apply the legacy migration repeatedly to already migrated site snapshots.
   sanitizeInterior(snapshot);ensureStationControl(snapshot);ensureOperations(snapshot);multiSiteStates.set(+id,snapshot);
  }
+ window.DocklineOwnership.hydrate(state,registerNewSite);
  // v3.1.9: reconcile each independent site on import, without running cargo/jobs.
  for(const [id,local] of multiSiteStates){
   state=local;activeSiteId=id;dl314ReconcileWorkerJobs();
@@ -4679,7 +4902,7 @@ function dl369Rows(s){
 function validate(s,regional=false){
  // HQ bounds are unchanged. Legitimate parcel-sized warehouses can be 64x48.
  const valid=s&&s.v===5&&Number.isInteger(s.w)&&s.w>=26&&s.w<=(regional?64:42)&&Number.isInteger(s.h)&&s.h>=18&&s.h<=(regional?48:30)&&Array.isArray(s.grid)&&s.grid.length===s.h&&s.grid.every(r=>Array.isArray(r)&&r.length===s.w&&r.every(t=>t==='floor'||Object.hasOwn(TILE,t)&&!['inspect','erase'].includes(t)))&&Array.isArray(s.boxes)&&s.boxes.length<20000&&Array.isArray(s.jobs)&&Array.isArray(s.agents)&&Array.isArray(s.trucks)&&Array.isArray(s.deliveries)&&Array.isArray(s.orders)&&s.racks&&typeof s.racks==='object'&&!Array.isArray(s.racks)&&Object.values(s.racks).every(r=>r&&Number.isInteger(r.levels)&&r.levels>=4&&r.levels<=24&&r.levels%4===0)&&Number.isFinite(s.cash)&&Number.isInteger(s.day)&&s.day>0&&s.day<100000&&(!s.world||(typeof s.world==='object'&&!Array.isArray(s.world)&&((!('sites' in s.world)&&s.world.version!==1)||(Array.isArray(s.world.sites)&&s.world.sites.every(p=>p&&typeof p==='object')&&(!('shipments' in s.world)||Array.isArray(s.world.shipments))&&(!('links' in s.world)||Array.isArray(s.world.links))))));
- if(!valid||!dl369Rows(s)||!window.DocklineExportNetwork.valid(s))return false;
+ if(!valid||!dl369Rows(s)||!window.DocklineExportNetwork.valid(s)||!window.DocklineOwnership.check(s))return false;
  if(!regional&&s.multiSiteSaves!==undefined){
   const sites=s.multiSiteSaves;
   if(!sites||typeof sites!=='object'||Array.isArray(sites)||Object.keys(sites).length>100)return false;
@@ -5426,6 +5649,7 @@ function takeOrder(id){
  const lines=nativeOrderLines(offer),alloc=allocatePickLines(lines,offer.id,!!offer.freight400);if(!alloc)return toast('Insufficient available units for this order.',true);
  for(const {b,pickQty} of alloc)if(b.status==='upperStored'){const ready=window.DocklineVertical?.preparePick?.(b,pickQty);if(!ready?.ok)return toast(ready?.error||'Upper-floor freight system unavailable.',true);}
  const order={...offer,lines,shipped:0,itemPicking:true};applyOrderDeadlines(order,alloc.length);state.orders.push(order);
+ if(order.line500)window.DocklineOwnership.reserve(state,order,activeSiteId);
  const cancellationSafe=alloc.every(({b})=>b.status==='stored'&&validRackLocation(b.location)&&!b.target&&!b.cacheRack&&!b.relocation372&&b.orderId==null);if(cancellationSafe)order.cancellable375=true;
  for(const {b,pickQty} of alloc){
   if(b.status==='upperStored'){window.DocklineVertical?.reservePick?.(b,pickQty,order.id);continue;}
@@ -6980,6 +7204,7 @@ function finishLeg(a){
    window.DocklineV368?.event?.(activeSiteId,state,'putaway',{cartons:1});
    log('Box stored',`#${b.id} → ${addr(b.location)} (${role==='lift'?'big lift':'worker'}, ${b.gross} kg).`);
    const d=state.deliveries.find(x=>x.id===b.deliveryId);
+   window.DocklineOwnership.putaway(state,d,b);
    if(d&&!d.paid&&deliveryBoxes(d).every(x=>['stored','reserved','retrieving','lowered','atPick','atPack','packing','shipped'].includes(x.status))){
     state.cash+=d.fee;state.earned+=d.fee;d.paid=true;d.step='done';
     log('Inbound completed',d.supplier+' storage service fee '+MONEY(d.fee)+' collected.');
@@ -8107,8 +8332,8 @@ function shiftClock(){
 }
 function renderSiteSelector(){
  const sel=$('siteSelect');if(!sel)return;
- const candidates=(state.world?.sites||[]).filter(s=>s.constructed&&['warehouse','packing'].includes(s.type));
- const markup=candidates.map(t=>`<option value="${t.id}">${t.id===1?'01 · HQ':String(t.id).padStart(2,'0')+' · '+t.name}</option>`).join('');
+ const candidates=(state.world?.sites||[]).filter(s=>s.constructed&&['warehouse','packing'].includes(s.type)).concat(window.DocklineOwnership.lots(state));
+ const markup=candidates.map(t=>`<option value="${t.id}">${t.overseas600?t.name:t.id===1?'01 · HQ':String(t.id).padStart(2,'0')+' · '+t.name}</option>`).join('');
  const signature=candidates.map(t=>t.id+':'+t.name).join('|');
  if(sel.dataset.siteSignature!==signature){sel.innerHTML=markup;sel.dataset.siteSignature=signature;}
  sel.value=String(activeSiteId);
@@ -32256,6 +32481,47 @@ body.ft-on #ftPanel #gfFast[aria-pressed=true]{background:#244537;color:var(--mi
  #ftZoom{top:6px}
 }
 .gf-race{font-size:12px;line-height:1.55;border-left:2px solid #e8ab42;padding:2px 0 2px 10px;color:#fedda4;margin-top:8px}
+
+/* Vehicle market and company workshop */
+body.ft-on #ftTop [data-ft=garage]{color:#ffcb71;border-color:#967440}
+#ogLine{display:flex;gap:7px;margin:9px 0}
+#ogCarrier{background:#122335;color:#e5f1fb;font:600 13px/1.3 "Segoe UI",sans-serif;border:1px solid #456076;border-radius:8px;flex:auto;width:0;min-width:0;padding:6px}
+#ogGarage{color:#f4f9ff;background:#101e2d;border:1px solid #426078;border-radius:17px;width:min(970px,96vw);padding:0;max-height:92dvh;max-width:96vw;box-shadow:0 20px 90px #050c16a8;font:14px/1.45 "Segoe UI",Arial,sans-serif;letter-spacing:normal;overflow:hidden}
+#ogGarage[open]{display:flex;flex-direction:column}
+#ogGarage::backdrop{background:#05101dc9;backdrop-filter:blur(4px)}
+#ogGarage .og-head,#ogGarage .og-nav{display:flex;gap:10px;align-items:center;padding:16px 21px 0}
+#ogGarage h2{margin:0 auto 0 0;color:#f5f9ff;font:bold 24px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.4px}
+#ogGarage #ogCash{color:#7fe4c0;font-size:18px}
+#ogGarage button{color:#f4faff;background:#243a51;border:1px solid #42576e;min-width:0;border-radius:8px;cursor:pointer;font:650 13px/1.2 "Segoe UI",Arial,sans-serif;min-height:38px;white-space:normal;padding:8px 11px;box-shadow:none}
+#ogGarage button:is([aria-pressed=true],[data-act=buy],[data-act=confirm],[data-act=assign]:enabled){color:#10202e;background:var(--gold);border-color:#ffc361}
+#ogGarage button:disabled{opacity:.55;cursor:default}
+#ogGarage button:enabled:hover{filter:brightness(1.17)}
+#ogGarage button[data-act=sell]{color:#ffb6a4}
+#ogGarage #ogNotice{padding:12px 21px;color:#bccfde;line-height:1.55;font-size:13px;border-bottom:1px solid #314356}
+#ogNotice div{display:flex;gap:9px;margin-top:8px}
+#ogList{grid-auto-rows:max-content;align-content:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:18px 21px 22px;overflow:auto;overscroll-behavior:contain}
+#ogList article{border:1px solid #374f64;border-radius:12px;background:#172a3d;overflow:hidden;min-width:0}
+#ogList article svg{height:88px;width:100%;display:block;background:linear-gradient(170deg,#263f58,#577d8e)}
+#ogGarage .og-specs{padding:12px 14px 14px}
+#ogGarage small{color:#7fe4c0;letter-spacing:1.4px;text-transform:uppercase;font:700 11px "Segoe UI",Arial,sans-serif}
+#ogGarage h3{margin:2px 0 7px;font:700 19px/1.2 "Segoe UI",Arial,sans-serif;color:#f7fbff}
+#ogGarage .og-specs>button{margin-top:9px;width:100%}
+#ogGarage .og-controls{display:flex;gap:6px;margin-top:7px}
+#ogGarage .og-controls button{flex:1;font-size:12px;padding:6px}
+#ogGarage .og-level{display:flex;align-items:center;font-size:13px;gap:10px;color:#abc1d2;padding:4px 0}
+.og-level meter{flex:1;min-width:32px}
+.og-level b{color:#fff}
+@media(max-width:1090px){body.ft-on #ftTop [data-ft=garage] span{display:none}}
+@media(max-width:855px){#ogList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){body.ft-on #ftTop .ft-brand{font-size:0;gap:0}}
+@media(max-width:590px){
+ #ogList{grid-template-columns:1fr;padding:12px}
+ #ogGarage :is(.og-nav,.og-head){padding:12px 12px 0}
+ #ogGarage #ogNotice{padding:10px 12px}
+ #ogGarage h2{font-size:20px}
+ body.ft-on #ftTools button.ft-site{font-size:11px;gap:4px}
+}
+@media(max-width:360px){body.ft-on #ftTop .ft-brand{display:none}}
 </style>
 
 <script id="dockline-campus">/* Dockline 4.0 • isometric surroundings. Coordinates use the native floor projection.
@@ -32687,7 +32953,17 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
       for(const v of G.fleet){
         const pos=G.rivalPos(v,clock);draw(v.path,pos.p,v.mode,-v.i-1,pos.reverse,false);
       }
-      for(const j of n.jobs)draw(G.lane(j.q.code,j.q.mode),G.ratio(j,time),j.q.mode,j.id,false,true);
+      for(const j of n.jobs){
+        const q=j.q,path=G.lane(q.code,q.mode),p=G.ratio(j,time);
+        if(q.vehicle&&time>=j.arrive)continue;
+        if(q.reverse&&q.vehicle&&time<j.sail)draw(path,Math.max(0,1-(j.sail-time)/q.duration),q.mode,j.id,false,true);
+        else draw(path,q.reverse?1-p:p,q.mode,j.id,q.reverse,true);
+      }
+      for(const v of window.DocklineOwnership.vehicles(s)){
+        if(v.reverse||time<v.arrive||time>=v.end)continue;
+        const mode=window.DocklineOwnership.model(v.model).mode;
+        draw(G.lane(v.code,mode),Math.min(1,(v.end-time)/(v.end-v.turn)),mode,1e9+v.id,true,true);
+      }
     }
     let last=0,request=0;
     function frame(stamp){
@@ -32768,12 +33044,132 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
 })();
 </script>
 
-<script id="dockline-terminal">/* Dockline 5.0 • responsive game controls, route selection and shift guidance */
+<script id="dockline-garage">/* Dockline • vehicle market and workshop */
+(() => {
+  'use strict';
+  const E=window.DocklineOwnership,Q=window.DocklineQA,G=window.DocklineExportNetwork,F=window.DocklineFreight;
+  const money=n=>'€'+Math.round(n).toLocaleString('en-US');
+  const number=n=>n.toLocaleString('en-US');
+  const labels={Road:'Truck',Sea:'Ship',Air:'Plane'};
+  const names={buy:'Buy',fuel:'Refuel',repair:'Service',sell:'Sell'};
+  const bar=(label,n)=>`<div class="og-level"><span>${label}</span><meter min="0" max="100" low="35" optimum="90" value="${n}"></meter><b>${n}%</b></div>`;
+  const row=(l,r)=>`<div class="gf-pair"><span>${l}</span><b>${r}</b></div>`;
+  const button=(act,id,text,disable=false,price=0)=>`<button data-act="${act}" data-key="${id}" data-price="${price}" ${disable?'disabled':''}>${text}</button>`;
+  const art=m=>{
+    const large=m.price>50000||m.key==='titan',gold=large?'#54dcc9':'#ffb441';
+    const wheel=x=>`<circle cx="${x}" cy="68" r="9" fill="#0b1725"/><circle cx="${x}" cy="68" r="5" fill="#b9ccd4"/><circle cx="${x}" cy="68" r="3" fill="#405369"/>`;
+    const containers=Array.from({length:large?16:10},(_,i)=>`<g transform="translate(${59+i%6*28} ${42-Math.floor(i/6)*13})"><path d="M0 0h26v11H0z" fill="${[gold,'#e07846','#6c93a2','#f6d292'][i%4]}"/><path stroke="#112740" opacity=".3" stroke-width="2" d="M4 1v9m4 0V1m4 0v9m4 0V1m4 0v9"/></g>`).join('');
+    const vehicle={
+      Road:`<path fill="#142435" d="M29 56h188v12H29z"/><path fill="#dbe8ed" d="M29 15h133v43H29z"/><path fill="${gold}" d="M29 52h133v6H29zm137 10V17h24q12 0 15 11l10 17v18h-24l-8-4h-13z"/><path fill="#294556" d="M174 25h23l11 18h-34z"/><path stroke="#7899ae" stroke-width="4" d="M207 49h10m-9 5h9"/><path stroke="#f8efca" stroke-width="4" d="M210 59h6"/><path fill="#9db0ba" d="M92 60h31v10H92z"/><text x="54" y="41" font-weight="950" font-style="italic" font-size="16" fill="#17344f">DOCKLINE</text>${[46,65,136,188,...(large?[84,155]:[])].map(wheel).join('')}`,
+      Sea:`<path stroke="#a3ccd7" opacity=".5" stroke-width="2" d="M0 72h250M24 78h102m70 1h45M111 83h58"/><path fill="#ecf1e7" d="M24 57V28h30v29zM20 20h36v10H20z"/><path stroke="#acced4" stroke-width="2" d="M39 22V6m-7 6h15"/><path stroke="#294355" stroke-width="5" stroke-dasharray="6 2" d="M23 25h31"/>${containers}<path fill="#152538" d="M13 55h200l9-7h17l-15 25H24z"/><path fill="#d4563a" d="M21 68h206l-3 6H24z"/><text x="94" y="65" font-weight="900" font-size="10" fill="#d7e3ed">DOCKLINE</text>`,
+      Air:`<path fill="#8fb2c7" d="M145 42 95 5l-20 1 36 36Z"/><path fill="#edf6fc" d="M15 38h169q19 0 29 8l15 5q14 9-27 11H93Q40 56 15 38Z"/><path fill="${gold}" d="m25 42-14-33h14l32 32zm16 9 170 6-14 5H93z"/><path fill="#2b4a63" d="M192 42h13l10 6h-15z"/><path fill="#adbfcc" d="M105 53h42L84 81H66z"/><path fill="#f3f5e8" d="M108 60h24v10h-24z"/><path stroke="#233f54" stroke-width="4" d="M132 60v10"/><text fill="#11314d" x="85" y="50" font-size="12" font-style="italic" font-weight="950">DOCKLINE</text>${large?'<path fill="#dde7ef" d="M82 69h21v8H82z"/>':''}`
+    }[m.mode];
+    return `<svg viewBox="0 0 250 88" aria-hidden="true"><circle cx="195" cy="27" r="20" fill="#ffe6aa" opacity=".64"/><path stroke="#c8edff" opacity=".35" d="M0 76h250M22 18h51m96 6h80m-203 7h65"/><g>${vehicle}</g></svg>`;
+  };
+  let modal,context,shop,pending;
+  function mount(){
+    modal=document.createElement('dialog');modal.id='ogGarage';modal.setAttribute('aria-label','Fleet management');
+    modal.innerHTML=`<div class="og-head"><h2>My fleet</h2><strong id="ogCash"></strong><button data-act="close" aria-label="Close fleet">✕</button></div>
+      <div class="og-nav"><button data-act="fleet">My vehicles</button><button data-act="shop">Buy vehicles</button></div>
+      <div id="ogNotice" role="status"></div><div id="ogList"></div>`;
+    document.body.append(modal);
+    modal.addEventListener('click',click);
+    modal.addEventListener('close',()=>{pending=null;context.refresh()});
+    setInterval(()=>{if(modal.open&&!pending&&!document.hidden)render()},900);
+  }
+  const el=id=>document.getElementById(id);
+  const title=v=>E.model(v.model).name+' #'+v.id;
+  function card(s,m,v){
+    let h=`<article>${art(m)}<div class="og-specs"><small>${labels[m.mode]} · ${v?E.stateOf(s,v):m.capacity+' units'}</small><h3>${v?title(v):m.name}</h3>`;
+    if(v){
+      const available=E.idle(s,v),t=G.now(s);
+      h+=bar('Tank',v.fuel)+bar('Condition',v.condition)+row('Mileage',number(v.km)+' km')+
+        row(v.trips+' trips · operating net',money(v.profit-v.spent));
+      if(!available){
+        const left=Math.max(v.end,v.service)-t;
+        h+=row(v.service>t?'Workshop':v.end>t?F.route(v.code).city:'Loading',left>0?'Ready in '+Math.ceil(left/5)+' min':'Reserved');
+        if(left>0)h+=button('wait',v.id,'Advance until ready',Q.operationBusy());
+      }else{
+        const q=G.quote(s,context.code,false,{mode:m.mode}),error=!q?'No '+labels[m.mode].toLowerCase()+' on this route':E.plan(s,v,q).error;
+        const reason=error||context.lock;
+        h+=button('assign',v.id,reason||'Use on '+context.code+' route',!!reason);
+        h+='<div class="og-controls">';
+        for(const kind of ['fuel','repair','sell']){
+          const cost=E.price(s,v,kind);
+          h+=button(kind,v.id,names[kind]+(cost?' '+money(cost):''),!cost||kind!=='sell'&&s.cash<cost,cost);
+        }
+        h+='</div>';
+      }
+    }else{
+      h+=row('Cruising speed',m.speed+' km/h')+row('Full tank range',number(m.range)+' km')+
+        row('Crew base',money(m.crew))+row('Full tank today',money(Math.ceil(m.tank*G.fuel(s))))+
+        button('buy',m.key,'Buy · '+money(m.price),s.cash<m.price||E.vehicles(s).length>=50||window.DocklineFinance?.canInvest?.()===false,m.price);
+    }
+    return h+'</div></article>';
+  }
+  function notice(msg){el('ogNotice').textContent=msg}
+  function render(){
+    const s=Q.state(),vs=E.vehicles(s);
+    el('ogCash').textContent=money(s.cash);
+    for(const b of modal.querySelectorAll('.og-nav button'))b.setAttribute('aria-pressed',String((b.dataset.act==='shop')===shop));
+    const list=el('ogList');
+    let html=shop?E.models.map(m=>card(s,m)).join(''):vs.map(v=>card(s,E.model(v.model),v)).join('');
+    if(!html)html='<p>Your first vehicle comes with a full tank. Select Buy vehicles to compare all six models.</p>';
+    if(list._html!==html){
+      const focused=document.activeElement,act=focused?.dataset.act,key=focused?.dataset.key;
+      list.innerHTML=html;list._html=html;
+      if(act&&key)Array.from(list.querySelectorAll('button')).find(b=>b.dataset.act===act&&b.dataset.key===key)?.focus({preventScroll:true});
+    }
+  }
+  function view(showShop,msg){
+    shop=showShop;pending=null;
+    notice(msg||(shop?'Vehicles start in Hamburg with a full tank. Choose a compatible route to dispatch them.':'Operating net includes delivery income, crew, refills and service. Vehicles return to Hamburg after each trip.'));
+    el('ogList').inert=false;render();el('ogList').scrollTop=0;
+  }
+  function click(e){
+    const b=e.target.closest('button');if(!b)return;
+    const {act,key,price}=b.dataset,s=Q.state();
+    const id=act==='buy'?key:Number(key),v=E.byId(s,id);
+    if(act==='close'){modal.close();return}
+    if(act==='fleet'||act==='shop'){view(act==='shop');return}
+    if(act==='cancel'){view(shop);return}
+    if(act==='confirm'&&pending){
+      const p=pending;
+      if(!E.transact(s,p.act,p.id,p.price))view(shop,'This offer changed or you have insufficient funds. Check the current price and status.');
+      else view(false,p.title+' · '+money(p.price)+' confirmed.'+(p.act==='repair'?' Service takes 12 game minutes.':''));
+      return;
+    }
+    if(Q.operationBusy())return;
+    if(act==='assign'&&v){modal.close();context.assign(v);return}
+    if(act==='wait'&&v){
+      const sec=Math.max(v.service,v.end)-G.now(s);
+      if(sec>0)Q.advanceSeconds(Math.min(1800,sec+.2)).then(()=>{notice('Company clock advanced. All active sites and wages moved forward.');render()});
+      return;
+    }
+    if(!names[act])return;
+    const label=names[act]+' '+(v?title(v):E.model(key).name);
+    pending={act,id,price:Number(price),title:label};
+    el('ogList').inert=true;
+    el('ogNotice').innerHTML=label+' for '+money(price)+'? '+(act==='repair'?'12 game minutes. ':'')+
+      'Balance after transaction '+money(s.cash+(act==='sell'?1:-1)*price)+'.<div>'+button('cancel',0,'Cancel')+button('confirm',0,'Confirm '+names[act].toLowerCase())+'</div>';
+    modal.querySelector('[data-act=cancel]').focus();
+  }
+  window.DocklineGarage={
+    open(options){
+      if(!modal)mount();
+      context=options;
+      view(!E.vehicles(Q.state()).length);
+      modal.showModal();
+    }
+  };
+})();
+</script>
+<script id="dockline-terminal">/* Dockline 6.0 • responsive game controls, route selection and shift guidance */
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
   const F=window.DocklineFreight,Q=window.DocklineQA;
-  const euro=n=>'€'+Math.round(n).toLocaleString('en-US');
+  const euro=n=>(n<0?'−':'')+'€'+Math.round(Math.abs(n)).toLocaleString('en-US');
   const pad=n=>String(n).padStart(2,'0');
   const fmt=n=>n.toLocaleString('en-US');
   const paths={
@@ -32852,7 +33248,8 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
   const action=(id,label,cls='')=>'<button type="button" class="'+cls+'" data-ft="'+id+'">'+label+'</button>';
   const small=(id,name,label)=>'<button type="button" data-ft="'+id+'" aria-label="'+label+'" title="'+label+'">'+icon(name)+'</button>';
   let selected,priority=false,site=null,mapOpen=false,recap=null,seen=0;
-  let chart,tracking=0,mode='Road',tab='route',express=false,delivered=0,tm=0;
+  const E=window.DocklineOwnership;
+  let vehicle=0,chart,tracking=0,mode='Road',tab='route',express=false,delivered=0,tm=0;
   const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
   function status(msg){
     text('ftNotify',msg);$('ftNotify').hidden=false;clearTimeout(tm);
@@ -32902,12 +33299,13 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
       <div class="ft-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffb138" d="m20 1 17 9-17 9L3 10zm-17 13 15 8v17L3 31zm34 0-15 8v17l15-8Z"/><path stroke="#111d2b" stroke-width="3" d="m2 20 9 5m-9 1 9 5M13 5l16 9v8"/></svg>DOCKLINE</div>
       <div id="ftBalance" class="ft-stat">${icon('coin')}<div><small>Balance</small><b id="ftCash"></b></div></div>
       <div id="ftRank" class="ft-stat">${icon('medal')}<div><small>Route medals</small><b id="ftMedals">0</b></div></div>
+      <button data-ft="garage" title="My fleet" aria-label="My fleet">${icon('truck')}<span>My fleet</span></button>
       <div id="ftClock" class="ft-stat">${icon('time')}<div><small id="ftDay"></small><b id="ftNow"></b></div></div>
       ${action('run','','ft-play')}${action('speed','','ft-speed')}
       ${small('audio','mute','Toggle sound')}${small('settings','manage','Game settings')}`,header);
     header.prepend(controls);
     buttons();
-    node('div','ftTools',`<div class="ft-site">${icon('floor')}<b id="ftLocation"></b></div>
+    node('div','ftTools',`<button data-ft="locations" class="ft-site" title="Manage warehouses">${icon('floor')}<b id="ftLocation"></b>${icon('chevron')}</button>
       ${small('layers','manage','Floor and traffic tools')}${small('view','map','Switch top and isometric view')}`,scene);
     node('div','ftLens',action('minus','−')+action('plus','+')+small('fit','fit','Fit warehouse')+small('follow','route','Follow moving crew or truck'),scene);
     const panel=node('aside','ftPanel',`
@@ -32924,7 +33322,8 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
         <div id="ftRate"></div>
         </div>
        </div>
-       <div id="gfOptions" hidden><div id="gfModes"></div><div id="gfTime"></div><button id="gfFast" data-ft="gf-file" hidden></button>
+       <div id="gfOptions" hidden><div id="gfModes"></div>
+        <div id="ogLine"><select id="ogCarrier" aria-label="Vehicle for this shipment"></select>${action('garage','My fleet')}</div><div id="gfTime"></div><button id="gfFast" data-ft="gf-file" hidden></button>
         <details id="gfDetails"><summary>Price breakdown</summary><div id="gfBreakdown"></div></details>
        </div>
        <div id="ftSteps"></div>
@@ -32951,6 +33350,7 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
         <h3>How to play</h3><p>Receive a truck, store its cartons and book an order. Your team picks, packs and loads it. Each new destination unlocks another route. Complete priority jobs on time to earn all three medals.</p>
         <p>Space pauses the clock. Drag to pan, scroll or pinch to zoom. Select a worker or carton to follow it. Use Manage to hire staff and Build to expand.</p>
         <p>The warehouse earns its fee at loading. Track the next leg in World map → Fleet. Delivery settles the remaining income after fuel, terminal and customs costs. Transport uses estimated distances and runs at 24× warehouse time. Choose Warehouses to build a distribution hub and earn premiums on new orders.</p>
+        <p>Buy a truck, ship or plane in My fleet. Choose it on a compatible route before accepting the order. Refill and service it between round trips. Tap the warehouse name to enter your other sites. Remote crews can ship stock back to Hamburg.</p>
         ${action('guide','Open warehouse guide')}
       </main>`,body);
     config.setAttribute('aria-label','Game settings');
@@ -32969,9 +33369,11 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
       $('ftSite').append(choice);
     }
     node('div','ftNotify','',body).setAttribute('role','status');$('ftNotify').hidden=true;
+    $('ogCarrier').onchange=e=>{vehicle=Number(e.target.value);refresh()};
     $('ftDest').onchange=e=>choose(e.target.value);
     body.addEventListener('click',click);
     document.addEventListener('keydown',e=>{
+      if($('ogGarage')?.open)return;
       if(e.key==='Escape'&&mapOpen&&!config.open){atlas(false);return}
       if(e.code!=='Space'||e.repeat||e.defaultPrevented||e.target!==body||config.open||!$('dl348Scrim').hidden)return;
       if(document.querySelector('[aria-modal=true]:not([hidden])')?.getClientRects().length)return;
@@ -32993,6 +33395,9 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
   function market(s,o){
     if(o?.line500)return o.line500;
     if(!G.modes(selected).includes(mode))mode=F.route(selected).mode;
+    const q=G.quote(s,selected,priority,{mode,express,vehicle});
+    if(q)return q;
+    vehicle=0;status('That vehicle is unavailable. Showing the contract rate.');
     return G.quote(s,selected,priority,{mode,express});
   }
   function showTab(next){
@@ -33001,7 +33406,25 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
     restore();refresh();
     $('gfBody').scrollTop=0;$('ftScroll').scrollTop=0;
   }
+  function garage(){
+    const s=Q.state(),p=F.progress(s);
+    window.DocklineGarage.open({code:selected,refresh,
+      lock:p.active?'Order already booked':F.quote(s,selected).locked?'Route locked':'',
+      assign(v){
+        mode=E.model(v.model).mode;vehicle=v.id;recap=null;
+        showTab('route');chart.fit(G.lane(selected,mode));
+        status(E.model(v.model).name+' #'+v.id+' selected. Accept the order to reserve it.');
+      }
+    });
+  }
+  function enter(id){
+    if(Q.operationBusy())return;
+    if(!Q.switchSite(id)){status('Finish your current action before changing warehouses.');return}
+    tab='route';atlas(false);restore();refresh();resize();$('ftScroll').scrollTop=0;
+    status('Managing '+(Q.state().overseas600?F.route(Q.state().overseas600).city:'Hamburg')+' warehouse');
+  }
   function inspect(id){
+    if(id>=1e9){garage();return}
     tracking=id;showTab('fleet');
   }
   function target(){
@@ -33014,9 +33437,9 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
     chart.update(selected,mode,tab==='fleet'?tracking:0);
     text('ftTotal',(preview?'Traffic preview':Q.operationBusy()?'Advancing':s.running?'In motion':'Paused')+'  ·  '+n.jobs.length+' in transit');
     text('gfFuel','€'+G.fuel(s).toFixed(2)+'/L');
-    text('ftMapMode',progress.visited.size+' / '+F.routes.length+' cities');
-    set('ftDest',F.routes.map(a=>'<option value="'+a.code+'">'+a.city+(progress.visited.has(a.code)?' ✓':a.unlock>progress.visited.size?' · '+a.unlock+(a.unlock===1?' city required':' cities required'):' · '+a.qty+(a.qty===1?' unit':' units'))+'</option>').join(''));
-    $('ftDest').value=selected;$('ftDest').disabled=!!progress.active;
+    text('ftMapMode',s.overseas600?'Return route':progress.visited.size+' / '+F.routes.length+' cities');
+    set('ftDest',s.overseas600?'<option value="'+s.overseas600+'">'+F.route(s.overseas600).city+' → Hamburg</option>':F.routes.map(a=>'<option value="'+a.code+'">'+a.city+(progress.visited.has(a.code)?' ✓':a.unlock>progress.visited.size?' · '+a.unlock+(a.unlock===1?' city required':' cities required'):' · '+a.qty+(a.qty===1?' unit':' units'))+'</option>').join(''));
+    $('ftDest').value=selected;$('ftDest').disabled=!!progress.active||!!s.overseas600;
     text('gfFleetTab','Fleet'+(n.jobs.length?' ('+n.jobs.length+')':''));
     for(const b of $('gfTabs').children)b.setAttribute('aria-pressed',String(b.dataset.ft==='gf-'+tab));
     $('gfTabs').hidden=false;
@@ -33026,6 +33449,7 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
       const t=G.now(s),op=G.board(s);
       let h='<div class="gf-totals"><div><small>Delivered</small><b>'+fmt(n.delivered)+'</b></div><div><small>Transport net</small><b>'+euro(n.margin)+'</b></div></div>';
       h+=pair('Rival times beaten',n.won+' / '+n.delivered);
+      h+=mainButton('garage','My fleet · '+E.vehicles(s).length+' owned');
       if(tracking<0){
         const v=G.fleet[-tracking-1],who=op[v.rival],pos=G.rivalPos(v,t);
         h+='<div class="gf-box"><small>Competitor · '+labels[v.mode]+'</small><h3>'+who.name+'</h3>'+
@@ -33036,8 +33460,9 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
       if(!n.jobs.length)h+='<p>Loaded export orders appear here. Tap a vehicle to inspect it or choose a route to dispatch your own cargo.</p>'+action('gf-route','Plan a shipment');
       for(const j of [...n.jobs].sort((a,b)=>Number(b.id===tracking)-Number(a.id===tracking))){
         const q=j.q,percent=G.ratio(j,t)*100;
-        h+='<div class="gf-box '+(tracking===j.id?'gf-selected':'')+'"><small>DL '+pad(j.id)+' · '+labels[q.mode]+' · '+q.qty+' units</small><h3>'+F.route(q.code).city+'</h3>'+
-          pair(G.stage(j,t),Math.round(percent)+'%')+bar(percent)+pair('Time left',clock((j.finish??j.clear)-t))+
+        h+='<div class="gf-box '+(tracking===j.id?'gf-selected':'')+'"><small>DL '+pad(j.id)+' · '+labels[q.mode]+' · '+q.qty+' units</small><h3>'+(q.reverse?F.route(q.code).city+' → Hamburg':F.route(q.code).city)+'</h3>'+
+          (q.vehicle?pair('Vehicle',E.model(q.model).name+' #'+q.vehicle):'')+
+          pair(G.stage(j,t),Math.round(percent)+'%')+bar(percent)+(j.blocked?action('gf-enter-'+E.destination(j),'Open receiving floor'):pair('Time left',clock((j.finish??j.clear)-t)))+
           pair('Net on delivery',euro(q.payout))+
           pair('Beat '+op[q.competitor].name,t<=j.deadline?clock(j.deadline-t):'Expired')+
           (t<=j.deadline?pair('Time bonus','+'+euro(q.prize)):'')+
@@ -33050,26 +33475,35 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
       for(const [i,r] of op.entries())h+='<button class="gf-rival" data-ft="gf-rival-'+i+'"><span>'+r.name+'<small>'+fmt(r.trips)+' legs · '+r.wins+' regional wins</small></span><b>'+r.index+'%</b></button>';
       if(n.recent.length){
         h+='<h3>Recent deliveries</h3>';
-        for(const v of n.recent)h+=pair(F.route(v.code).city+' · '+v.mode+(v.award?' ★':''),'+'+euro(v.payout));
+        for(const v of n.recent)h+=pair(F.route(v.code).city+(v.reverse?' → HAM':'')+' · '+v.mode+(v.award?' ★':''),euro(v.payout));
       }
       set('gfBody',h);
     }else if(tab==='depots'){
       text('ftTitle','Destination warehouses');
-      const r=F.route(selected),d=n.depots[selected],cost=G.buildCost(d),lock=r.unlock>progress.visited.size;
+      const r=F.route(selected),d=n.depots[selected],cost=G.buildCost(d),lock=!d?.level&&r.unlock>progress.visited.size;
       let h='<small>International network</small><h2>'+r.city+'</h2>';
       h+='<div class="gf-building">'+depotArt(d?.level||0,d?.until)+'</div>';
-      if(d?.level)h+=pair('Warehouse level',d.level+' / 2')+pair('In storage',d.units+' / '+G.capacity(d)+' units')+bar(100*d.units/G.capacity(d))+pair('Units distributed',d.handled);
+      if(d?.level)h+=pair('Warehouse level',d.level+' / 2')+pair('Inbound buffer',d.units+' / '+G.capacity(d)+' units')+bar(100*d.units/G.capacity(d))+pair('Units distributed',d.handled);
+      if(d?.level){
+        const id=E.codeId(selected),floor=Q.siteState(id);
+        if(floor)h+=pair('On hand',F.stock(floor).reduce((sum,l)=>sum+l[1],0)+' units')+
+          pair('Staff & equipment',floor.agents.length+' active')+mainButton('gf-enter-'+id,'Enter '+r.city+' warehouse');
+      }
       if(lock)h+='<p>Serve '+r.unlock+' cities to open construction here.</p>'+action('other','Select an open city');
       else if(d?.until)h+='<h3>'+(d.level?'Expansion':'Construction')+' underway</h3>'+bar(100*(G.now(s)-d.since)/(d.until-d.since))+pair('Time to opening',clock(d.until-G.now(s)))+advanceButton();
       else if(d?.level!==2){
         const more=d?.level===1;
-        h+='<h3>'+(more?'Expand to 100 units':'Build a 35-unit warehouse')+'</h3><p>Earn '+(more?'€184':'€92')+' extra per unit on new bookings. Cut port waits by up to '+(more?'5':'3')+' game minutes. Local distribution takes '+(more?'3':'6')+' game minutes.</p>'+
+        h+='<h3>'+(more?'Expand to 100 inbound units':'Open a staffed warehouse')+'</h3><p>Earn '+(more?'€184':'€92')+' extra per unit on new bookings. Cut port waits by up to '+(more?'5':'3')+' game minutes. '+(more?'Unlock a larger building footprint and a third floor.':'Includes two handlers, a picker and a packer on hourly pay. Receive up to 35 units at once and ship stock back to Hamburg.')+'</p>'+
         pair('Building time',clock(more?180:90))+
         (s.cash<cost?'<p>You need '+euro(cost-s.cash)+' more to build here.</p>':window.DocklineFinance?.canInvest?.()===false?'<p>New construction is suspended during receivership.</p>':mainButton('gf-build-'+cost,(more?'Expand':'Build')+' · '+euro(cost)));
-      }else h+='<p>Fully expanded. Each new booking earns €184 extra per unit and uses the fast distribution lane.</p>';
+      }else h+='<p>Fully expanded. Each new booking earns €184 extra per unit and benefits from reduced port queues.</p>';
       h+='<h3>Network locations</h3>';
       if(!Object.keys(n.depots).length)h+='<p>Choose an unlocked city on the map. A warehouse stores arrivals before local delivery.</p>';
-      for(const [code,lot] of Object.entries(n.depots))h+=action('gf-lot-'+code,F.route(code).city+' · '+(lot.until?'Building':'Level '+lot.level),'gf-rival');
+      h+=action('gf-enter-1','Hamburg · Headquarters','gf-rival');
+      for(const [code,lot] of Object.entries(n.depots)){
+        if(lot.level&&code!==selected)h+=action('gf-enter-'+E.codeId(code),F.route(code).city+' · Enter level '+lot.level,'gf-rival');
+        else if(!lot.level&&!s.overseas600)h+=action('gf-lot-'+code,F.route(code).city+' · Building','gf-rival');
+      }
       h+='<h3>Regional construction</h3><p>Buy land and build a warehouse with a playable floor in your home region.</p>'+action('gf-region','Open regional map');
       set('gfBody',h);
     }
@@ -33086,9 +33520,22 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
     if(locked)return;
     const h=G.modes(q.code).map(k=>'<button data-ft="gf-mode-'+k+'" aria-pressed="'+(k===q.mode)+'" '+(fixed?'disabled':'')+'>'+labels[k]+'</button>').join('');
     set('gfModes',h);
+    const s=Q.state(),select=$('ogCarrier');
+    let options='<option value="0">Contract carrier</option>';
+    for(const v of E.vehicles(s)){
+      const m=E.model(v.model);
+      if(m.mode!==q.mode)continue;
+      const error=fixed?'':E.plan(s,v,q).error;
+      options+='<option value="'+v.id+'" '+(error?'disabled':'')+'>'+m.name+' #'+v.id+(error?' · '+error:'')+'</option>';
+    }
+    if(fixed&&q.vehicle&&!E.byId(s,q.vehicle))options+='<option value="'+q.vehicle+'">'+E.model(q.model).name+' #'+q.vehicle+'</option>';
+    set('ogCarrier',options);select.disabled=fixed;
+    select.value=String(q.vehicle||0);
     const type=q.mode==='Sea'?'Sea via '+G.ports[q.code]:q.mode==='Road'?'Road transport':'Air freight';
     set('gfTime',pair(type,clock(q.delay+q.duration+q.inspection))+
-      (q.queue?pair('Port queue · '+q.queue+' ahead',clock(q.delay)):'')+
+      (q.queue?pair('Port queue · '+q.queue+' ahead',clock(q.delay-(q.reverse&&q.vehicle?q.duration:0))):'')+
+      (q.vehicle?pair('Round trip · '+fmt(2*q.km)+' km',q.fuelAfter+'% fuel left')+
+        pair('Refueling stops',q.stops)+(q.reverse?pair('Empty positioning',clock(q.duration)):''):'')+
       (q.inspection?pair('Customs · '+(q.express?'Pre-filed':'Standard'),clock(q.inspection)):'')+
       (!fixed?'<div class="gf-race">Beat '+G.board(Q.state())[q.competitor].name+' · +'+euro(q.prize)+'<br>Deliver within '+clock(q.race)+' of booking</div>':''));
     $('gfFast').hidden=fixed||!q.customs;
@@ -33096,6 +33543,7 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
     text('gfFast',q.express?'✓ Pre-filed · remove €95':'Pre-file customs · €95');
     set('gfBreakdown','<small>Price at '+(fixed?'booking':'current rates')+'</small>'+
       pair('Local demand',q.demand+'%')+pair(G.board(Q.state())[q.competitor].name,q.index+'%')+
+      (q.vehicle?pair('Round-trip crew','−'+euro(q.crew))+'<p>Uses fuel from your tank. Only fuel bought en route is charged here.</p>':'')+
       pair('Fuel · €'+q.litre.toFixed(2)+'/L','−'+euro(q.energy))+pair('Terminal fee','−'+euro(q.dock))+
       (q.customs?pair('Customs fees','−'+euro(q.customs)):'')+
       pair('Freight revenue',euro(q.gross))+(q.bonus?pair('Warehouse premium','+'+euro(q.bonus)):'')+
@@ -33104,16 +33552,17 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
   }
   function globalClick(a,s){
     if(a.startsWith('gf-mode-')){
-      if(G.modes(selected).includes(a.slice(8))){mode=a.slice(8);refresh();chart.fit(G.lane(selected,mode))}
+      if(G.modes(selected).includes(a.slice(8))){mode=a.slice(8);vehicle=0;refresh();chart.fit(G.lane(selected,mode))}
     }else if(a==='gf-file')express=!express;
     else if(a.startsWith('gf-track-')){tracking=Number(a.slice(9));chart.fit(target())}
     else if(a.startsWith('gf-rival-')){tracking=-Number(a.slice(9))-1;chart.fit(target());$('gfBody').scrollTop=0}
+    else if(a.startsWith('gf-enter-'))enter(Number(a.slice(9)));
     else if(a.startsWith('gf-lot-')){choose(a.slice(7));$('gfBody').scrollTop=0}
     else if(a==='gf-region'){$('dl348World').click()}
     else if(a==='gf-skip'){
       if(Q.operationBusy())return;
       const n=G.read(s),t=G.now(s);
-      const events=[...Object.values(n.depots).map(d=>d.until),...n.jobs.flatMap(j=>[j.sail,j.arrive,j.clear,j.finish])].filter(v=>v>t);
+      const events=[...Object.values(n.depots).map(d=>d.until),...n.jobs.flatMap(j=>[j.blocked?t+60:0,j.sail,j.arrive,j.clear,j.finish])].filter(v=>v>t);
       if(events.length)Q.advanceSeconds(Math.min(1800,Math.ceil(Math.min(...events)-t)+.2)).then(refresh).catch(()=>status('Could not advance this shift.'));
     }else if(a.startsWith('gf-build-')){
       if(!Q.operationBusy()&&G.build(s,selected,Number(a.slice(9)))){
@@ -33126,8 +33575,12 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
   }
   function choose(code){
     if(!F.route(code))return;
+    if(Q.state().overseas600&&code!==Q.state().overseas600){
+      if(Q.siteState(E.codeId(code))){enter(E.codeId(code));return}
+      status('Return to Hamburg HQ to open another route.');return;
+    }
     if(F.progress(Q.state()).active){status('Finish the current shipment before changing routes.');return}
-    selected=code;mode=F.route(code).mode;express=false;recap=null;tracking=0;
+    vehicle=0;selected=code;mode=F.route(code).mode;express=false;recap=null;tracking=0;
     if(tab==='fleet')tab='route';
     restore();refresh();$('ftScroll').scrollTop=0;
     if(mapOpen)chart.fit(G.lane(selected,mode));
@@ -33165,6 +33618,8 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
     if(Q.operationBusy()&&['run','speed','hire','receive','book','advance','auto','reset','import'].includes(a))return;
     if(a.startsWith('gf-')){globalClick(a,s);refresh();return}
     switch(a){
+      case "locations":showTab("depots");break;
+      case "garage":garage();break;
       case 'ftMap': case 'choose':showTab('route');break;
       case 'ftFloor':case 'warehouse':atlas(false);break;
       case 'in':chart.zoom(1.48);break;
@@ -33202,7 +33657,8 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
         break;
       }
       case 'book':
-        if(Q.bookFreight400(selected,priority,{mode,express,expected:Number(btn.dataset.price)})){
+        if(Q.bookFreight400(selected,priority,{mode,express,vehicle,expected:Number(btn.dataset.price)})){
+          vehicle=0;
           if(!s.running)$('run').click();
           atlas(false);status('Order accepted. Your crew is picking the shipment.');
         }else status('Rates or stock changed. Review the updated quote.');
@@ -33210,8 +33666,8 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
       case 'advance':
         Q.advanceSeconds(60).then(refresh).catch(()=>status('Could not advance the shift. Check operations.'));
         break;
-      case 'next':priority=false;showTab('route');choose(p.next.code);break;
-      case 'other':priority=false;choose(p.next.code);break;
+      case 'next':priority=false;showTab('route');choose(s.overseas600||p.next.code);break;
+      case 'other':priority=false;choose(s.overseas600||p.next.code);break;
       case 'zoomRoute':chart.fit(target());break;
     }
     refresh();
@@ -33220,17 +33676,17 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
   function refresh(){
     const s=Q.state(),p=F.progress(s),o=p.active,busy=Q.operationBusy();
     if(site!==s){
-      site=s;selected=o?.freight400.route||p.next.code;priority=!!o?.freight400.priority;seen=p.completed.length;recap=null;
+      vehicle=0;site=s;selected=s.overseas600||o?.freight400.route||p.next.code;priority=!!o?.freight400.priority;seen=p.completed.length;recap=null;
       mode=o?.line500?.mode||F.route(selected).mode;express=!!o?.line500?.express;delivered=G.read(s).delivered;tracking=0;
     }
     const network=G.read(s);
     if(network.delivered>delivered){
       const last=network.recent[0];
-      if(last)status('Delivered to '+F.route(last.code).city+' · +'+euro(last.payout)+(last.award?' including time bonus':' net'));
+      if(last)status('Delivered to '+(last.reverse?'Hamburg':F.route(last.code).city)+' · '+euro(last.payout)+(last.award?' including time bonus':' net'));
       delivered=network.delivered;
     }
     if(p.completed.length>seen){
-      recap=p.latest;seen=p.completed.length;restore();status('Shipment loaded · '+F.route(recap.freight400.route).city);
+      recap=p.latest;seen=p.completed.length;restore();status('Shipment loaded · '+(s.overseas600?'Hamburg':F.route(recap.freight400.route).city));
     }
     if(o){selected=o.freight400.route;priority=o.freight400.priority===true;recap=null}
     if(recap)selected=recap.freight400.route;
@@ -33264,9 +33720,10 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
     text('ftFx','Effects · '+(prefs.effects?'on':'off'));
     text('ftLocation',($('siteSelect').selectedOptions[0]?.textContent||'HQ')+'  /  L0'+(window.DocklineArchitecture?.activeFloor?.()||1));
     if(!mapOpen||tab==='route')text('ftTitle',mapOpen?'Route planner':recap?'Shipment complete':first?'First shipment':'Freight dispatch');
-    text('ftMode','Hamburg  →  '+r.code);
-    text('ftBadge',deal.mode+' · '+fmt(deal.km)+' km');
-    text('ftCity',r.city);
+    const dest=s.overseas600?'Hamburg':r.city;
+    text('ftMode',s.overseas600?r.code+'  →  HAM':'Hamburg  →  '+r.code);
+    text('ftBadge',(deal.vehicle?'#'+deal.vehicle+' ':'')+deal.mode+' · '+fmt(deal.km)+' km');
+    text('ftCity',dest);
     $('ftServices').hidden=!!o||!!recap||quote.locked;
     for(const el of $('ftServices').children)el.setAttribute('aria-pressed',String((el.dataset.ft==='priority')===priority));
     const fee=current&&!current.line500?current.fee:deal.total;
@@ -33277,10 +33734,10 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
     let title='',hint='',main='',extra='';
     if(recap){
       const medals=1+Number(p.perfect(recap))+Number(p.perfect(recap)&&recap.freight400.priority===true);
-      title='Loaded for '+r.city;
+      title='Loaded for '+dest;
       const live=network.jobs.find(j=>j.id===recap.departed500);
-      hint=medals+' / 3 medals · '+euro(recap.fee)+' handling. '+(live?euro(deal.payout)+' more on delivery.':recap.line500?'Delivery complete.':'Next route · '+p.next.city+'.');
-      main=capAction('next','Choose next route');
+      hint=medals+' / 3 medals · '+euro(recap.fee)+' handling. '+(live?euro(deal.payout)+' at delivery.':recap.line500?'Delivery complete.':'Next route · '+p.next.city+'.');
+      main=capAction('next',s.overseas600?'Plan return freight':'Choose next route');
       if(live)extra=action('gf-follow',icon('route')+' Track shipment');
     }else if(o){
       title=['','','Picking the order','Packing the order','Loading the truck'][step];
@@ -33302,11 +33759,12 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
     }else if(!quote.missing){
       title='Ready for dispatch';
       hint=quote.lines.map(l=>l.qty+' × '+F.products[l.sku]).join(', ')+'. Pick in '+quote.pickHours+'h, pack in '+quote.packHours+'h. '+(priority?'Priority handling. Late fees apply.':'Net quote includes delivery.');
+      if(deal.payout<0)hint='Delivery costs exceed the freight payment by '+euro(-deal.payout)+'. Compare carriers before booking.';
       main=capAction('book','Accept order · '+euro(fee)).replace('<button','<button data-price="'+fee+'"');
     }else if(incoming.length){
       const truck=incoming.filter(b=>b.status==='truck').length;
       title=truck?'Unloading the truck':'Stocking the racks';
-      hint=truck+' aboard · '+(incoming.length-truck)+' in receiving. You need '+quote.missing+' more stored unit'+(quote.missing===1?'':'s')+' for '+r.city+'.';
+      hint=truck+' aboard · '+(incoming.length-truck)+' in receiving. You need '+quote.missing+' more stored unit'+(quote.missing===1?'':'s')+' for '+dest+'.';
       if(!s.autoReceiving){hint='Enable automatic weighing and storage, or manage incoming cartons manually.';main=capAction('auto','Enable auto receiving')}
     }else{
       title=first?'Book your first truck':'Restock the warehouse';
@@ -33326,9 +33784,9 @@ window.DocklineRivers = "M2545.9,556.2 2545.3,557M2536.4,568.6 2536,566.8M2553.7
     $('ftScroll').classList.toggle('ft-locked',quote.locked);
     text('ftTask',title);text('ftHint',hint);
     set('ftActions',main+(extra?'<div class="ft-row">'+extra+'</div>':''));
-    set('ftCounts','<div>'+icon('box')+'<b>'+fmt(ground)+'</b>In stock</div><div>'+icon('team')+'<b>'+crew+'</b>Handlers</div><div>'+icon('route')+'<b>'+p.visited.size+'/12</b>Cities</div>');
+    set('ftCounts','<div>'+icon('box')+'<b>'+fmt(ground)+'</b>In stock</div><div>'+icon('team')+'<b>'+crew+'</b>Handlers</div><div>'+icon('route')+'<b>'+E.lots(s).length+'/12</b>Hubs</div>');
     set('ftHistory',mapOpen?action('zoomRoute',icon('route')+' Focus route'):
-      action('choose',icon('globe')+' Plan route')+action('gf-fleet',icon('truck')+' Fleet · '+network.jobs.length));
+      (s.overseas600?action('gf-enter-1',icon('floor')+' Hamburg HQ'):action('choose',icon('globe')+' Plan route'))+action('gf-fleet',icon('truck')+' Fleet · '+network.jobs.length));
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

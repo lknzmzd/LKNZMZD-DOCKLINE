@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockline · Site check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1521;color:#e5f1fc;font:16px/1.5 system-ui,sans-serif}
+main{width:min(660px,92vw);margin:7vh auto}header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-weight:850;letter-spacing:1px;color:#ffbe50}header span{font-size:13px;font-weight:600;color:#a6bfd2}
+h1{font-size:clamp(26px,5vw,36px);margin:28px 0 6px;line-height:1.14}p{color:#abc0d2;margin:8px 0 24px;font-size:15px}
+section{background:#142538;border:1px solid #334961;border-radius:14px;overflow:hidden;padding:0 20px}
+.line{padding:17px 0}.line+.line{border-top:1px solid #30435b}
+small{display:block;color:#a4bbcf;font-size:13px;overflow-wrap:anywhere}b{color:#aec6da;font:700 13px system-ui}
+.pass{color:#70edb0}.fail{color:#ff9789}a,button{display:inline-block;padding:13px 15px;border-radius:9px;font:700 15px system-ui;border:none;text-decoration:none;cursor:pointer}
+a{background:#ffbb46;color:#152230}button{background:#243d55;color:#e4edf5}footer{margin:22px 0}button:disabled{opacity:.55}
+iframe{position:absolute;width:960px;height:720px;left:-2000px;top:0;visibility:hidden}
+</style></head>
+<body><main><header>◆ DOCKLINE <span id="version"></span></header>
+<h1 aria-live="polite" id="headline">Checking this site…</h1>
+<p>Check the published game and this browser. The simulation runs in an isolated frame, away from your company save.</p>
+<section id="results"></section>
+<footer><button id="run">Run again</button><a href="/">Play Dockline →</a></footer>
+<small>Results apply to this page load. A successful storage test does not guarantee permanent storage. Export a backup from Game settings before changing domains.</small>
+<noscript>Enable JavaScript to run the check.</noscript>
+</main><script>
+const el=id=>document.getElementById(id);
+const tests=['Release information','Game file integrity','Warehouse simulation','Map and vehicle fleet','Browser saves'];
+function row(i,ok,detail){
+  const line=el('results').children[i],tag=line.querySelector('b');
+  line.querySelector('small').textContent=detail;
+  tag.textContent=ok?'Pass':'Check';
+  tag.className=ok?'pass':'fail';
+}
+async function load(url){
+  const res=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(30000)});
+  if(!res.ok)throw Error('HTTP '+res.status+' for '+url);
+  return res;
+}
+function boot(html){
+  return new Promise((resolve,reject)=>{
+    const frame=document.createElement('iframe');
+    frame.sandbox='allow-scripts';frame.title='Isolated game check';
+    const end=(error,result)=>{
+      clearTimeout(timer);window.removeEventListener('message',onMessage);frame.remove();
+      if(error)reject(error);else resolve(result);
+    };
+    const timer=setTimeout(()=>end(Error('Game start timed out. Check browser scripts.')),45000);
+    function onMessage(event){
+      if(event.source===frame.contentWindow&&event.data?.type==='dockline-check')end(null,event.data);
+    }
+    window.addEventListener('message',onMessage);
+    const probe=()=>{
+      window.addEventListener('load',()=>{
+        const Q=window.DocklineQA,E=window.DocklineOwnership,F=window.DocklineFreight,G=window.DocklineExportNetwork;
+        let floor=false,network=false;
+        try{
+          floor=!!(Q?.state()?.grid?.length&&document.querySelector('#ftPanel')&&Q.validateSave(Q.exportCompany()));
+          network=!!(window.DocklineChart&&document.querySelector('#ftOcean')?.getContext('2d')&&
+            F.routes.length===12&&F.routes.every(r=>G.modes(r.code).length)&&E.models.length===6&&window.DocklineGarage);
+        }finally{parent.postMessage({type:'dockline-check',floor,network},'*')}
+      });
+    };
+    frame.srcdoc=html.replace('</head>','<script>('+probe.toString()+')()<\/script></head>');
+    document.body.append(frame);
+  });
+}
+async function run(){
+  el('run').disabled=true;
+  el('headline').textContent='Checking this site…';el('version').textContent=location.host;
+  el('results').innerHTML=tests.map(t=>'<div class="line"><div>'+t+'<small></small></div><b>Waiting</b></div>').join('');
+  try{
+    const key='dockline-web-check-'+crypto.randomUUID();
+    try{
+      localStorage.setItem(key,'ok');
+      if(localStorage.getItem(key)!=='ok')throw Error('Read failed');
+    }finally{localStorage.removeItem(key)}
+    row(4,true,'Temporary write, read and removal succeeded.');
+  }catch{row(4,false,'Allow site storage or use manual save exports.')}
+  try{
+    const info=await (await load('/version.json')).json();
+    if(info.game!=='Dockline'||!info.version)throw Error('Release information is missing.');
+    row(0,true,'Dockline v'+info.version+' · '+(info.bytes/1e6).toFixed(2)+' MB');
+    const data=await (await load('/')).arrayBuffer();
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');
+    const html=new TextDecoder().decode(data);
+    if(hash!==info.sha256||data.byteLength!==info.bytes||!html.includes('<title>Dockline v'+info.version+' — '))throw Error('Files differ. Check the build and clear the site cache.');
+    row(1,true,'Game matches the published SHA-256 checksum.');
+    const {floor,network}=await boot(html);
+    row(2,floor,floor?'Floor loaded and a test company passed save validation.':'The game did not initialize correctly.');
+    row(3,network,network?'12 destinations, 6 vehicle models and a working map canvas.':'Map or fleet modules unavailable.');
+  }catch(error){
+    for(let i=0;i<4;i++)if(!el('results').children[i].querySelector('b').className)row(i,false,error.message);
+  }finally{
+    el('headline').textContent=document.querySelectorAll('.pass').length===tests.length?'Ready to play':'Some checks need attention';
+    el('run').disabled=false;
+  }
+}
+el('run').onclick=run;run();
+</script></body></html>

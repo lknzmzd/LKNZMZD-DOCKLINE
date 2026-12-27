@@ -1,3 +1,11 @@
+## v6.0.0 — Owner Operator
+
+- Operate staffed warehouses at all 12 destinations. Receive freight into real storage, manage local orders and load return cargo for Hamburg.
+- Buy six vehicle models, assign them to compatible routes, track their trips on the map, refuel, service and resell them.
+- Model empty legs, range, vehicle wear, crew costs and refueling stops. Keep existing charter options and preserve older bookings.
+- Bring completed v5 facilities into the warehouse selector and save in-progress receipts, reservations and vehicle histories.
+- Package a static Cloudflare site with game integrity, simulation, fleet and browser storage checks. See [CLOUDFLARE.md](CLOUDFLARE.md).
+
 ## v5.0.0 — Global Fleet
 
 - Follow road, sea and air consignments on a zoomable offline terrain map with traffic, roads, rivers and borders.
