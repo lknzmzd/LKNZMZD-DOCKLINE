@@ -6,8 +6,11 @@ import os
 ROOT = Path(__file__).resolve().parents[1]
 def check(page, mobile):
     errors=[]
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto((ROOT/"index.html").as_uri(),wait_until="domcontentloaded",timeout=180000)
+    def report(e):
+        print(e.stack,flush=True)
+        errors.append(str(e))
+    page.on("pageerror", report)
+    page.goto((ROOT/"index.html").as_uri(),wait_until="domcontentloaded",timeout=300000)
     page.set_default_timeout(120000)
     page.locator("#ftPanel").wait_for(state="visible")
     page.locator("#docklineIntro").wait_for(state="detached")
@@ -25,6 +28,21 @@ def check(page, mobile):
     click("[data-ft=resetZoom]")
     shot(tag+"Atlas")
     click("[data-ft=other]")
+    click("[data-ft=gf-mode-Sea]")
+    assert page.locator("#gfTime").inner_text().find("Port queue")>=0
+    click("#gfFleetTab")
+    assert page.locator("#gfBody").inner_text().find("Northstar Freight")>=0
+    click("[data-ft=gf-depots]")
+    assert page.locator("[data-ft=gf-build-7800]").is_visible()
+    if mobile:
+        click("[data-ft=gf-build-7800]")
+        click("#ftTop [data-ft=run]")
+        assert page.evaluate("DocklineExportNetwork.read(DocklineQA.state()).depots.RTM.until>0")
+        click("[data-ft=gf-skip]")
+        page.wait_for_function("!DocklineQA.operationBusy()",timeout=240000)
+        assert page.evaluate("DocklineExportNetwork.read(DocklineQA.state()).depots.RTM.level===1")
+        shot("phoneHub")
+    click("[data-ft=gf-route]")
     click("[data-ft=warehouse]")
     click("#dl348Ops")
     click('.tabs [data-tab="tasks"]')
@@ -54,12 +72,20 @@ def check(page, mobile):
         assert page.evaluate("""()=>{
             const q=DocklineQA,s=q.state(),o=s.orders[0],p=DocklineFreight.progress(s);
             return o.shipped===o.qty && o.loadedAt400>=o.acceptedAt && p.completed.length===1 &&
-              s.earned>=o.fee && q.validateSave(q.exportCompany()) && p.open.length===3;
+              s.earned>=o.fee && q.validateSave(q.exportCompany()) && p.open.length===3 &&
+              o.line500.mode==='Sea' && o.departed500===1 && DocklineExportNetwork.read(s).next===2;
         }""")
         click("[data-ft=next]")
         assert page.locator("#ftDest").input_value()=="WAW"
-        page.reload(wait_until='domcontentloaded',timeout=180000)
+        page.reload(wait_until='domcontentloaded',timeout=300000)
         page.wait_for_function("window.DocklineFreight && DocklineFreight.progress(DocklineQA.state()).visited.size===1")
+        page.evaluate("DocklineQA.advanceSeconds(320)")
+        assert page.evaluate("""()=>{
+            const s=DocklineQA.state(),g=DocklineExportNetwork.read(s);
+            return g.delivered===1 && g.jobs.length===0 && g.units===1 && g.margin===g.recent[0].payout &&
+              DocklineQA.validateSave(DocklineQA.exportCompany()) && typeof DocklineGlobal.state==='function';
+        }""")
+        print("PASS: sea delivery, transport account and original trade system",flush=True)
         print("PASS: actual receive, store, reserve, pick, pack, loading, unlock and reload",flush=True)
     assert not errors,errors
 

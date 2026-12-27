@@ -215,3 +215,86 @@ body.ft-on #ftNotify{position:fixed;bottom:16px;left:16px;z-index:8090;max-width
   .ft-site{font-size:11px}
   body.ft-on #ftTools button,body.ft-on #ftLens button{border-radius:8px}
 }
+/* Global fleet chart and trading desk */
+body.ft-on #ftHistory{display:flex;gap:3px}
+body.ft-on #ftHistory button{flex:1;padding:6px;min-width:0}
+body.ft-on #ftAtlas [hidden]{display:none!important}
+#ftAtlas #gfTerrain,#ftAtlas #ftOcean{display:block;position:absolute;inset:0;width:100%;height:100%}
+#gfTerrain{pointer-events:none}
+#ftAtlas:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#061729ad,transparent 23%,transparent 80%,#091e32c9);z-index:1}
+#ftMapTitle,#gfLegend{filter:drop-shadow(0 1px 3px #001c31)}
+#ftMapTitle h2{margin:2px 0}
+#ftMapTitle p{color:#e4f0f8}
+#ftChoose{z-index:2;backdrop-filter:blur(10px)}
+#gfLegend{position:absolute;left:20px;bottom:103px;z-index:2;pointer-events:none;background:#071e2fd9;border:1px solid #d5efef35;border-radius:8px;display:flex;align-items:center;font-size:12px;padding:8px 11px;gap:14px}
+#gfLegend span{display:inline-flex;align-items:center;gap:6px}
+#gfLegend span:before{content:"";display:inline-block;width:11px;height:3px;border-radius:9px;background:#ffd06f}
+#gfLegend span:nth-child(2):before{background:#56e0f1}
+#gfLegend span:nth-child(3):before{background:#fff}
+#gfFuel{color:#8eedd1;border-left:1px solid #486071;padding-left:13px}
+#gfTabs,#gfModes{display:flex;align-items:center;gap:3px;padding:4px;background:#0b1826;border-radius:9px;flex-shrink:0}
+#gfTabs{margin:12px 18px 0}
+#gfModes{margin-bottom:10px}
+body.ft-on #ftPanel :is(#gfTabs,#gfModes) button{padding:7px 8px;min-height:34px;border:0;background:transparent;color:#a8bed1;font-size:12px;flex:1;white-space:nowrap}
+body.ft-on #ftPanel :is(#gfTabs,#gfModes) button[aria-pressed=true]{color:white;background:#345067;box-shadow:0 1px 5px #0001}
+body.ft-on #ftPanel #gfTabs button:hover,body.ft-on #ftPanel #gfModes button:hover{background:#2c465c}
+#gfBody{overflow:auto;min-height:0;overscroll-behavior:contain;padding:18px 20px;scrollbar-width:thin;scrollbar-color:#466377 transparent}
+#gfBody h3{margin:19px 0 10px;font-size:17px;color:#f2f7fc;letter-spacing:-.3px}
+#gfBody h2{margin:3px 0 12px;font-size:24px}
+#gfBody p,#gfBreakdown p{color:#acc1ce;font-size:13px;line-height:1.55;margin:5px 0 12px}
+#gfBody .gf-box{background:#1b2c3d;padding:14px;border:1px solid #30465a;border-radius:10px;margin-bottom:12px;font-size:13px}
+#gfBody .gf-selected{border-color:#ffbd53}
+#gfBody .gf-box h3{margin:3px 0 6px}
+#gfBody .gf-box small{color:#93ded3}
+#gfBody .gf-totals{display:flex;gap:24px;padding-bottom:15px;border-bottom:1px solid var(--line);font-size:21px}
+.gf-totals div:nth-child(2) b{color:#76e3bd}
+.gf-pair{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#abc1d2;padding:4px 0}
+.gf-pair b{color:#edf6ff;text-align:right;font-size:13px}
+.gf-bar{height:6px;border-radius:3px;background:#2c465e;margin:6px 0 9px;overflow:hidden}
+.gf-bar i{display:block;height:100%;border-radius:3px;background:#65d5b9}
+body.ft-on #ftPanel #gfBody button{width:100%;margin-top:7px}
+body.ft-on #ftPanel #gfBody .ft-main{background:#ffbb46;color:#112336;border:0;justify-content:space-between;min-height:43px}
+body.ft-on #ftPanel #gfBody .gf-rival{justify-content:space-between;text-align:left;white-space:normal}
+#gfBody .gf-rival small{font-size:10px;letter-spacing:.3px;text-transform:none;margin-top:3px}
+.gf-building svg{width:100%;border-radius:8px}
+body.ft-on #ftPanel #gfFast{font-size:12px;min-height:32px;margin:6px 0 0;width:100%}
+body.ft-on #ftPanel #gfFast[aria-pressed=true]{background:#244537;color:var(--mint)}
+#gfOptions{margin:13px auto 16px}
+#gfDetails{border-block:1px solid #34485c;margin-top:12px;padding:10px 0;font-size:13px;background:transparent}
+#gfDetails summary{color:#c8dbe8;cursor:pointer;font-weight:600;list-style:inside disclosure-closed}
+#gfDetails[open] summary{list-style-type:disclosure-open}
+#gfBreakdown{margin-top:12px}
+#gfBreakdown p{font-size:12px}
+.ft-atlas #ftSteps,.ft-atlas .ft-art{display:none!important}
+.ft-atlas #ftPanel .ft-locked #ftTask{margin-top:14px}
+@media(max-width:840px) and (orientation:portrait){
+ body.dl348-game-first.ft-atlas.ft-on:not(.ft-mini):not(.dl348-focus-only) .layout{grid-template-rows:minmax(0,1fr) min(43dvh,385px)!important}
+ #gfTabs{margin:6px 43px 0 10px;padding:3px}
+ #gfBody{padding:12px 15px}
+ body.ft-on #ftPanel #gfTabs button{font-size:11px;min-height:30px}
+ #gfModes{margin-bottom:4px}
+ #gfOptions{margin:6px 0 8px}
+ #gfDetails{padding:5px 0;margin-top:6px}
+ #gfTime .gf-pair{font-size:12px;padding:2px 0}
+ #ftPanel #gfTime .gf-pair b{font-size:12px}
+ .ft-atlas #ftPanel .ft-heading{top:7px}
+ #gfBody .gf-box{padding:10px}
+ #gfBody h3{margin:11px 0 7px}
+ #gfBody .gf-totals{padding-bottom:7px}
+ .gf-building svg{height:70px}
+}
+@media(max-width:760px),(max-height:620px){
+ #gfLegend{bottom:68px;left:10px;padding:6px 9px;gap:10px;font-size:11px}
+ #ftZoom{gap:4px}
+ #ftZoom button{min-width:32px!important;height:33px!important;min-height:32px!important}
+ #ftMapTitle p{margin:0;font-size:11px}
+ #ftMapTitle{left:10px;top:10px}
+ #ftMapTitle h2{font-size:17px}
+ #ftMapTitle small{display:none}
+}
+@media(max-height:500px){
+ #gfLegend{display:none}
+ #ftChoose{bottom:5px;padding:4px}
+ #ftZoom{top:6px}
+}
+.gf-race{font-size:12px;line-height:1.55;border-left:2px solid #e8ab42;padding:2px 0 2px 10px;color:#fedda4;margin-top:8px}
