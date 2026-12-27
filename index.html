@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Dockline v3.9.1 — Statistical Simulation Laboratory</title><meta name="dockline-release-title" content="Dockline v3.9.1 — Statistical Simulation Laboratory"/><meta content="#07121b" name="theme-color"/><style>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Dockline v4.0.0 — Freight Routes</title><meta name="dockline-release-title" content="Dockline v4.0.0 — Freight Routes"/><meta content="#07121b" name="theme-color"/><style>
 
 :root{--bg:#07121b;--panel:#102331;--panel2:#142c3a;--stroke:#294554;--txt:#e6f3f3;--dim:#92aebb;--lime:#c9f682;--blue:#71d6eb;--amber:#ffc17a;--red:#ff8a89;--ok:#8ae7b7}
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{color:var(--txt);background:var(--bg);font:13px/1.4 Inter,system-ui,Arial,sans-serif}button,select,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}h1,h2,h3,p{margin:0}button{border:1px solid var(--stroke);background:#1a3241;border-radius:9px;padding:9px 11px;font-weight:750}button:hover:not(:disabled){border-color:var(--lime)}button.primary{background:var(--lime);border-color:var(--lime);color:#1c3016}button.blue{background:#214756;border-color:#4c8192}button.selected{background:#c9f682;color:#14271c}button.small{font-size:11px;padding:6px 9px}button.warn{color:#ffd39e}button.bad{color:var(--red)}.eyebrow{color:var(--lime);font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:900}.muted,.hint{color:var(--dim)}.hint{font-size:11px}.logo{font-size:20px;font-weight:900;letter-spacing:-.9px}.logo b{color:var(--lime)}.header{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:#0d1d28;border-bottom:1px solid var(--stroke);gap:16px}.brand small{display:block;color:var(--dim);font-size:9px;letter-spacing:1.4px}.stats{display:flex;gap:18px;flex-wrap:wrap}.stat span{display:block;font-size:9px;color:var(--dim);letter-spacing:1.5px;font-weight:800}.stat strong{font-size:19px}.layout{display:grid;grid-template-columns:214px minmax(350px,1fr) 380px;height:calc(100vh - 74px);min-height:650px}.sidebar,.right{background:#0e202d;overflow:auto;border-right:1px solid var(--stroke);padding:13px}.right{border-right:0;border-left:1px solid var(--stroke)}.sidebar h2{font-size:18px;margin:6px 0}.sidebar .help{font-size:11px;color:var(--dim);margin:8px 0 14px}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tool{padding:10px 5px;min-height:72px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;background:#152b39}.tool .symbol{font-size:20px}.tool strong{font-size:11px}.tool small{font-size:10px;opacity:.72}.sub{margin-top:14px;background:#0c1b27;border:1px solid #25404e;border-radius:12px;padding:12px}.sub h3{font-size:13px;margin-bottom:9px}.sub .row{margin:6px 0}.mapcol{display:flex;flex-direction:column;min-width:0;overflow:hidden}.maphead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid var(--stroke);background:#112531;flex-wrap:wrap}.maphead h1{font-size:20px}.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.scene{position:relative;flex:1;min-height:370px;background:#122936;overflow:hidden;cursor:crosshair;touch-action:none}.scene canvas#floor{display:block;width:100%;height:100%}.badge-map{position:absolute;top:10px;left:10px;background:#0d2530de;border:1px solid #3c6268;padding:7px 10px;border-radius:9px;pointer-events:none;font-size:11px}.maphelp{position:absolute;bottom:10px;left:10px;background:#091c2bdc;padding:7px 9px;border-radius:7px;color:#b3ccd4;pointer-events:none;font-size:10px;max-width:70%}.scene .minimap{position:absolute;right:10px;bottom:12px;background:#0a1d29e8;border:1px solid #325061;border-radius:9px;width:160px;height:115px}.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:11px 14px;border-top:1px solid var(--stroke);background:#101f2b}.bar .grow{flex:1;min-width:120px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;position:sticky;top:-13px;background:#0e202d;padding:2px 0 10px;z-index:3}.tabs button{font-size:11px;padding:9px 3px}.tabs button.active{background:var(--lime);border-color:var(--lime);color:#132318}.pane{display:block}.pane.hidden{display:none}.panehead{margin:4px 0 13px}.panehead h2{font-size:20px}.panehead p{color:var(--dim);font-size:11px;margin-top:5px}.card{background:#142b39;border:1px solid #2a4755;border-radius:12px;padding:12px;margin-bottom:9px}.card h3{font-size:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.row.wrap{flex-wrap:wrap}.item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:1px solid #26414c;padding:8px 0}.item:last-child{border-bottom:0}.subtext{font-size:11px;color:var(--dim);margin-top:3px}.chip{font-size:10px;font-weight:800;border-radius:999px;padding:3px 7px;background:#204352;color:var(--blue);white-space:nowrap}.chip.good{background:#204134;color:var(--ok)}.chip.warn{background:#413322;color:var(--amber)}.chip.bad{background:#48242a;color:var(--red)}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin:9px 0}.flow>div{background:#14303a;border:1px solid #28515a;text-align:center;padding:7px 3px;font-size:9px;border-radius:7px;color:#b0c8ce}.flow b{display:block;font-size:14px;color:var(--lime)}.split{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #24404b}.split:last-child{border-bottom:0}.split strong{color:var(--txt)}.meter{height:7px;border-radius:999px;background:#1d3b47;overflow:hidden;margin-top:6px}.meter b{display:block;height:100%;background:var(--lime)}.address-list{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0}.address-list button{padding:7px 2px;font-size:10px}.address-list .full{border-color:#6c4949;color:#ffb0ab}.address-list .tall{border-color:#56749d;color:#a8d8ff}.boxline{padding:9px 0;border-bottom:1px solid #2a4651}.boxline:last-child{border:0}.boxline.active{background:#1c3b41;border-radius:6px;padding:9px}.quick{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.note{color:#bed6de;background:#142e3a;border:1px solid #2c5058;border-radius:10px;padding:10px;margin-bottom:9px;font-size:11px}.note.warn{color:#ffdbac;background:#302718;border-color:#684b27}.event{padding:9px 0;border-bottom:1px solid #243c4b}.event strong{font-size:11px}.event p{font-size:11px;color:var(--dim);margin-top:4px}.feed{max-height:240px;overflow:auto}.toastbox{position:fixed;bottom:14px;right:14px;display:grid;gap:6px;z-index:30}.toast{background:#1e3c4a;padding:11px 14px;border:1px solid #6a94a2;border-radius:10px;max-width:340px;box-shadow:0 10px 24px #071017}.toast.bad{border-color:#c86666}.actions .small{padding:6px 8px}.foot{margin-top:14px;color:#7594a4;font-size:10px;line-height:1.65}.lineheight{line-height:1.6}
@@ -1886,7 +1886,7 @@ body.dl-advanced .dlt-wrap{display:none}
 @media(max-width:750px){.dlt-wrap{padding:12px 10px}.dlt-brief,.dlt-header,.dlt-objective{flex-direction:column;align-items:stretch}.dlt-brief{gap:8px}.dlt-brief .dlt-icon{display:none}.dlt-heading .dlt-icon{width:37px;height:37px;font-size:20px}.dlt-heading h2{font-size:16px}.dlt-header-tools{justify-content:space-between}.dlt-action-row{width:100%}.dlt-action-row button{flex:1}.dlt-objective{gap:10px}}
 
 .dl259-rework{margin:10px 0;padding:12px;background:#382b22;border:1px solid #b67a51;border-radius:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dl259-rework p{flex:1 1 100%;color:#f7d9b6;font-size:12px}.dl259-rework small{color:#f9bb9d;flex:1 1 100%}.dl259-rework button{min-height:44px}
-</style><meta content="Dockline v2.5.9 adds folding, scanning and inspection animations with improved mobile packing controls while preserving native orders and neutral lessons." name="description"/><style id="dockline-v262-inspection-style">
+</style><meta content="Run a working warehouse, grow your crew and dispatch international freight in Dockline, an offline logistics game." name="description"/><style id="dockline-v262-inspection-style">
 /* Interactive quality inspection — mobile-first and safe-area-aware */
 .dl262-overlay[hidden]{display:none!important}.dl262-overlay{position:fixed;inset:0;z-index:100050;display:flex;align-items:center;justify-content:center;background:#020b16ee;padding:12px;color:#f0f8f7}
 .dl262-window{width:min(650px,100%);max-height:min(96dvh,960px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #678c8a;border-radius:20px;background:linear-gradient(150deg,#163648,#0c202d);box-shadow:0 20px 90px #000b}
@@ -2823,7 +2823,7 @@ body.dl348-game-first .scene.dl349-selectable{position:relative!important}
 #dl357Chooser .dl357-foot{font-size:10px;color:#9fbbc0}
 @media(max-width:700px){#dl357Chooser{width:min(310px,calc(100% - 10px));max-height:min(300px,44%);padding:8px;gap:5px}#dl357Chooser .dl357-choice{min-height:48px}#dl357Chooser .dl357-list{gap:4px}}
 </style></head><body>
-<header class="header"><div class="brand"><div class="logo">DOCKLINE <b>WAREHOUSE</b></div><small>YOUR LOGISTICS COMPANY / V3.9.1</small></div><div class="stats"><div class="stat primary-stat"><span>DAY &amp; TIME</span><strong id="statDay">01 · 00:00</strong></div><div class="stat secondary-stat"><span>HOURLY WAGES</span><strong id="statPayroll">€75</strong></div><div class="stat primary-stat"><span>CASH BALANCE</span><strong id="statCash">€0</strong></div><div class="stat primary-stat"><span>BOXES ON RACKS</span><strong id="statStored">0</strong></div><div class="stat secondary-stat"><span>STORED ITEMS</span><strong id="statItems">0</strong></div><div class="stat primary-stat"><span>EMPTY / CAPACITY</span><strong id="statSlots" title="Physically empty / total permanent shelf spaces; many empty slots may be reserved">0 / 0</strong></div><div class="stat secondary-stat"><span>AGV / LIFT</span><strong id="statFleet">1 / 0</strong></div><div class="stat secondary-stat"><span>INBOUND BUFFER</span><strong id="statDocks">0/75</strong></div><div class="stat secondary-stat"><span>SHIPPED ITEMS</span><strong id="statShipped">0</strong></div></div><div class="header-right"><div aria-live="polite" class="operating-status" id="operationStatus" role="status">● Warehouse paused</div><button class="dl-header-button" id="dlCommandOpen" type="button">🏠 Company home</button><button aria-label="Open help and controls" class="help-button" id="openGuide" type="button">?  Help</button></div></header>
+<header class="header"><div class="brand"><div class="logo">DOCKLINE <b>WAREHOUSE</b></div><small>YOUR LOGISTICS COMPANY / V4.0.0</small></div><div class="stats"><div class="stat primary-stat"><span>DAY &amp; TIME</span><strong id="statDay">01 · 00:00</strong></div><div class="stat secondary-stat"><span>HOURLY WAGES</span><strong id="statPayroll">€75</strong></div><div class="stat primary-stat"><span>CASH BALANCE</span><strong id="statCash">€0</strong></div><div class="stat primary-stat"><span>BOXES ON RACKS</span><strong id="statStored">0</strong></div><div class="stat secondary-stat"><span>STORED ITEMS</span><strong id="statItems">0</strong></div><div class="stat primary-stat"><span>EMPTY / CAPACITY</span><strong id="statSlots" title="Physically empty / total permanent shelf spaces; many empty slots may be reserved">0 / 0</strong></div><div class="stat secondary-stat"><span>AGV / LIFT</span><strong id="statFleet">1 / 0</strong></div><div class="stat secondary-stat"><span>INBOUND BUFFER</span><strong id="statDocks">0/75</strong></div><div class="stat secondary-stat"><span>SHIPPED ITEMS</span><strong id="statShipped">0</strong></div></div><div class="header-right"><div aria-live="polite" class="operating-status" id="operationStatus" role="status">● Warehouse paused</div><button class="dl-header-button" id="dlCommandOpen" type="button">🏠 Company home</button><button aria-label="Open help and controls" class="help-button" id="openGuide" type="button">?  Help</button></div></header>
 <section class="dl-quickbar" aria-label="Beginner dashboard"><strong>YOUR NEXT STEP</strong><p>Start the simulation, receive products and deliver customer orders. All other systems are optional.</p><button id="dl257Open" type="button" class="dl-quiet">📦 Packing station</button><button id="dlQuickOpen" type="button">🏠 What should I do?</button><button id="dlGoNext" type="button" class="dl-quiet">Guide me →</button><button id="dlAssistantOpen" type="button" class="dl-quiet">🔧 Assistant</button><button id="dlTutorialOpen" type="button" class="dl-quiet">🎓 Tutorial</button><button id="dlModeQuick" type="button" class="dl-quiet">⚙ Advanced</button><small id="dlQuickStatus" aria-live="polite">Checking your company…</small></section><section class="dl240-hub" id="dl240Hub" aria-label="Warehouse hub"></section><section class="dla-wrap" id="dlAssistantWrap" aria-label="Smart warehouse assistant"><div id="dlAssistantBoard" aria-live="off"></div></section><section class="dlt-wrap" id="dlTutorialWrap" aria-label="Interactive beginner tutorial"><div id="dlTutorialPanel" aria-live="off"></div></section><section class="dlp-wrap" id="dlProgressionWrap" aria-label="Business profits and progression"><div id="dlProgressionBoard" aria-live="off"></div></section><section class="dlb-board" id="dlBeginnerBoard" aria-label="Beginner warehouse actions"><div id="dlBeginnerInner" aria-live="off"><p>Easy warehouse controls loading…</p></div></section><div class="layout"><aside class="sidebar" id="constructionPane"><div class="builder-title"><div class="eyebrow">BUILD &amp; DESIGN</div><h2>Construction tools</h2><button aria-label="Close construction tools" class="drawer-close" id="closeBuilder" type="button">✕ Close</button></div><details class="help-accordion"><summary>Where can I build?  ·  Rules</summary><p>Inbound and outbound docks MUST be built on exterior walls; trucks stay in the yard. Manage live. Industrial conveyors cost €2,800 per tile and can connect inbound → scale, picking → packing, and packing → outbound. A full dock rejects new trucks until 25 spaces are free. Forklifts unload up to 10 cartons per trip ONLY onto dedicated conveyor drop-off points (€4,800). If that drop-off is connected to a scale, the full batch can ride the conveyor together. Workers unload and load outbound one carton per action; forklifts cannot load outbound.</p></details><div class="tool-filters"><label for="toolSearch">Find a tool</label><input aria-label="Filter construction tools" autocomplete="off" id="toolSearch" placeholder="Search racks, conveyors, docks…" type="search"/></div><div class="sub interior-editor"><h3>🏗️ Interior editor · v6.51</h3><div id="interiorEditor"></div></div><div class="tools" id="tools"></div><div class="sub"><h3>Selected tile &amp; rack details</h3><div class="hint" id="selectionPanel">Select a rack on the map to inspect it.</div></div><div class="sub"><h3>New expansion</h3><p class="hint">Buy separate land on the World Map; your original warehouse stays in operation.</p><button class="primary small" type="button" id="worldOpenSide">Open World Map</button></div><div class="sub"><h3>Real estate &amp; facility construction · v6.17</h3><div id="facilityControls" class="facility-controls"></div></div><div class="sub"><h3>Warehouse footprint</h3><p class="hint" id="sizeText"></p><div class="quick"><button class="small" id="expand">+ Warehouse land</button></div><details class="help-accordion camera-accordion"><summary>Camera &amp; map controls</summary><div class="quick"><button class="small" id="fit">Fit map</button><button class="small" id="plus">Zoom +</button><button class="small" id="minus">Zoom −</button><button class="small" id="findAgv">Find AGV</button><button class="small" id="findTruck">Find Truck</button><button class="small" id="view">Top / 3D</button></div></details></div><div class="foot">Tip: Inspect = select or drag to pan. Mouse wheel = zoom. Shift + drag = pan with any tool. Right-click drag = pan.</div></aside>
 <main class="mapcol"><div class="maphead"><button aria-controls="constructionPane" aria-expanded="true" class="builder-toggle" id="builderToggle" type="button">☷  Build tools</button><div><div class="eyebrow">Live warehouse floor · multi-site</div><h1 id="currentSiteName">HQ warehouse</h1><label class="site-switch-label" for="siteSelect">Active warehouse</label><select id="siteSelect" class="site-switch" aria-label="Choose active warehouse"><option value="1">01 · HQ</option></select><p class="hint">Live simulation · inspect stations, follow vehicles, build or expand while work continues.</p></div><div class="actions"><button type="button" id="dlVisualToggle" class="dl-visual-button" aria-pressed="true">🎨 Colorful view</button><button type="button" id="dlDecorToggle" class="dl-visual-button" aria-pressed="true" title="Toggle warehouse decorations">✦ Decorations on</button><button type="button" id="dlRackTheme" class="dl-visual-button" title="Change rack color without changing game mechanics">▤ Gold racks</button><button type="button" id="dlRoofToggle" class="dl-visual-button" aria-pressed="true" title="Cycle cutaway roof mode">🏗 Roof: auto</button><button type="button" id="dlFlowToggle" class="dl-visual-button" aria-pressed="true" title="Toggle live flow overlay">📈 Flow: on</button><button class="contract-open-button" type="button" id="contractsOpen">📋 Contracts</button><button id="marketOpen" class="world-open-button" type="button" aria-label="Open supermarket" title="Open supermarket">🛒</button><button class="fleet-open-button" type="button" id="fleetOpen">🚚 Fleet</button><button class="world-open-button" type="button" id="worldOpen">🌍 World map · Land &amp; City</button><span class="chip" id="network">● AGV STATUS</span><span class="chip" id="liftBadge">● LIFT STATUS</span><span class="chip" id="rackStatus">● HEIGHT</span></div></div><nav class="dl205-easy-actions" id="dl205EasyActions" aria-label="Beginner warehouse controls"><span id="dl205EasyTitle">YOUR WAREHOUSE</span><button id="dl205QuickRun" type="button">▶ Start</button><button id="dl205QuickReceive" type="button">🚚 Receive</button><button id="dl205QuickOrders" type="button">📦 Orders</button><button id="dl205QuickPlan" type="button">🏗 Build & ROI</button><button id="dl205QuickMore" type="button">⚙ More options</button><span id="dl205EasyHelp">Start → Receive → Store → Ship</span></nav><div class="health-row"><div aria-live="polite" class="health-pill" id="healthSummary" role="status">Warehouse ready</div><button class="quick-link" id="jumpTasks" type="button">Inspect bottlenecks</button></div><section class="dl202-advisor" id="dl202Advisor" aria-label="Smart recommendations" data-expanded="false"><div class="dl202-top"><div><span class="dl202-kicker" id="dl202Kicker">💡 LIVE OPERATIONS ADVISOR</span><strong id="dl202Headline">Checking station workloads…</strong></div><button type="button" id="dl202Expand" aria-expanded="false" aria-controls="dl202Cards">Show recommendations</button></div><p class="dl202-note" id="dl202Summary">Advice uses actual station queues and worker assignments. Nothing is purchased automatically.</p><div id="dl202Cards" class="dl202-cards" hidden></div><p id="dl202Message" class="dl202-message" role="status" aria-live="polite"></p></section><section class="dl203-layout" id="dl203Layout" aria-label="Intelligent warehouse layout assistant"><div class="dl203-top"><div><span id="dl203Tag" class="dl203-tag">🏗 BUILDING ASSISTANT</span><strong id="dl203Headline">Where should I build next?</strong></div><button type="button" id="dl203Expand" aria-controls="dl203Panel" aria-expanded="false">Show suggestions</button></div><p id="dl203Intro" class="dl203-intro">Check suggested locations and construction costs before spending money.</p><div id="dl203Panel" hidden><div class="dl203-toolbar"><select id="dl203Tool" aria-label="Equipment to plan"><option value="pack">Packing station</option><option value="pick">Picking station</option><option value="sort">Weighing station</option><option value="conveyor">Conveyor</option><option value="rack">Rack</option></select><button id="dl203Refresh" type="button">Refresh locations</button></div><div class="dl203-info"><span id="dl203Cost"></span><span id="dl203Safe"></span></div><p class="dl203-intro" id="dl203Hint"></p><div id="dl203Choices" class="dl203-choices" aria-live="polite"></div><div class="dl203-footer"><span id="dl203Message" role="status" aria-live="polite"></span><button id="dl203Dismiss" type="button">Clear preview</button></div></div></section><section class="dl207-wizard" id="dl207Wizard" aria-label="Multi-floor setup wizard"><div class="dl207-head"><strong id="dl207Title">🏗 ONE-CLICK UPPER FLOOR</strong><button id="dl207Open" type="button" aria-expanded="false">Plan floor budget</button></div><div id="dl207Body" hidden><p id="dl207Intro">Preview stairs, storage and freight routes before spending.</p><section class="dl208-budget" id="dl208Budget" aria-label="Budget-aware warehouse expansion planner">
  <div class="dl208-top"><strong id="dl208Heading">💶 Expansion budget & next steps</strong><label class="dl208-reserve"><span id="dl208ReserveLabel">Keep for operations</span><input id="dl208Reserve" type="number" min="0" max="1000000" step="1000" value="20000" inputmode="numeric"/></label></div>
@@ -3325,6 +3325,7 @@ function dockActionDone(j,role){
   j.agentId=null;if(v)v.load=(v.load||0)+batch.length;
   log('Outbound truck loading',`Worker loaded ${batch.length} package(s) for order #${o.id} · ${o.shipped}/${o.qty}.`);
   if(o.shipped>=o.qty){
+   if(o.freight400 && dl368ShippedBefore<o.qty)o.loadedAt400=gameTimeAbsolute();
    if(o.crossReceiving){
     window.DocklineQA?.completeCrossWarehouseOrder(o.crossSourceSiteId,o.crossSourceOrderId);
    }else if(o.contractDeliverySiteId){window.DocklineWorld?.contractDispatch(o);}else if(o.worldDestination){window.DocklineWorld?.onHQDispatched(o);}else{state.cash+=o.fee;state.earned+=o.fee;window.DocklineFinance?.tagRevenue(o.fee,activeSiteId,'warehouse.contract','Warehouse dispatch completed');state.rep=cap(state.rep+1,0,100);}
@@ -5089,11 +5090,11 @@ function generateOffers(){
  state.outOffers=[];
  for(const [size,skus] of [[10,1],[25,2],[50,3],[100,5]])requestPickingOffer(size,skus,true);
 }
-function allocatePickLines(lines,orderId){
+function allocatePickLines(lines,orderId,freight=false){
  const allocations=[];
  for(const line of lines){
   let left=line.qty;
-  const available=state.boxes.filter(b=>['stored','upperStored'].includes(b.status)&&!b.unknown&&!b.isPickPackage&&b.sku===line.sku);
+  const available=state.boxes.filter(b=>b.sku===line.sku&&(freight?window.DocklineFreight.eligible(b):['stored','upperStored'].includes(b.status)&&!b.unknown&&!b.isPickPackage));
   for(const b of (window.DocklineSlotting?.pickOrder(state,line.sku,available)||available)){
    if(left<=0)break;
    const pickQty=Math.min(left,b.qty||0);if(pickQty<=0)continue;
@@ -5103,10 +5104,24 @@ function allocatePickLines(lines,orderId){
  }
  return allocations;
 }
+// Build a normal customer order. No parallel inventory, allocation, or settlement.
+function bookFreight400(route,priority){
+ if(dl369FastForwardBusy||dl369ImportBusy)return false;
+ const quote=window.DocklineFreight?.quote(state,route,priority);
+ if(!quote?.available)return false;
+ const id=state.nextId++;
+ const offer={id,qty:quote.qty,lines:quote.lines,fee:quote.fee,pickHours:quote.pickHours,
+  packHours:quote.packHours,freight400:{route,priority}};
+ state.outOffers.push(offer);
+ try{takeOrder(id);}finally{
+  const i=state.outOffers.indexOf(offer);if(i>=0)state.outOffers.splice(i,1);
+ }
+ return state.orders.some(o=>o.id===id);
+}
 function takeOrder(id){
  const offer=state.outOffers.find(o=>o.id===id);if(!offer)return;
  if(!offerStockCheck(offer))return toast('Not enough stored, unreserved items for every SKU in this order.',true);
- const lines=nativeOrderLines(offer),alloc=allocatePickLines(lines,offer.id);if(!alloc)return toast('Insufficient available units for this order.',true);
+ const lines=nativeOrderLines(offer),alloc=allocatePickLines(lines,offer.id,!!offer.freight400);if(!alloc)return toast('Insufficient available units for this order.',true);
  for(const {b,pickQty} of alloc)if(b.status==='upperStored'){const ready=window.DocklineVertical?.preparePick?.(b,pickQty);if(!ready?.ok)return toast(ready?.error||'Upper-floor freight system unavailable.',true);}
  const order={...offer,lines,shipped:0,itemPicking:true};applyOrderDeadlines(order,alloc.length);state.orders.push(order);
  const cancellationSafe=alloc.every(({b})=>b.status==='stored'&&validRackLocation(b.location)&&!b.target&&!b.cacheRack&&!b.relocation372&&b.orderId==null);if(cancellationSafe)order.cancellable375=true;
@@ -8075,7 +8090,9 @@ function dl98DetailedForklift(a,p,sc){
  if(fx&&a.work&&a.phase==='service'){circ(px+16*s,py-10*s,2,'#b9ffab');}
  ctx.restore();dl98AgentLabel(a,p,'#ffe3a5');
 }
-function textLabel(str,x,y,sz=10,color='#e8f7f5',bg=true){ctx.font=`850 ${Math.max(7,sz*camera.scale)}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';if(bg){let w=ctx.measureText(str).width+10*camera.scale;ctx.fillStyle='#0d202bdc';ctx.fillRect(x-w/2,y-7*camera.scale,w,14*camera.scale);}ctx.fillStyle=color;ctx.fillText(str,x,y);}
+function textLabel(str,x,y,sz=10,color='#e8f7f5',bg=true){
+ if(camera.mode==='iso'&&camera.scale<1.12&&window.DocklineCampus?.enabled()&&/^(IN|OUT|SCALE|PICK(-\d+)?|PACK(-\d+)?|AISLE|SHIP|RECEIVE|DISPATCH|WEIGH|YARD (IN|OUT)|[A-Z]\d+|TRAILER [AB]|YARD TRUCK|⚡)$/.test(str))return;
+ ctx.font=`850 ${Math.max(7,sz*camera.scale)}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';if(bg){let w=ctx.measureText(str).width+10*camera.scale;ctx.fillStyle='#0d202bdc';ctx.fillRect(x-w/2,y-7*camera.scale,w,14*camera.scale);}ctx.fillStyle=color;ctx.fillText(str,x,y);}
 function ground(x,y,z=0,fill='#253e4b',outline='#3a5264'){poly([proj(x,y,z),proj(x+1,y,z),proj(x+1,y+1,z),proj(x,y+1,z)],fill,outline);}
 function isoBlock(x,y,height,topCol,frontCol,sideCol){const a=proj(x+.1,y+.1,height),b=proj(x+.9,y+.1,height),c=proj(x+.9,y+.9,height),d=proj(x+.1,y+.9,height),bb=proj(x+.9,y+.1,0),cc=proj(x+.9,y+.9,0),dd=proj(x+.1,y+.9,0);poly([d,c,cc,dd],frontCol,'#4f6677');poly([b,c,cc,bb],sideCol,'#526879');poly([a,b,c,d],topCol,'#90afc5');}
 function colorfulWarehouse(){return window.DocklineVisuals?.enabled?.()!==false;}
@@ -8807,10 +8824,12 @@ function draw(){
  if(window.DocklineArchitecture?.drawUpper({ctx,camera,state,proj})){window.DocklineGraphics?.paint({ctx,camera,state,proj,siteId:activeSiteId,clockHour:state.time/HOUR});return;}
  ctx.setTransform(camera.dpr,0,0,camera.dpr,0,0);ctx.clearRect(0,0,camera.W,camera.H);ctx.fillStyle='#102533';ctx.fillRect(0,0,camera.W,camera.H);
  const decor={ctx,camera,state,proj};
- drawTruckYard();drawTiles();window.DocklineDecor?.ground?.(decor);
+ window.DocklineCampus?.backdrop(decor);
+ drawTruckYard();drawTiles();window.DocklineCampus?.surface(decor,selected);window.DocklineDecor?.ground?.(decor);
  drawExteriorWalls();window.DocklineDecor?.wallDetail?.(decor);
  drawStations();window.DocklineDecor?.props?.(decor);
  drawWorkplaceFacilities();drawInterior();drawInteriorProps();dl99DrawMachineAnimations();drawAuditActivity();drawPatrols();drawVehicles();drawDockActivityCues();dl330DrawOverlay();drawConveyorBoxes();window.DocklineConveyor219?.drawAll?.({ctx,camera,proj,state});window.DocklineThroughput220?.drawMap?.({ctx,camera,proj,state,siteId:activeSiteId});window.DocklineRouter221?.drawPreview?.({ctx,camera,proj,state,siteId:activeSiteId});window.DocklineBalancer222?.drawPreview?.({ctx,camera,proj,state,siteId:activeSiteId});window.DocklineMerge223?.drawMap?.({ctx,camera,proj,state,siteId:activeSiteId});window.DocklineEquipment229?.drawMap?.({ctx,camera,proj,state});window.DocklineParts231?.drawMap?.({ctx,camera,proj,state});window.DocklineService230?.drawMap?.({ctx,camera,proj,state});window.DocklineHandover237?.drawMap?.({ctx,camera,proj,state});drawPickingHandoffs();drawAgents();dl310DrawRoute();qc260Draw({ctx,camera,proj});qc2610Draw({ctx,camera,proj});window.DocklineLiving217?.drawGroundHandoffs?.({ctx,camera,proj,state});window.DocklineCoop218?.drawGround?.({ctx,camera,proj,state});drawWarehouseHandoffs();drawIncidentOverlays();dl99DrawJourney();dl201DrawStationOverlay();drawDetailedWarehouseRoof();window.DocklineRecommendations202?.drawMapMarkers?.({ctx,camera,proj,siteId:activeSiteId});window.DocklineLayout203?.drawPreview?.({ctx,camera,proj,siteId:activeSiteId});window.DocklineBlueprint204?.drawPreview?.({ctx,camera,proj,siteId:activeSiteId});window.DocklineWizard207?.drawPreview?.({ctx,camera,proj,siteId:activeSiteId});window.DocklineVertical?.drawGround?.({ctx,camera,proj});window.DocklineGraphics?.paint({ctx,camera,state,proj,siteId:activeSiteId,clockHour:state.time/HOUR});
+ window.DocklineCampus?.labels(decor,dl200RoofMode);
 }
 function drawMinimap(){if(window.DocklineArchitecture?.drawMinimap({canvas:mini,ctx:mc,state}))return;let W=mini.width,H=mini.height,sz=Math.min((W-14)/state.w,(H-14)/state.h),ox=(W-state.w*sz)/2,oy=(H-state.h*sz)/2;mc.fillStyle='#0b1b28';mc.fillRect(0,0,W,H);for(let y=0;y<state.h;y++)for(let x=0;x<state.w;x++){let t=tile(x,y);mc.fillStyle=interiorSolid(x,y)?'#cad3c2':interiorRoomAt(x,y)?'#436c72':{rack:'#6a91b7',road:'#3f809b',conveyor:'#b788be',forkdrop:'#b4cb61',sort:'#55c8cf',pick:'#4bc6b7',pack:'#e3ad68',inbound:'#69c8ed',outbound:'#87d2a4',charge:'#e4bc7b',tally:'#b6e77e',inventory:'#92b9ff',floor:'#193342'}[t]||'#193342';mc.fillRect(ox+x*sz,oy+y*sz,Math.max(1,sz-.3),Math.max(1,sz-.3));}for(const a of state.agents){mc.fillStyle=a.kind==='lift'?'#ffad62':a.kind==='agv'?'#d5f47f':'#fff';mc.fillRect(ox+(a.x+.5)*sz-1.5,oy+(a.y+.5)*sz-1.5,3,3);}for(const i of qc260Inspectors()){if(!Number.isFinite(i.x)||!Number.isFinite(i.y))continue;mc.fillStyle='#f0c968';mc.fillRect(ox+(i.x+.5)*sz-2,oy+(i.y+.5)*sz-2,4,4);}}
 function mouseTile(e){let r=cv.getBoundingClientRect(),p=unproj(e.clientX-r.left,e.clientY-r.top),x=Math.floor(p[0]),y=Math.floor(p[1]);return inside(x,y)?[x,y]:null;}
@@ -8839,7 +8858,11 @@ function bind(){dl98Bind();dl99Bind();window.DocklineTouch?.attach(cv,{
  cv.addEventListener('lostpointercapture',()=>{dragging=false;panning=false;start=null;prevPaint='';});cv.addEventListener('wheel',e=>{dl98StopFollowing();dl99StopFollowing();window.DocklineGraphics?.manualCamera();e.preventDefault();let r=cv.getBoundingClientRect();zoom(e.deltaY<0?1.13:.88,e.clientX-r.left,e.clientY-r.top);},{passive:false});mini.addEventListener('click',e=>{let r=mini.getBoundingClientRect(),sz=Math.min((mini.width-14)/state.w,(mini.height-14)/state.h),ox=(mini.width-state.w*sz)/2,oy=(mini.height-state.h*sz)/2,x=((e.clientX-r.left)/r.width*mini.width-ox)/sz,y=((e.clientY-r.top)/r.height*mini.height-oy)/sz;center(cap(x,0,state.w),cap(y,0,state.h));});
 $('siteSelect').onchange=e=>switchSite(+e.target.value);$('fit').onclick=()=>{dl98StopFollowing();dl99StopFollowing();fitCamera();};$('plus').onclick=()=>zoom(1.22);$('minus').onclick=()=>zoom(.82);$('findAgv').onclick=()=>{const a=state.agents.find(a=>a.kind==='agv');if(a){center(a.x+.5,a.y+.5);camera.scale=Math.max(camera.scale,.9);}};$('findTruck').onclick=()=>{const v=state.vehicles.find(v=>v.phase==='parked')||state.vehicles.find(v=>v.phase==='arriving')||state.vehicles.find(v=>v.phase==='departing')||state.vehicles.find(v=>v.phase==='queued');if(!v){const supplier=(window.DocklineParts231?.db?.(state)?.orders||[]).find(o=>o.supplier&&o.bay&&['approaching-bay','unloading','putaway','needs-stockroom'].includes(o.state));if(supplier){camera.scale=Math.max(camera.scale,1.1);center(supplier.bay[0],supplier.bay[1]);return toast('Camera focused on supplier truck #'+supplier.id);}return toast('No truck currently in the yard. Accept an inbound offer.',true);}const [x,y]=v.dock.split(',').map(Number);camera.scale=Math.max(camera.scale,1.1);center(...vehiclePosition(v));toast('Camera focused on '+v.kind+' truck #'+v.id);};$('view').onclick=()=>{camera.mode=camera.mode==='iso'?'top':'iso';fitCamera();};$('expand').onclick=()=>facilityBuild('expand');$('run').onclick=startStop;$('speed').onclick=()=>{if(dl369FastForwardBusy||dl369ImportBusy)return;const speeds=[.5,1,2,4];state.speed=speeds[(speeds.indexOf(state.speed)+1)%speeds.length];save();render();};$('hour').onclick=()=>fastForward(HOUR-(state.time%HOUR)+.01);$('day').onclick=()=>fastForward(Math.max(.01,SHIFT-state.time+.01));
 $('autoAssign').onclick=autoAssign;$('tabInspect').onclick=()=>{changeTool('inspect');toast('Click any storage rack on the floor.');};$('dlRoofToggle')?.addEventListener('click',dl200RoofCycle);$('dlFlowToggle')?.addEventListener('click',dl201FlowToggle);document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>changeTab(b.dataset.tab));$('export').onclick=()=>{const blob=new Blob([JSON.stringify(exportCompany(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Dockline_Storage_Day_'+state.day+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);};$('import').onclick=()=>$('saveFile').click();$('saveFile').onchange=async(e)=>{const f=e.target.files[0];if(!f)return;if(dl369FastForwardBusy||dl369ImportBusy){e.target.value='';toast('Finish the current operation before importing.',true);return;}dl369ImportBusy=true;try{const s=JSON.parse(await f.text());if(!validate(s))throw Error('Invalid v5 save file');state=importCompany(s);window.DocklineArchitecture?.resetView();refreshTrucks();state.putawayMode=state.putawayMode||'balanced';state.assignmentCounter=Number.isInteger(state.assignmentCounter)?state.assignmentCounter:0;state.running=false;selected=null;selectedBoxId=null;fitCamera();window.DocklineWorld?.sync();save();render();window.DocklineTutorial?.resetForNewCompany?.();toast('Warehouse save imported; item quantities migrated if required');}catch(err){toast('Import failed: '+err.message,true);}finally{dl369ImportBusy=false;e.target.value='';}};$('reset').onclick=()=>{if(dl369FastForwardBusy||dl369ImportBusy)return;if(confirm('Start a NEW company? This overwrites your current browser save.')){fresh();window.DocklineArchitecture?.resetView();ensureStationControl(state);multiSiteStates=new Map([[1,state]]);activeSiteId=1;sharedRun=false;selected=null;selectedBoxId=null;window.DocklineWorld?.sync(true);window.DocklineContracts?.reset();fitCamera();save();render();window.DocklineTutorial?.resetForNewCompany?.();}};}
-function frame(now){let dt=Math.min((now-last)/1000,.08);last=now;if(sharedRun)advanceCompany(dt*state.speed);window.DocklineGraphics?.update({dt,now,camera,state,proj,siteId:activeSiteId,vehiclePosition});dl98CameraTick();dl99CameraTick();if(now-lastUI>500){window.DocklineFinance?.reconcile();renderFlowStats();$('clock').textContent=shiftClock();$('statDay').textContent=String(state.day).padStart(2,'0')+' · '+clockTime();$('statPayroll').textContent=MONEY(staffExpenseRate()+qc260HoursRate());$('run').textContent=state.running?'Ⅱ Pause warehouse':'▶ Start warehouse';$('speed').textContent=`Speed ${state.speed}×`;{const sum=storageSummary();$('statStored').textContent=sum.occupied;$('statItems').textContent=storedUnits();$('statSlots').textContent=sum.empty+' / '+sum.total;}$('statCash').textContent=MONEY(state.cash);{const c=stockColorCounts();const badge=$('liveColorCounts');if(badge)badge.textContent=` · ${c[4]} green · ${c[3]} blue · ${c[2]} yellow · ${c[1]} red · ${c.unknown} black`;}updateLiftBadge();if(!$('fleetPane').classList.contains('hidden')&&now-lastFleetUI>2500&&!$('fleetCards').matches(':hover')&&!$('fleetPane').contains(document.activeElement)){renderFleet();window.DocklineI18n?.translateNow($('fleetPane'));lastFleetUI=now;}if(!$('workersPane').classList.contains('hidden')&&now-lastTaskUI>1300){if(!$('workersPane').contains(document.activeElement))renderWorkers();else dl310Render();lastTaskUI=now;}if(!$('tasksPane').classList.contains('hidden')&&now-lastTaskUI>1000&&!$('tasksPane').contains(document.activeElement)){renderTasks();window.DocklineI18n?.translateNow($('tasksPane'));lastTaskUI=now;}if(!$('dispatchPane').classList.contains('hidden')&&now-lastFleetUI>1100&&!$('dispatchPane').contains(document.activeElement)){renderPickingStatus();window.DocklineI18n?.translateNow($('dispatchPane'));lastFleetUI=now;}if(!$('storagePane').classList.contains('hidden')&&now-lastStorageUI>1300&&!$('storagePane').contains(document.activeElement)){renderStorage();window.DocklineI18n?.translateNow($('storagePane'));if(selected&&tile(...selected)==='rack')renderSelection();lastStorageUI=now;}window.DocklineI18n?.syncLive();lastUI=now;}if(state.running&&now-lastTaskUI>1600&&!$('receivePane').classList.contains('hidden')&&!$('receivePane').contains(document.activeElement)){renderReceiving();window.DocklineI18n?.translateNow($('receivePane'));lastTaskUI=now;}if(state.running&&now-lastStorageUI>1900&&!$('dispatchPane').classList.contains('hidden')&&!$('dispatchPane').matches(':focus-within')){renderDispatch();window.DocklineI18n?.translateNow($('dispatchPane'));lastStorageUI=now;}if(state.running&&now-lastAutoSave>10000){save();lastAutoSave=now;}if(!document.hidden){draw();drawMinimap();}requestAnimationFrame(frame);}
+// Keep simulation ticks independent of canvas pacing. The atlas covers the whole floor.
+let lastWarehousePaint=-Infinity;
+function frame(now){let dt=Math.min((now-last)/1000,.08);last=now;if(sharedRun)advanceCompany(dt*state.speed);window.DocklineGraphics?.update({dt,now,camera,state,proj,siteId:activeSiteId,vehiclePosition});dl98CameraTick();dl99CameraTick();if(now-lastUI>500){window.DocklineFinance?.reconcile();renderFlowStats();$('clock').textContent=shiftClock();$('statDay').textContent=String(state.day).padStart(2,'0')+' · '+clockTime();$('statPayroll').textContent=MONEY(staffExpenseRate()+qc260HoursRate());$('run').textContent=state.running?'Ⅱ Pause warehouse':'▶ Start warehouse';$('speed').textContent=`Speed ${state.speed}×`;{const sum=storageSummary();$('statStored').textContent=sum.occupied;$('statItems').textContent=storedUnits();$('statSlots').textContent=sum.empty+' / '+sum.total;}$('statCash').textContent=MONEY(state.cash);{const c=stockColorCounts();const badge=$('liveColorCounts');if(badge)badge.textContent=` · ${c[4]} green · ${c[3]} blue · ${c[2]} yellow · ${c[1]} red · ${c.unknown} black`;}updateLiftBadge();if(!$('fleetPane').classList.contains('hidden')&&now-lastFleetUI>2500&&!$('fleetCards').matches(':hover')&&!$('fleetPane').contains(document.activeElement)){renderFleet();window.DocklineI18n?.translateNow($('fleetPane'));lastFleetUI=now;}if(!$('workersPane').classList.contains('hidden')&&now-lastTaskUI>1300){if(!$('workersPane').contains(document.activeElement))renderWorkers();else dl310Render();lastTaskUI=now;}if(!$('tasksPane').classList.contains('hidden')&&now-lastTaskUI>1000&&!$('tasksPane').contains(document.activeElement)){renderTasks();window.DocklineI18n?.translateNow($('tasksPane'));lastTaskUI=now;}if(!$('dispatchPane').classList.contains('hidden')&&now-lastFleetUI>1100&&!$('dispatchPane').contains(document.activeElement)){renderPickingStatus();window.DocklineI18n?.translateNow($('dispatchPane'));lastFleetUI=now;}if(!$('storagePane').classList.contains('hidden')&&now-lastStorageUI>1300&&!$('storagePane').contains(document.activeElement)){renderStorage();window.DocklineI18n?.translateNow($('storagePane'));if(selected&&tile(...selected)==='rack')renderSelection();lastStorageUI=now;}window.DocklineI18n?.syncLive();lastUI=now;}if(state.running&&now-lastTaskUI>1600&&!$('receivePane').classList.contains('hidden')&&!$('receivePane').contains(document.activeElement)){renderReceiving();window.DocklineI18n?.translateNow($('receivePane'));lastTaskUI=now;}if(state.running&&now-lastStorageUI>1900&&!$('dispatchPane').classList.contains('hidden')&&!$('dispatchPane').matches(':focus-within')){renderDispatch();window.DocklineI18n?.translateNow($('dispatchPane'));lastStorageUI=now;}if(state.running&&now-lastAutoSave>10000){save();lastAutoSave=now;}if(!document.hidden&&!document.body.classList.contains('ft-atlas')&&now-lastWarehousePaint>=(state.running?16:45)){
+ lastWarehousePaint=now;draw();drawMinimap();
+}requestAnimationFrame(frame);}
 function worldCreateOrder(destinationId,sku,qty,sourceSiteId=activeSiteId,crossFulfillment=false){
  // Accept a complete SKU manifest; source stock is reserved by takeOrder's existing physical allocator.
  const raw=Array.isArray(sku)?sku:[{sku,qty}],combined=new Map();
@@ -12320,7 +12343,7 @@ window.DocklineQuality263={snapshot:qc263Snapshot,measureSet:qc263MeasureSet,tap
 window.DocklineQuality259={hold:(boxId)=>state.boxes.find(b=>b.id===Number(boxId))?.qualityHold259||null,held:()=>state.boxes.filter(b=>b.qualityHold259).map(b=>({boxId:b.id,...b.qualityHold259})),version:'2.5.9'};
 window.DocklinePackingNative257={list:pack257List,active:pack257Active,claim:pack257Claim,action:pack257Action,release:pack257Release,mode:()=>!!state.packing257ManualMode,setMode:on=>{state.packing257ManualMode=!!on;save();return state.packing257ManualMode;},version:'2.5.7'};
 window.DocklineReceiving330={version:'3.3.9',snapshot:dl330Snapshot,assignCrew:dl330AssignCrew,assignShipment:dl330AssignShipment,applyCrew:dl330ApplyCrew};
-window.DocklineQA={startRelocation372:(id,k,l,c)=>startRelocation372(id,k,l,c),cancelRelocation373,validateSave:validate,advanceElapsed:(dt)=>{if(!dl369FastForwardBusy&&!dl369ImportBusy&&Number.isFinite(dt)&&dt>0&&dt<=1)advanceCompany(dt);},operationBusy:()=>dl369FastForwardBusy||dl369ImportBusy,cartonCount:dl330CartonCount,reconcileWorkerJobs:dl314ReconcileWorkerJobs,maintenanceWorkerPath:(from,to)=>path(from,to,'worker'),supplierRoute:(from,to,kind)=>path(from,to,kind),focusAt:(x,y,zoom)=>{if(zoom)camera.scale=Math.max(camera.scale,zoom);center(x,y);},fitMap:fitCamera,facilityBuild,facilityLimits,facilityLot,facilityState:ensureFacility,interiorState,interiorSolid,interiorAt,interiorRoomAt,interiorConnectivity,placeInteriorRoom,placeInteriorObject,moveWarehouseStation,replaceInteriorWall,moveInteriorEntity,removeInteriorEntity,rotateInteriorEntity,interiorBuildAt,renderInteriorEditor,lifeRoom,lifeEntry,lifePosition,lifeTarget,lifeFollow,lifeTick,lifeMetrics,visitLifeFacility,drawRoomFurniture,drawPatrols,settleAutomationPower,automationState,automationTech,automationPrice,automationHourlyCost,automationTick,installAutomation,automationStatus,setAutomationMode,toggleAutomation,renderAutomation,ensureWorkers,employeeDefaults,shiftActive,staffAvailable,staffEfficiency,staffExpenseRate,staffCounts,workforceTick,setStaffShift,setStaffFocus,setStaffAutoBreak,sendStaffBreak,trainStaff,renderWorkers,staffStatus,workplaceState,workplaceTick,workplaceSpend,employeeWage,siteWageBreakdown,rawShiftActive,overtimeActive,promoteEmployee,toggleOvertime,recruitWorker,buildWorkplace,recruitSupervisor,triggerSafetyIncident,createCrossWarehouseOrder,receiveCrossWarehouseShipment,notifyCrossPacking,completeCrossWarehouseOrder,exportCompany,refreshSiteUI:renderSiteSelector,currentSiteId,siteState,switchSite,registerNewSite,receiveRegionalShipment,createRegionalOrder,withSite,advanceCompany,cameraState:()=>({...camera}),handlingPose,handlingCartonColor,mapTool:()=>state.tool,state:()=>state,worldCreateOrder,worldStock:stockBySku,persist:save,ensureStationControl,stationCode,stationWorkers,stationJobs,hireStationOperator,releaseStationOperator,leastBusyStation,redistributeNewJobs,selectForkliftDrop,dropRoute,dropLoad,makeDockAction,dockActionDone,advanceConveyors,gameTimeAbsolute,gameClockAt,orderDeadlineDurations,applyOrderDeadlines,progressOrderStage,checkStageDeadlines,stageDeadlineText,storageReachability,storageFailureMessage,rackHandoff,canHelpDock,dockHasLocalWork,autoFlowStep,flowSnapshot,shelfBox,heldReturnBox,plannedBox,renderFlowStats,toggleAutoReceiving,trafficPassingBay,requestTrafficYield,trafficAlternative,advanceAgent,agvTile,robotOccupier,returnWithOriginalCarrier,releasePickingCarrier,awaitPickingHandoff,wallTile,vehiclePosition,migrateExteriorDocks,expand,requestExtraTruck,extraTruckWait,nextInboundSchedule,autoStartDockUnloading,stockColorCounts,availableTallyGroups,queueTally,queueCount,queueAllCounts,advanceAudit,renderAudit,auditRouteStatus,assignAuditQueues,finishAuditProcessing,buyForklift,buyPackingMachine,vehicleFor,advanceVehicles,scheduleOutboundTruck,dockActionDone,scaleOccupancy,scaleFree,scaleIncoming,clockTime,upgradeRobotSpeed,rdState,rdTier,startRobotResearch,buildResearchLab,progressRobotResearch,upgradeRobotTier,agvTileOccupied,renderTasks,simulate,storageSummary,stored,avail,finishLeg,conveyorPath,deliveryDockBusy,advanceConveyors,nearestScale,rebalanceDockStaff,dockStaff,setRobotTarget,chooseAgentForLeg,assignTasks,pickingStatus,refreshTrucks,dockOccupancy,dockFree,beltPath,stageBelt,requestPickingOffer,buildPickingOffer,offerLines,advanceStageConveyors,repackDelivery,acceptTruck,unload,weigh,weighOne,splitBox,autoAssign,assignBox,putawayEligible:(id,k,l,c)=>{const b=state.boxes.find(x=>x.id===id);return !!(b&&b.status==='sorted'&&putawayLegal(b,k,l,c));},upgradeRack,buyRobot,hire,generateOffers,takeOrder,pickAddressBox,runLiftTest,routeRepair,liftStatus,jobLegs,cacheOwner,firstFreeColumn,columnBoxes,dismiss,advanceSeconds:fastForward,metrics:()=>({jobs:state.jobs.length,high:liftStatus().highJobs.length,blocked:liftStatus().blocked.length}),step:(n=1)=>fastForward(n*SHIFT/8),finishDay:()=>fastForward(Math.max(.01,SHIFT-state.time+.01)),paint:(x,y,t)=>{state.tool=t;paint(x,y);},network:(k)=>!!accessPath(k,'agv',all('sort')[0]),activeBoxes:dl99ActiveBoxes,boxWorld:(id)=>dl99BoxWorld(dl99FindBox(+id)||dl99FindBox(Number(String(id).split(':')[1]))),selectJourneyBox:(id)=>{dl99Auto=false;dl99Target=String(id).startsWith('box:')?String(id):`box:${id}`;dl99Refresh(true);return dl99Target;},journeyState:()=>({target:dl99Target,following:dl99Following,auto:dl99Auto}),roofMode:()=>dl200RoofMode,setRoofMode:(m)=>{if(['auto','open','closed'].includes(m)){dl200RoofMode=m;dl200RoofSync();render();}},roofOpenFactor:dl200RoofOpenFactor,flowOverlay:()=>dl201FlowOn,toggleFlowOverlay:()=>{dl201FlowToggle();return dl201FlowOn;},stationFlow:()=>dl201StationInfo(),layoutAssess:dl203Assess,layoutSuggest:dl203Suggest,layoutPrice:(type)=>TILE[type]?.[1]||0,blueprintTypes:()=>Object.keys(DL204_TYPES),blueprintSuggest:dl204Suggest,blueprintAssess:dl204Assess,blueprintCommit:dl204Commit,blueprintDiagnostics:dl204Diagnostics,conveyorBypassAssess,conveyorBypassCommit};
+window.DocklineQA={bookFreight400,startRelocation372:(id,k,l,c)=>startRelocation372(id,k,l,c),cancelRelocation373,validateSave:validate,advanceElapsed:(dt)=>{if(!dl369FastForwardBusy&&!dl369ImportBusy&&Number.isFinite(dt)&&dt>0&&dt<=1)advanceCompany(dt);},operationBusy:()=>dl369FastForwardBusy||dl369ImportBusy,cartonCount:dl330CartonCount,reconcileWorkerJobs:dl314ReconcileWorkerJobs,maintenanceWorkerPath:(from,to)=>path(from,to,'worker'),supplierRoute:(from,to,kind)=>path(from,to,kind),focusAt:(x,y,zoom)=>{if(zoom)camera.scale=Math.max(camera.scale,zoom);center(x,y);},fitMap:fitCamera,facilityBuild,facilityLimits,facilityLot,facilityState:ensureFacility,interiorState,interiorSolid,interiorAt,interiorRoomAt,interiorConnectivity,placeInteriorRoom,placeInteriorObject,moveWarehouseStation,replaceInteriorWall,moveInteriorEntity,removeInteriorEntity,rotateInteriorEntity,interiorBuildAt,renderInteriorEditor,lifeRoom,lifeEntry,lifePosition,lifeTarget,lifeFollow,lifeTick,lifeMetrics,visitLifeFacility,drawRoomFurniture,drawPatrols,settleAutomationPower,automationState,automationTech,automationPrice,automationHourlyCost,automationTick,installAutomation,automationStatus,setAutomationMode,toggleAutomation,renderAutomation,ensureWorkers,employeeDefaults,shiftActive,staffAvailable,staffEfficiency,staffExpenseRate,staffCounts,workforceTick,setStaffShift,setStaffFocus,setStaffAutoBreak,sendStaffBreak,trainStaff,renderWorkers,staffStatus,workplaceState,workplaceTick,workplaceSpend,employeeWage,siteWageBreakdown,rawShiftActive,overtimeActive,promoteEmployee,toggleOvertime,recruitWorker,buildWorkplace,recruitSupervisor,triggerSafetyIncident,createCrossWarehouseOrder,receiveCrossWarehouseShipment,notifyCrossPacking,completeCrossWarehouseOrder,exportCompany,refreshSiteUI:renderSiteSelector,currentSiteId,siteState,switchSite,registerNewSite,receiveRegionalShipment,createRegionalOrder,withSite,advanceCompany,cameraState:()=>({...camera}),handlingPose,handlingCartonColor,mapTool:()=>state.tool,state:()=>state,worldCreateOrder,worldStock:stockBySku,persist:save,ensureStationControl,stationCode,stationWorkers,stationJobs,hireStationOperator,releaseStationOperator,leastBusyStation,redistributeNewJobs,selectForkliftDrop,dropRoute,dropLoad,makeDockAction,dockActionDone,advanceConveyors,gameTimeAbsolute,gameClockAt,orderDeadlineDurations,applyOrderDeadlines,progressOrderStage,checkStageDeadlines,stageDeadlineText,storageReachability,storageFailureMessage,rackHandoff,canHelpDock,dockHasLocalWork,autoFlowStep,flowSnapshot,shelfBox,heldReturnBox,plannedBox,renderFlowStats,toggleAutoReceiving,trafficPassingBay,requestTrafficYield,trafficAlternative,advanceAgent,agvTile,robotOccupier,returnWithOriginalCarrier,releasePickingCarrier,awaitPickingHandoff,wallTile,vehiclePosition,migrateExteriorDocks,expand,requestExtraTruck,extraTruckWait,nextInboundSchedule,autoStartDockUnloading,stockColorCounts,availableTallyGroups,queueTally,queueCount,queueAllCounts,advanceAudit,renderAudit,auditRouteStatus,assignAuditQueues,finishAuditProcessing,buyForklift,buyPackingMachine,vehicleFor,advanceVehicles,scheduleOutboundTruck,dockActionDone,scaleOccupancy,scaleFree,scaleIncoming,clockTime,upgradeRobotSpeed,rdState,rdTier,startRobotResearch,buildResearchLab,progressRobotResearch,upgradeRobotTier,agvTileOccupied,renderTasks,simulate,storageSummary,stored,avail,finishLeg,conveyorPath,deliveryDockBusy,advanceConveyors,nearestScale,rebalanceDockStaff,dockStaff,setRobotTarget,chooseAgentForLeg,assignTasks,pickingStatus,refreshTrucks,dockOccupancy,dockFree,beltPath,stageBelt,requestPickingOffer,buildPickingOffer,offerLines,advanceStageConveyors,repackDelivery,acceptTruck,unload,weigh,weighOne,splitBox,autoAssign,assignBox,putawayEligible:(id,k,l,c)=>{const b=state.boxes.find(x=>x.id===id);return !!(b&&b.status==='sorted'&&putawayLegal(b,k,l,c));},upgradeRack,buyRobot,hire,generateOffers,takeOrder,pickAddressBox,runLiftTest,routeRepair,liftStatus,jobLegs,cacheOwner,firstFreeColumn,columnBoxes,dismiss,advanceSeconds:fastForward,metrics:()=>({jobs:state.jobs.length,high:liftStatus().highJobs.length,blocked:liftStatus().blocked.length}),step:(n=1)=>fastForward(n*SHIFT/8),finishDay:()=>fastForward(Math.max(.01,SHIFT-state.time+.01)),paint:(x,y,t)=>{state.tool=t;paint(x,y);},network:(k)=>!!accessPath(k,'agv',all('sort')[0]),activeBoxes:dl99ActiveBoxes,boxWorld:(id)=>dl99BoxWorld(dl99FindBox(+id)||dl99FindBox(Number(String(id).split(':')[1]))),selectJourneyBox:(id)=>{dl99Auto=false;dl99Target=String(id).startsWith('box:')?String(id):`box:${id}`;dl99Refresh(true);return dl99Target;},journeyState:()=>({target:dl99Target,following:dl99Following,auto:dl99Auto}),roofMode:()=>dl200RoofMode,setRoofMode:(m)=>{if(['auto','open','closed'].includes(m)){dl200RoofMode=m;dl200RoofSync();render();}},roofOpenFactor:dl200RoofOpenFactor,flowOverlay:()=>dl201FlowOn,toggleFlowOverlay:()=>{dl201FlowToggle();return dl201FlowOn;},stationFlow:()=>dl201StationInfo(),layoutAssess:dl203Assess,layoutSuggest:dl203Suggest,layoutPrice:(type)=>TILE[type]?.[1]||0,blueprintTypes:()=>Object.keys(DL204_TYPES),blueprintSuggest:dl204Suggest,blueprintAssess:dl204Assess,blueprintCommit:dl204Commit,blueprintDiagnostics:dl204Diagnostics,conveyorBypassAssess,conveyorBypassCommit};
 function migrateColumns(s){
  // Preserve all old v5.3 inventory and assigned jobs. C01 is a temporary cache,
  // C02/C03/C04 provide 3/3/2 capacity per rack level.
@@ -31630,4 +31653,1037 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
-</script></body></html>
+</script>
+<style id="dockline-terminal-style">/* Dockline 4.0 • navigation and career sidebar. The simulation drawers retain their own styles. */
+body.dl348-game-first.ft-on{--dl348-top:68px;--nav:#111d2b;--panel:#142231;--line:#304152;--gold:#ffb640;--mint:#69dfb0;--muted:#a9bac9;--ft-width:clamp(300px,24vw,365px);background:var(--nav)}
+body.ft-on :is(#ftTop,#ftPanel,#ftSettings,#ftAtlas,#ftShow,#ftTools,#ftLens,#ftNotify,#dl348Toolbar){font-family:Inter,"Segoe UI",Arial,sans-serif;letter-spacing:normal;color:#f5f7fb;line-height:1.35;font-size:14px;font-variant-numeric:tabular-nums}
+.ft-icon{display:inline-block;width:19px;height:19px;vertical-align:middle;flex-shrink:0}
+body.ft-on :is(#ftTop,#ftPanel,#ftSettings,#ftAtlas,#ftTools,#ftLens,#dl348Toolbar) button,body.ft-on #ftShow{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:38px;min-width:38px;padding:8px 11px;background:#213244;border:1px solid #384b5c;border-radius:8px;
+  box-shadow:none;line-height:1.2;font-family:inherit;font-weight:650;font-size:13px;
+  color:#e4edf7;white-space:nowrap;cursor:pointer;transform:none;transition:background .16s,color .16s
+}
+body.ft-on button[data-ft]:hover,body.ft-on #dl348Toolbar button:hover{background:#33495e;color:white}
+body.ft-on button:focus-visible,body.ft-on select:focus-visible{outline:3px solid #ffd06a;outline-offset:-3px}
+body.ft-on .ft-icon{pointer-events:none}
+body.ft-on [data-ft]:disabled{opacity:.6;cursor:progress}
+body.ft-on :is(#ftPanel,#ftAtlas,.ft-row,#ftTools,#ftLens,#ftSettings,#ftShow)[hidden],body.ft-on #ftPanel [hidden]{display:none!important}
+body.dl348-game-first.ft-on>.header{background:#101b28!important;padding:0 20px!important;gap:10px!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none}
+body.dl348-game-first.ft-on>.header :is(.brand,.stats,.operating-status){display:none!important}
+body.dl348-game-first.ft-on>.header .header-right{display:flex!important;gap:0!important;min-width:0!important}
+body.ft-on #languageButton{background:#213244;border-radius:8px;color:#dce7f1;border:1px solid #384b5c;width:40px;height:40px}
+#ftTop{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.ft-brand{font-size:21px;font-weight:950;letter-spacing:-.7px;display:flex;align-items:center;gap:10px;margin-right:24px}
+.ft-brand svg{width:34px;height:36px}
+.ft-stat{display:flex;align-items:center;gap:11px;padding:0 19px;border-left:1px solid var(--line)}
+.ft-stat .ft-icon{width:22px;height:22px;color:var(--gold)}
+.ft-stat b{font-size:17px;font-weight:700;line-height:1.3}
+#ftTop small,#ftPanel small,#ftAtlas small{font-weight:750;font-size:10px;text-transform:uppercase;display:block;letter-spacing:1.4px;color:var(--muted)}
+#ftClock{margin-left:auto;border:0}
+#ftClock .ft-icon{color:#8da9c0}
+#ftTop button[data-ft]{height:40px}
+body.ft-on #ftTop .ft-play,body.ft-on #ftActions .ft-main{background:var(--gold);color:#18202a;border:0;font-weight:750}
+body.ft-on #ftTop .ft-play{min-width:96px;font-size:14px}
+body.ft-on #ftTop .ft-play:hover,body.ft-on #ftActions .ft-main:hover{background:#ffcb6b}
+#ftTop .ft-speed{font-size:15px!important;min-width:45px!important}
+body.dl348-game-first.ft-on .layout{grid-template-columns:minmax(0,1fr) var(--ft-width)!important;gap:0!important;padding:0!important}
+body.dl348-game-first.ft-on .layout>.mapcol{border:none!important;border-radius:0!important;box-shadow:none!important;gap:0!important;padding:0!important}
+body.dl348-game-first.ft-on .mapcol>:is(.maphead,.health-row),body.ft-on #dl348Toolbar :is(#dl348Warehouse,#dl348Run),body.ft-on #dl348Camera{display:none!important}
+body.dl348-game-first.ft-on #dl348Toolbar{height:56px;min-height:56px;padding:0 14px;gap:2px;background:#172534;box-shadow:0 2px 6px #05122033;border-color:var(--line);scrollbar-width:none;z-index:90}
+#dl348Toolbar::-webkit-scrollbar{display:none}
+body.ft-on #dl348Toolbar button{background:transparent;color:#bdcbda;padding:0 11px;gap:7px;line-height:1.25;height:100%;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:13px}
+body.ft-on #dl348Toolbar .ft-nav[aria-pressed=true]{color:var(--gold);border-bottom-color:var(--gold);background:#fbb03b0c}
+body.ft-on #dl348Toolbar .ft-nav:hover{background:#223447}
+body.ft-on #dl348Toolbar #dl348Guide{margin-left:auto}
+body.ft-on #dl348Toolbar #dl348Focus{font-size:0}
+body.ft-on #dl348Toolbar #dl348Focus::before{content:"⛶";font:22px/1 system-ui}
+body.ft-on .mapcol>.scene{border-radius:0!important;border:none!important;margin:0!important;isolation:isolate}
+body.ft-on #scene :is(#mapHelp,#dl349Hint,#minimap,#mobileMapControls,#cinTime,.cinematic-vignette){display:none!important}
+body.ft-on:not(.ft-layers) #scene :is(#dl205FloorNav,#dl206CrossSection,#dl353Toggle,#dl354Toggle){display:none!important}
+body.ft-on.ft-layers #dl205FloorNav{top:68px!important;max-width:calc(100% - 24px)!important;left:12px!important;overflow:auto}
+body.ft-on.ft-layers #dl206CrossSection{right:12px!important;bottom:64px!important}
+body.ft-on.ft-layers #dl354Toggle{bottom:59px!important}
+body.ft-on.ft-layers #dl353Toggle{bottom:14px!important}
+#ftTools,#ftLens,#ftZoom{position:absolute;display:flex;gap:6px;align-items:center;z-index:45}
+#ftTools{left:16px;top:16px}
+#ftLens{right:16px;bottom:16px}
+body.ft-on :is(#ftTools,#ftLens,#ftZoom) button,.ft-site,body.ft-on #ftShow{background:#101e2ef2;border:1px solid #d5f1ff33;box-shadow:0 2px 10px #0e1e2c36;padding:8px;height:40px;min-width:40px}
+.ft-site{padding:0 12px;border-radius:8px;display:flex;align-items:center;gap:8px;font-size:12px}
+.ft-site .ft-icon{color:var(--gold)}
+#ftLens button:nth-child(-n+2),#ftZoom button:nth-child(-n+2){font-size:21px!important}
+body.ft-on #ftLens button[aria-pressed=true]{color:var(--gold)}
+#ftPanel{display:flex;flex-direction:column;grid-column:2;grid-row:1;min-height:0;min-width:0;background:#111e2c;border-left:1px solid var(--line);box-shadow:-5px 0 15px #101f2a22;position:relative;z-index:100}
+.ft-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 16px 0 20px;flex-shrink:0;height:56px}
+.ft-heading strong{font-size:16px;display:flex;gap:10px;align-items:center}
+.ft-heading strong svg{color:var(--gold)}
+body.ft-on #ftPanel .ft-heading button,body.ft-on #ftCard button[data-ft=choose]{background:transparent;border:0;min-width:30px;color:var(--muted);padding:6px}
+#ftScroll{padding:18px 19px 24px;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#4a6074 transparent;overscroll-behavior:contain}
+#ftCard{border-radius:13px;background:#1c2c3d;overflow:hidden;border:1px solid #34495c}
+.ft-art{display:block;width:100%;height:auto}
+.ft-inner{padding:15px}
+.ft-between,.ft-destination,#ftRate,.ft-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#ftPanel #ftMode{color:var(--gold);letter-spacing:1.1px}
+#ftBadge{font-size:11px;color:#c5d3df}
+.ft-destination h2,#ftMapTitle h2{color:#fff;font:750 27px/1.2 "Segoe UI",Arial,sans-serif;margin:3px 0;letter-spacing:-.9px}
+#ftServices{display:flex;background:#111e2c;border-radius:8px;padding:3px;margin:10px 0 13px}
+body.ft-on #ftServices button{flex:1;border:0;min-height:32px;background:transparent;color:#a6b9cb;font-size:12px;padding:5px;border-radius:6px}
+body.ft-on #ftServices button[aria-pressed=true]{background:#344a5f;color:#fff;box-shadow:0 1px 5px #0002}
+#ftRate{flex-wrap:wrap;font-size:12px;justify-content:flex-start;color:#cfdae5}
+#ftRate .ft-icon{width:16px}
+#ftRate b{font-size:16px;color:var(--mint);margin-left:auto}
+#ftSteps{display:flex;justify-content:space-between;margin:23px -6px 21px;position:relative}
+#ftSteps:before{content:"";position:absolute;top:13px;height:2px;background:#36495a;left:10%;right:10%}
+#ftSteps div{text-align:center;width:20%;font-size:11px;color:#9eb0c1;z-index:1}
+#ftSteps i{display:flex;justify-content:center;align-items:center;margin:auto auto 6px;border-radius:50%;background:#213447;border:1px solid #405669;width:27px;height:27px;font:700 12px/1 Arial}
+#ftSteps .current{color:var(--gold);font-weight:700}
+#ftSteps .current i{color:#13202c;background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px #ffb6401f}
+#ftSteps .done{color:var(--mint)}
+#ftSteps .done i{background:#21453f;border-color:#40826e}
+#ftSteps .ft-icon{width:15px}
+#ftTask,#ftSettings h3{margin:0 0 7px;font:700 18px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.3px;color:#f2f6fa}
+#ftHint,#ftSettings p,#ftMapTitle p{margin:0 0 16px;font-size:13px;line-height:1.55;color:#b1c2d1;overflow-wrap:anywhere}
+body.ft-on #ftActions .ft-main{width:100%;font-size:14px;display:flex;justify-content:space-between;padding:12px 14px;min-height:46px}
+.ft-row{margin-top:8px;flex-wrap:wrap}
+.ft-row button{flex:1;font-size:12px!important}
+#ftCounts{display:flex;margin:20px 0 6px;align-items:center;text-align:center;border-top:1px solid var(--line);padding-top:18px;font-size:11px;color:var(--muted)}
+#ftCounts div{flex:1}
+#ftCounts div+div{border-left:1px solid var(--line)}
+#ftCounts .ft-icon{color:#91a7bc;width:17px}
+#ftCounts b{display:block;font-size:18px;color:#eff4f9;margin:3px 0 1px}
+body.ft-on #ftHistory button{color:#aabed2;background:transparent;border:0;font-size:12px;width:100%;margin-top:8px}
+body.ft-on #ftHistory button:hover{background:#243a4b}
+body.ft-on #ftShow{position:absolute;right:14px;top:70px;z-index:120;display:none}
+body.ft-on:is(.ft-mini,.dl348-focus-only) #ftPanel{display:none}
+body.ft-on:is(.ft-mini,.dl348-focus-only) .layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+body.ft-on.ft-mini #ftShow{display:flex}
+body.ft-on .mapcol{position:relative}
+body.ft-on #ftNotify{position:fixed;bottom:16px;left:16px;z-index:8090;max-width:min(360px,calc(100vw - 32px));border-radius:10px;background:#152838;color:#f9f8f3;padding:13px 15px;box-shadow:0 6px 25px #0b182c55;border-left:4px solid var(--gold);pointer-events:none}
+#ftSettings{border:1px solid #496174;padding:0;max-height:88dvh;overflow:auto;width:min(460px,94vw);background:#142332;border-radius:14px;margin:auto}
+#ftSettings::backdrop{background:#061424aa}
+#ftSettings main{padding:20px;display:block}
+#ftSettings h3{font-size:16px;margin-top:22px}
+#ftSettings h3:first-child{margin-top:0}
+#ftSettings select,#ftChoose select{background:#1c3043;color:white;border:1px solid #496174;border-radius:8px;padding:9px;width:100%;max-width:100%;min-height:40px;font-size:14px}
+#ftAtlas{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 48%,#173b52,#0d2133 83%);z-index:210;overflow:hidden}
+#ftOcean{display:block;position:absolute;top:10%;left:0;width:100%;height:78%;touch-action:none;cursor:grab}
+#ftOcean:active{cursor:grabbing}
+#ftOcean [data-route]{cursor:pointer}
+#ftMapTitle{position:absolute;top:22px;left:24px;pointer-events:none;z-index:2}
+#ftMapTitle small{color:var(--gold)}
+#ftMapTitle h2{margin:6px 0}
+#ftZoom{top:16px;right:16px}
+#ftChoose{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);border:1px solid #466372;background:#101e2df2;border-radius:12px;padding:10px;display:flex;align-items:center;gap:10px;max-width:95%;width:max-content}
+#ftChoose select{width:225px}
+#ftMapMode{font-size:12px;color:#c8d8e6;white-space:nowrap;margin:0 5px}
+.ft-dash{animation:ft-route 3s linear infinite}
+@keyframes ft-route{to{stroke-dashoffset:-100}}
+@media(prefers-reduced-motion:reduce){.ft-dash{animation:none}}
+@media(max-width:1300px){
+ body.ft-on #dl348Toolbar button{font-size:12px;padding:0 8px;gap:5px}
+ body.ft-on #dl348Toolbar .ft-icon{width:17px}
+ body.dl348-game-first.ft-on #dl348Toolbar{padding:0 6px}
+}
+@media(max-width:1160px){
+ body.ft-on #dl348Toolbar .ft-nav{flex-direction:column;font-size:11px;gap:3px;padding:3px 9px 0}
+ #ftMapMode{display:none}
+}
+@media(max-width:965px){
+ #ftRank{display:none}
+ .ft-brand{margin-right:5px}
+ body.ft-on #dl348Toolbar .ft-nav{font-size:10px;padding:3px 6px 0}
+ body.ft-on #dl348Toolbar #dl348Guide,body.ft-on #dl348Toolbar #dl348Focus{display:none!important}
+}
+@media(max-width:840px) and (orientation:portrait){
+ body.dl348-game-first.ft-on .layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) min(39dvh,315px)!important}
+ body.dl348-game-first.ft-on:is(.ft-mini,.dl348-focus-only) .layout{grid-template-rows:minmax(0,1fr)!important}
+ #ftPanel{grid-column:1;grid-row:2;border-top:1px solid var(--line);border-left:none}
+ #ftPanel .ft-heading{position:absolute;top:4px;right:6px;height:32px;border:0;padding:0;z-index:3}
+ #ftPanel .ft-heading strong,.ft-art,#ftCounts .ft-icon{display:none}
+ #ftPanel .ft-heading button{transform:rotate(90deg)!important}
+ #ftScroll{padding:12px 16px 20px}
+ #ftCard{position:relative;border:none;background:transparent;border-radius:0}
+ .ft-inner{padding:0}
+ .ft-between{justify-content:flex-start;gap:12px}
+ .ft-destination h2{font-size:21px}
+ .ft-destination{justify-content:flex-start;gap:2px}
+ #ftServices{position:absolute;right:0;top:20px;margin:0;background:#0b1724;width:44%}
+ #ftServices button{font-size:11px!important;min-height:29px!important}
+ #ftRate b{font-size:15px}
+ #ftSteps{margin:9px -5px 10px}
+ #ftSteps i{width:22px;height:22px;margin-bottom:3px;font-size:11px}
+ #ftSteps:before{top:10px}
+ #ftSteps div{font-size:10px}
+ #ftTask{font-size:15px;margin-bottom:4px}
+ #ftHint{font-size:12px;line-height:1.35;margin-bottom:10px}
+ #ftCounts{margin:12px 0;padding-top:10px}
+ body.ft-on #ftActions .ft-main{min-height:40px;padding:10px 14px}
+ #ftNotify{bottom:calc(min(39dvh,315px) + 10px)!important}
+}
+@media(max-width:760px){
+ body.dl348-game-first.ft-on{--dl348-top:55px}
+ body.dl348-game-first.ft-on>.header{padding:0 9px!important;gap:6px!important}
+ #ftTop{gap:5px}
+ .ft-stat{padding:0 6px;gap:0}
+ .ft-stat .ft-icon,#ftTop [data-ft=audio],body.dl348-game-first.ft-on>.header .header-right{display:none!important}
+ #ftTop small{font-size:8px;letter-spacing:.7px}
+ .ft-stat b{font-size:14px}
+ #ftTop .ft-brand{font-size:14px;margin-right:0;gap:4px}
+ .ft-brand svg{width:21px}
+ body.ft-on #ftTop button[data-ft]{height:35px;min-width:35px!important;padding:6px;min-height:35px}
+ #ftTop .ft-play span{display:none}
+ #ftClock{margin-left:auto}
+ body.dl348-game-first.ft-on #dl348Toolbar{min-height:51px;height:51px;gap:0;padding:0 4px}
+ body.ft-on #dl348Toolbar .ft-nav{flex:1 0 auto;min-width:45px;font-size:10px;padding:2px 6px 0}
+ #ftTools{top:9px;left:9px}
+ #ftLens{right:9px;bottom:9px}
+ .ft-site,body.ft-on :is(#ftTools,#ftLens,#ftZoom) button{min-width:35px;height:35px;min-height:35px;padding:6px}
+ #ftMapTitle{top:12px;left:12px}
+ #ftMapTitle small,#ftMapMode{display:none}
+ #ftMapTitle h2{font-size:17px;letter-spacing:0}
+ #ftMapTitle p{font-size:11px}
+ #ftChoose{bottom:8px;width:96%;padding:5px;gap:5px}
+ #ftChoose select{flex:1;min-width:0;font-size:12px}
+ #ftChoose button{font-size:11px!important;padding:6px!important}
+ #ftZoom{top:12px;right:8px}
+ #ftOcean{top:14%;height:70%}
+ body.ft-on.ft-layers #dl206CrossSection{bottom:100px!important}
+}
+@media(max-width:370px){
+ #ftTop .ft-brand{font-size:0}
+ .ft-brand svg{width:26px}
+ .ft-destination h2{font-size:17px}
+}
+@media(max-height:700px) and (orientation:landscape){
+ .ft-art{display:none}
+ #ftScroll{padding:12px}
+ #ftSteps{margin:13px 0}
+ #ftPanel .ft-heading{height:40px}
+ #ftMapMode{display:none}
+}
+
+#ftPanel .ft-locked #ftTask{margin-top:22px}
+#ftSettings #ftSite{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#ftSettings #ftSite select{flex:1 1 125px;min-width:110px!important;display:block!important;position:static!important;height:40px!important;opacity:1!important;clip-path:none!important;visibility:visible!important}
+@media(max-width:480px){
+  body.ft-on #dl348Toolbar .ft-nav{padding-left:4px;padding-right:4px;font-size:9.5px;min-width:40px}
+  body.ft-on #dl348Toolbar .ft-nav .ft-icon{height:18px}
+  .ft-site{font-size:11px}
+  body.ft-on #ftTools button,body.ft-on #ftLens button{border-radius:8px}
+}
+</style>
+
+<script id="dockline-campus">/* Dockline 4.0 • isometric surroundings. Coordinates use the native floor projection.
+   Scenery is cached at viewport resolution. It never substitutes for stock or agents. */
+(() => {
+  'use strict';
+  let key='',bitmap;
+  const enabled=()=>window.DocklineDecor?.enabled()!==false && window.DocklineVisuals?.enabled?.()!==false;
+  function paintDistrict(g,camera,s,p,night) {
+    const {w,h}=s, z=camera.scale;
+    let seed=984;
+    function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+    function face(points,fill){
+      g.beginPath();for(const [x,y] of points)g.lineTo(x,y);
+      g.closePath();g.fillStyle=fill;g.fill();
+    }
+    function plane(x,y,a,b,color,height=0){
+      face([p(x,y,height),p(x+a,y,height),p(x+a,y+b,height),p(x,y+b,height)],color);
+    }
+    function line(u,v,color,width=1){
+      g.strokeStyle=color;g.lineWidth=Math.max(.55,z*width);
+      g.beginPath();g.moveTo(...u);g.lineTo(...v);g.stroke();
+    }
+    function box(x,y,a,b,l,t,roof,front,side){
+      face([p(x,y+b,l),p(x+a,y+b,l),p(x+a,y+b,t),p(x,y+b,t)],front);
+      face([p(x+a,y,l),p(x+a,y+b,l),p(x+a,y+b,t),p(x+a,y,t)],side);
+      plane(x,y,a,b,roof,t);
+    }
+    function tree(x,y){
+      const size=18+random()*16;
+      const [cx,cy]=p(x,y);
+      g.fillStyle='#132b3880';g.beginPath();g.ellipse(cx+size*z*.4,cy,size*z*.75,size*z*.34,0,0,7);g.fill();
+      line(p(x,y),p(x,y,size*.9),'#53493e',4);
+      const dark=random()>.5;
+      for(let i=0;i<3;i++){
+        const [u,v]=p(x+(i===1?.26:0),y+(i===2?.18:0),size*(.6+i*.24)),r=z*size*(.63-i*.1);
+        const grad=g.createRadialGradient(u-r*.35,v-r*.5,.1,u,v,r);
+        grad.addColorStop(0,dark?'#80a562':'#8aae86');grad.addColorStop(.58,dark?'#446f55':'#487769');
+        grad.addColorStop(1,'#213f3b');g.fillStyle=grad;g.beginPath();g.arc(u,v,r,0,7);g.fill();
+      }
+    }
+    function lamp(x,y){
+      const a=p(x,y),b=p(x,y,48),c=p(x+.36,y,48);
+      line(a,b,'#233846',3);line(b,c,'#415a66',4);
+      line(p(x+.18,y,48),c,night?'#ffe9b2':'#cbd7d6',4);
+      if(!night)return;
+      const grad=g.createRadialGradient(...a,.1,...a,75*z);
+      grad.addColorStop(0,'#ffd68062');grad.addColorStop(1,'#ffb35100');
+      g.fillStyle=grad;g.fillRect(a[0]-75*z,a[1]-75*z,150*z,150*z);
+      const glow=g.createRadialGradient(...c,0,...c,14*z);
+      glow.addColorStop(0,'#fff5cd');glow.addColorStop(.2,'#ffde8c9c');glow.addColorStop(1,'#ffd35100');
+      g.fillStyle=glow;g.fillRect(c[0]-14*z,c[1]-14*z,28*z,28*z);
+    }
+    function container(x,y,level){
+      const colors=[['#ffa358','#d56835','#934326'],['#72b0bf','#41859c','#2e5e74'],
+        ['#e9d8a4','#c9aa66','#927b4f'],['#a2bfba','#618f89','#466d69'],['#cc7056','#a74e3f','#833835']];
+      const t=level*28,[top,front,side]=colors[Math.floor(random()*colors.length)];
+      if(!level)plane(x+.25,y+.11,2.95,1.05,'#152c3980');
+      box(x,y,2.9,1,t,t+27,top,front,side);
+      for(let k=.14;k<2.87;k+=.2){
+        line(p(x+k,y+1,t+2),p(x+k,y+1,t+25),'#1a283b55',2);
+        line(p(x+k,y,t+27),p(x+k,y+1,t+27),'#263a492c',1.8);
+      }
+      for(const k of [.1,.45,.55,.9])line(p(x+2.9,y+k,t+2),p(x+2.9,y+k,t+25),'#d0dbd9a8',1.6);
+      line(p(x+.1,y+1,t+21),p(x+.59,y+1,t+21),'#f8ebd3',4);
+    }
+    function building(x,y,a,b,t){
+      plane(x+.6,y+.23,a,b,'#10273788');
+      box(x,y,a,b,0,t,'#93a6a6','#718489','#455c69');
+      plane(x+.12,y+.12,a-.24,b-.24,'#748792',t+.5);
+      for(let k=.3;k<a-.2;k+=.22)line(p(x+k,y+.14,t+1),p(x+k,y+b-.16,t+1),'#bccbc94a',1.25);
+      for(let k=.2;k<a-.8;k+=1){
+        const glass=night&&random()>.46?'#ffda88':'#234358';
+        line(p(x+k,y+b,t-14),p(x+k+.84,y+b,t-14),glass,10);
+        line(p(x+k,y+b,t-19),p(x+k+.84,y+b,t-19),'#b2c2bf',1.8);
+        if(k%3<1)box(x+k,y+b,.9,.09,0,22,'#acb8b7','#344c59','#23303c');
+      }
+      for(let k=1;k<a-1;k+=2){
+        box(x+k,y+.7,.96,.8,t+1,t+10,'#c2cac7','#839499','#5c757f');
+        plane(x+k+.12,y+.82,.72,.56,'#405560',t+10.1);
+        for(let i=.17;i<.88;i+=.12)line(p(x+k+i,y+.82,t+11),p(x+k+i,y+1.38,t+11),'#a6b0b3',1.5);
+      }
+    }
+    function road(x,y,length,vertical){
+      function stripe(dx,dy,a,b,c){if(vertical)plane(x+dy,y+dx,b,a,c);else plane(x+dx,y+dy,a,b,c)}
+      stripe(0,0,length,4.7,'#73868a');stripe(0,.27,length,4.16,'#384a55');
+      for(const edge of [.46,4.2])stripe(0,edge,length,.05,'#c6c6b3');
+      for(let k=0;k<length;k+=1.9)stripe(k,2.3,.99,.065,'#f1d181');
+      for(let k=0;k<length;k+=9)stripe(k+1,1.44,2,.055,'#0e203425');
+    }
+    function car(x,y,c){
+      plane(x+.12,y+.08,1.36,.74,'#14283a98');
+      box(x,y,1.3,.67,1,9,c,c,'#344654');
+      box(x+.23,y+.04,.78,.59,9,16,c,'#263947','#364f60');
+      line(p(x+1.3,y+.08,6),p(x+1.3,y+.2,6),'#fff4ca',3);
+      line(p(x+1.3,y+.49,6),p(x+1.3,y+.61,6),'#fff4ca',3);
+    }
+    g.fillStyle='#506d6e';g.fillRect(0,0,camera.W,camera.H);
+    plane(-60,-60,140,140,'#4e7265');
+    for(let i=0;i<1700;i++)plane(random()*100-32,random()*100-32,.15+random(),.21,'#b1ce8a15');
+    plane(-34,-29,w+68,h+58,'#506571');
+    plane(-10.6,-10.6,w+21.2,h+21.2,'#72878a');
+    plane(-5,-5,w+10,h+10,'#465b68');
+    // Four service roads with bridges over the channel.
+    for(const y of [-10.2,h+5.5])road(-40,y,w+80,false);
+    for(const x of [-10.2,w+5.5])road(x,-40,h+80,true);
+    for(const x of [-10.2,w+5.5])for(const y of [-10.2,h+5.5]){
+      plane(x+.25,y+.25,4.2,4.2,'#384a55');
+      for(let k=.62;k<4.2;k+=.44)for(const d of [-.7,4.7]){
+        plane(x+k,y+d,.2,.65,'#d4d7cc');plane(x+d,y+k,.65,.2,'#d4d7cc');
+      }
+    }
+    for(let i=0;i<6;i++)building(-13+i*10,-19,8.85,7.3,42+random()*40);
+    for(let i=0;i<3;i++)building(w+12,-6+i*10,8,7.8,58);
+    for(let i=0;i<5;i++)building(-8+i*10,h+13,8,6,36);
+    // Quay, moorings, ripples and stacked freight containers.
+    plane(-54,-40,35,h+84,'#1c5066');
+    for(let k=0;k<950;k++)plane(-19-random()*18,-22+random()*(h+40),.05,.3+random()*.9,k%2?'#66bdc135':'#10293848');
+    plane(-19,-40,.32,h+80,'#8a9491');
+    for(let y=-20;y<h+20;y+=2)box(-19.1,y,.26,.4,0,4,'#e1bc62','#456172','#263847');
+    for(let j=0;j<20;j++)for(let i=0;i<2;i++){
+      const x=-18.3+i*3.48,y=-10+j*1.72;
+      if(j%5===0)continue;
+      container(x,y,0);if(random()>.56)container(x,y,1);
+    }
+    for(let j=0;j<3;j++)for(let i=0;i<7;i++){
+      if(i===2||i===5)continue;
+      const x=.4+i*3.5,y=h+11+j*1.45;
+      container(x,y,0);if(random()>.55)container(x,y,1);
+    }
+    for(const x of [-5,w]){
+      for(const y of [-5,h]){
+        plane(x+.2,y+.2,4.6,4.6,'#5d757b');
+        for(let k=0;k<4;k++){
+          plane(x+.29,y+.41+k*1.12,1.9,.045,'#c3c4ad');
+          if(random()>.28)car(x+.6,y+.65+k*1.12,['#e7e1d8','#df8643','#648ca3','#b7c8ce'][k]);
+        }
+        plane(x+2.5,y+.2,2.25,4.55,'#466955');
+        for(let k=0;k<3;k++)tree(x+3.46,y+.89+k*1.4);
+      }
+    }
+    for(const y of [-10.83,h+10.78])for(let x=-9;x<w+10;x+=1.7)tree(x,y);
+    for(const x of [-10.84,w+10.8])for(let y=-8;y<h+9;y+=1.65)tree(x,y);
+    for(const y of [-5.25,h+5.25])for(let x=0;x<w;x+=5.5)lamp(x,y);
+    for(const x of [-5.25,w+5.25])for(let y=1;y<h;y+=5.5)lamp(x,y);
+  }
+  function backdrop({ctx,camera:c,state:s,proj:p}) {
+    if(!enabled()||c.mode!=='iso')return;
+    const night=s.time/300<6||s.time/300>=20;
+    const k=[c.W,c.H,c.dpr,c.scale,c.ox,c.oy,s.w,s.h,night].join('/');
+    if(k!==key){
+      bitmap??=document.createElement('canvas');
+      const d=Math.min(c.dpr,1.5,2200/c.W,1650/c.H);
+      const w=Math.ceil(c.W*d),h=Math.ceil(c.H*d);
+      if(bitmap.width!==w||bitmap.height!==h){bitmap.width=w;bitmap.height=h}
+      const g=bitmap.getContext('2d',{alpha:false});
+      g.setTransform(d,0,0,d,0,0);paintDistrict(g,c,s,p,night);key=k;
+    }
+    ctx.drawImage(bitmap,0,0,c.W,c.H);
+    // Passing road traffic is scenery, independent of the dock job queue.
+    const time=window.DocklineGraphics?.effectsOn()?s.time:0;
+    for(const [y,sign] of [[-8.95,1],[s.h+8.9,-1]]){
+      for(let i=0;i<4;i++){
+        const x=sign*((time*1.4+i*18)%72-36)+s.w/2;
+        const [u,v]=p(x,y);if(u<-80||v<-50||u>c.W+80||v>c.H+50)continue;
+        ctx.save();ctx.translate(u,v);ctx.transform(32*c.scale,16*c.scale,-32*c.scale,16*c.scale,0,0);
+        ctx.fillStyle='#152834';ctx.fillRect(-.72,-.34,1.5,.76);
+        ctx.fillStyle=i%2?'#e98e47':'#e7dfc9';ctx.fillRect(-.88,-.5,1.5,.74);
+        ctx.fillStyle='#364b53';ctx.fillRect(-.6,-.46,.92,.66);
+        ctx.fillStyle=i%2?'#ffb25c':'#fffbe8';ctx.fillRect(-.54,-.54,.56,.63);
+        ctx.fillStyle='#fff9ab';ctx.fillRect(sign*.74-.14,-.38,.1,.18);
+        ctx.restore();
+      }
+    }
+  }
+  function surface({ctx:g,camera:c,state:s,proj:p},selection) {
+    if(!enabled()||c.mode!=='iso')return;
+    const {w,h}=s,k=c.scale;
+    g.save();
+    // Work in tile units on the real floor. No fake racks, walls or collision objects.
+    g.transform(32*k,16*k,-32*k,16*k,c.ox,c.oy);
+    const rect=(x,y,a,b,color)=>{g.fillStyle=color;g.fillRect(x,y,a,b)};
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const t=s.grid[y][x];
+      if(t==='road'){
+        if(s.grid[y-1]?.[x]!=='road')rect(x,y+.04,1,.05,'#ffdc7f');
+        if(s.grid[y+1]?.[x]!=='road')rect(x,y+.91,1,.05,'#ffdc7f');
+        if(s.grid[y][x-1]!=='road')rect(x+.04,y,.05,1,'#ffdc7f');
+        if(s.grid[y][x+1]!=='road')rect(x+.91,y,.05,1,'#ffdc7f');
+      }else if(t==='floor'&&s.tool==='inspect'&&!(selection?.[0]===x&&selection?.[1]===y)){
+        rect(x,y,1,1,['#e1e3d2c2','#e1e3d7c2','#d5d9cfc2'][(x*73+y*43+x*y)%3]);
+        if(x%3===0)rect(x,y,.026,1,'#61747c66');
+        if(y%3===0)rect(x,y,1,.026,'#61747c66');
+        if(y===1||y===h-2)rect(x,y+.47,.75,.054,'#fff9ce');
+        if(x===1||x===w-2)rect(x+.47,y,.054,.75,'#fff9ce');
+      }else if(t==='rack')rect(x+.28,y+.06,1.4,.94,'#26354238');
+    }
+    if(s.tool==='inspect'){
+      for(const y of [2.4,h-3.7]){
+        for(let x=2;x<w-4;x+=3){
+          if(![0,1,2].every(dx=>[0,1,2].every(dy=>s.grid[Math.floor(y)+dy]?.[x+dx]==='floor')))continue;
+          g.strokeStyle='#fcf1c7bb';g.lineWidth=.055;g.strokeRect(x+.03,y,2.87,1.4);
+          g.fillStyle='#758789';g.font='bold .43px monospace';g.textAlign='center';
+          g.fillText((y<3?'A':'B')+String(Math.floor(x/3)+1).padStart(2,'0'),x+1.47,y+.75);
+        }
+      }
+    }
+    g.restore();
+    // Numbered actual dock thresholds and equipment cast a short floor shadow.
+    for(const [x,y] of Object.keys(s.racks).map(a=>a.split(',').map(Number))){
+      const [u,v]=p(x+.9,y+.5);
+      g.fillStyle='#0c243320';g.beginPath();g.ellipse(u,v,33*k,13*k,.12,0,7);g.fill();
+    }
+  }
+  function labels({ctx:g,camera:c,state:s,proj:p},roof) {
+    if(!enabled()||c.mode!=='iso'||roof==='closed'||c.scale>=1.12||s.tool!=='inspect')return;
+    const names={inbound:'Receiving',sort:'Weigh',rack:'Storage',pick:'Pick',pack:'Pack',outbound:'Shipping'};
+    const bounds=[];
+    g.save();g.font='bold 11px system-ui';g.textAlign='center';g.textBaseline='middle';
+    for(const type of ['inbound','outbound','rack','sort','pick','pack']){
+      const y=s.grid.findIndex(row=>row.includes(type));if(y<0)continue;
+      const x=s.grid[y].indexOf(type);
+      const [u,v]=p(x+.5,y+.5,type==='rack'?52:20);
+      const text=names[type],width=g.measureText(text).width+18;
+      if(u<width/2||u>c.W-width/2||v<60||v>c.H-8)continue;
+      const cy=v-(type==='rack'?25:35);
+      if(bounds.some(([x,y,a])=>Math.abs(u-x)<(width+a)/2+4&&Math.abs(cy-y)<25))continue;
+      bounds.push([u,cy,width]);
+      g.strokeStyle='#142a36c7';g.lineWidth=1.5;g.beginPath();g.moveTo(u,v);g.lineTo(u,cy);g.stroke();
+      g.fillStyle=type==='inbound'?'#ffb747':type==='outbound'?'#68e0b0':'#172a38ed';
+      g.beginPath();g.roundRect(u-width/2,cy-10,width,20,5);g.fill();
+      g.fillStyle=['inbound','outbound'].includes(type)?'#102235':'#f6f7ef';g.fillText(text,u,cy+.5);
+    }
+    g.restore();
+  }
+  window.DocklineCampus={backdrop,surface,labels,enabled};
+})();
+</script>
+
+<script id="dockline-geography">// Public domain land polygons, Natural Earth 1:110m. Equirectangular, 10 units per degree.
+// https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/
+window.DocklineCoast = "M1204,1700 1201,1705 1198,1710 1177,1709 1155,1709 1143,1706 1143,1705 1137,1703 1160,1703 1181,1704 1189,1700 1194,1696 1204,1700ZM208,1695 189,1696 176,1693 170,1689 169,1689 163,1686 163,1686 169,1682 188,1684 198,1687 205,1690 208,1695ZM1348,1680 1361,1685 1365,1691 1366,1695 1367,1700 1351,1703 1335,1706 1316,1708 1295,1710 1271,1710 1258,1706 1260,1702 1281,1699 1290,1696 1296,1692 1301,1688 1307,1685 1313,1680 1313,1680 1318,1680 1333,1678 1348,1680ZM588,1635 601,1637 613,1635 607,1638 598,1641 584,1640 574,1637 574,1637 576,1633 588,1635ZM544,1635 560,1639 554,1638 541,1637 527,1635 527,1635 534,1632 544,1635ZM810,1619 821,1621 832,1620 838,1625 830,1624 818,1625 806,1624 792,1625 782,1623 777,1619 777,1619 783,1617 796,1619 810,1619ZM1115,1610 1117,1614 1115,1618 1112,1622 1100,1623 1089,1625 1076,1625 1081,1621 1069,1622 1058,1624 1050,1621 1050,1617 1061,1613 1061,1613 1068,1612 1079,1612 1082,1607 1083,1603 1083,1595 1088,1590 1097,1589 1103,1593 1105,1596 1109,1601 1113,1605 1115,1610ZM1214,1542 1210,1544 1202,1542 1194,1543 1187,1545 1180,1548 1175,1551 1174,1555 1174,1559 1179,1562 1172,1564 1163,1565 1157,1568 1151,1572 1145,1576 1143,1580 1147,1584 1152,1587 1160,1589 1168,1592 1172,1596 1174,1600 1177,1604 1182,1607 1185,1611 1186,1620 1189,1624 1190,1628 1193,1632 1192,1637 1186,1641 1180,1644 1167,1646 1163,1649 1156,1653 1141,1656 1128,1658 1116,1660 1102,1662 1094,1666 1078,1667 1060,1666 1044,1667 1028,1667 1031,1671 1046,1673 1057,1676 1063,1679 1052,1682 1035,1681 1021,1684 1020,1688 1020,1692 1032,1695 1034,1699 1046,1703 1068,1704 1086,1707 1100,1710 1118,1713 1143,1715 1167,1717 1184,1720 1203,1724 1213,1728 1218,1732 1230,1729 1246,1726 1264,1723 1285,1720 1302,1717 1327,1717 1352,1718 1372,1721 1378,1717 1392,1714 1418,1713 1437,1711 1456,1709 1477,1708 1499,1706 1515,1703 1507,1700 1503,1696 1503,1693 1484,1693 1463,1695 1444,1695 1441,1691 1442,1683 1447,1681 1461,1679 1478,1677 1490,1674 1502,1671 1511,1667 1525,1665 1538,1664 1545,1663 1561,1662 1575,1661 1588,1659 1600,1657 1611,1654 1625,1651 1634,1648 1643,1645 1646,1641 1635,1639 1639,1635 1646,1631 1656,1630 1667,1627 1677,1624 1685,1620 1690,1615 1697,1613 1709,1613 1714,1617 1726,1617 1726,1613 1731,1609 1742,1610 1745,1614 1757,1615 1770,1613 1782,1612 1793,1612 1798,1616 1809,1613 1819,1611 1830,1610 1841,1609 1852,1606 1863,1605 1871,1602 1877,1599 1885,1601 1895,1600 1902,1605 1908,1608 1920,1606 1924,1602 1934,1600 1947,1600 1951,1604 1959,1600 1970,1599 1982,1599 1993,1599 2004,1600 2015,1601 2019,1604 2026,1607 2037,1605 2048,1605 2060,1605 2071,1605 2081,1603 2092,1602 2100,1599 2110,1598 2120,1597 2128,1594 2133,1588 2139,1585 2149,1587 2153,1590 2162,1592 2172,1592 2179,1595 2186,1598 2197,1595 2200,1591 2209,1589 2220,1586 2229,1585 2241,1583 2249,1581 2257,1578 2265,1576 2274,1577 2283,1574 2290,1571 2299,1571 2308,1569 2309,1565 2318,1562 2326,1561 2336,1559 2345,1558 2354,1559 2364,1560 2372,1562 2373,1567 2381,1570 2387,1573 2399,1574 2406,1577 2414,1580 2424,1580 2432,1578 2441,1574 2450,1576 2460,1577 2469,1579 2479,1579 2489,1579 2497,1590 2497,1592 2496,1597 2486,1599 2478,1603 2479,1607 2491,1607 2489,1611 2484,1614 2479,1619 2487,1622 2499,1623 2510,1621 2516,1617 2519,1613 2525,1610 2531,1607 2533,1604 2539,1599 2545,1598 2556,1597 2566,1596 2576,1595 2581,1591 2584,1587 2591,1583 2601,1581 2609,1579 2615,1575 2621,1574 2628,1572 2638,1573 2647,1572 2657,1571 2668,1572 2675,1569 2680,1562 2684,1565 2688,1570 2697,1572 2706,1572 2716,1571 2726,1572 2735,1572 2742,1571 2750,1572 2758,1574 2767,1572 2778,1572 2787,1571 2797,1572 2804,1569 2809,1566 2816,1563 2828,1556 2835,1557 2842,1560 2849,1563 2862,1569 2872,1570 2881,1570 2892,1568 2902,1567 2911,1564 2917,1561 2929,1561 2936,1559 2944,1561 2949,1564 2956,1567 2967,1567 2974,1569 2986,1572 2998,1573 3009,1572 3017,1569 3023,1566 3032,1565 3041,1566 3052,1567 3061,1566 3070,1566 3079,1567 3088,1568 3097,1566 3108,1564 3118,1564 3129,1564 3139,1563 3148,1562 3150,1557 3151,1553 3157,1556 3159,1560 3162,1564 3166,1568 3175,1570 3186,1569 3199,1569 3208,1568 3221,1568 3231,1568 3244,1568 3255,1569 3262,1572 3260,1576 3266,1579 3277,1581 3288,1584 3301,1586 3315,1587 3325,1589 3336,1589 3343,1586 3352,1588 3359,1591 3368,1594 3380,1595 3392,1596 3397,1600 3408,1602 3416,1606 3427,1607 3438,1607 3449,1608 3461,1608 3473,1608 3484,1610 3495,1612 3505,1614 3512,1617 3511,1621 3506,1624 3501,1629 3498,1632 3493,1637 3480,1638 3474,1642 3461,1644 3456,1648 3450,1651 3442,1655 3438,1659 3436,1662 3435,1667 3435,1671 3441,1675 3443,1678 3447,1682 3466,1683 3470,1688 3452,1689 3437,1691 3418,1692 3409,1697 3407,1702 3403,1706 3398,1709 3411,1713 3416,1717 3425,1721 3437,1724 3451,1727 3466,1730 3489,1733 3494,1738 3523,1740 3525,1741 3532,1744 3560,1742 3583,1745 3600,1747 3600,1800 0,1800 0,1747 1,1747 9,1741 27,1745 29,1744 31,1743 35,1742 38,1741 39,1741 41,1741 42,1741 56,1745 69,1741 71,1741 100,1739 110,1741 115,1742 130,1746 158,1748 181,1751 219,1754 248,1751 291,1753 315,1756 341,1753 369,1750 371,1746 332,1745 299,1743 291,1739 264,1737 266,1732 270,1728 273,1725 271,1720 255,1718 247,1714 232,1711 256,1712 279,1710 294,1713 311,1710 328,1707 336,1703 332,1699 319,1697 305,1694 284,1693 266,1692 247,1691 240,1687 227,1684 219,1680 216,1669 221,1670 230,1673 247,1672 263,1671 271,1675 287,1674 300,1672 313,1669 324,1666 339,1665 339,1661 335,1657 338,1654 351,1652 357,1655 372,1653 384,1651 398,1651 411,1650 425,1647 436,1645 448,1643 456,1644 463,1644 477,1643 491,1645 504,1645 518,1643 531,1644 546,1645 560,1645 574,1645 589,1645 603,1645 613,1642 625,1640 638,1642 650,1641 661,1637 667,1640 671,1644 677,1647 687,1644 699,1648 713,1649 724,1652 739,1651 751,1649 766,1650 780,1651 794,1653 799,1649 792,1645 787,1642 775,1641 769,1637 767,1634 763,1626 771,1628 784,1628 797,1628 809,1629 819,1632 823,1636 837,1636 850,1635 863,1633 876,1632 886,1634 899,1633 908,1626 916,1630 927,1632 940,1631 948,1635 961,1635 973,1636 985,1639 993,1635 997,1631 1007,1635 1021,1634 1031,1636 1038,1640 1051,1639 1061,1637 1072,1634 1084,1633 1098,1631 1111,1630 1120,1628 1126,1625 1129,1620 1127,1616 1124,1612 1121,1609 1118,1605 1115,1601 1115,1597 1116,1593 1120,1590 1124,1585 1126,1581 1124,1577 1123,1573 1127,1569 1133,1566 1139,1562 1146,1559 1154,1556 1158,1552 1164,1549 1170,1546 1180,1546 1186,1543 1193,1541 1201,1540 1208,1537 1214,1534 1222,1533 1228,1535 1224,1539 1214,1542ZM1122,1438 1136,1444 1150,1447 1145,1452 1136,1452 1130,1449 1127,1453 1119,1456 1108,1455 1100,1452 1090,1451 1077,1445 1067,1440 1053,1428 1062,1430 1076,1437 1089,1441 1094,1436 1097,1429 1107,1425 1114,1426 1114,1426 1118,1431 1122,1438ZM1214,1411 1222,1416 1220,1419 1206,1422 1202,1418 1193,1423 1188,1418 1200,1412 1208,1415 1214,1411ZM2503,1397 2487,1398 2487,1392 2489,1388 2489,1386 2496,1389 2505,1391 2506,1393 2503,1397ZM3254,1308 3264,1311 3269,1310 3277,1308 3283,1309 3284,1321 3280,1324 3279,1332 3276,1329 3269,1336 3267,1336 3260,1335 3254,1327 3253,1320 3247,1312 3247,1307 3254,1308ZM3530,1309 3532,1313 3540,1309 3542,1313 3542,1318 3539,1322 3532,1330 3527,1334 3531,1339 3523,1339 3515,1342 3512,1349 3506,1359 3498,1364 3493,1366 3484,1366 3478,1363 3467,1362 3465,1359 3470,1351 3483,1341 3489,1339 3497,1336 3505,1330 3511,1325 3516,1318 3519,1315 3521,1310 3528,1305 3530,1309ZM3546,1262 3553,1272 3554,1265 3558,1268 3560,1276 3568,1279 3574,1280 3580,1276 3585,1277 3583,1286 3580,1292 3572,1291 3569,1294 3570,1299 3569,1301 3565,1306 3560,1313 3552,1317 3551,1314 3547,1313 3552,1305 3549,1299 3538,1295 3539,1291 3546,1288 3547,1280 3547,1274 3543,1267 3543,1265 3538,1261 3531,1252 3526,1245 3530,1245 3536,1250 3543,1253 3546,1262ZM3471,1122 3467,1124 3462,1121 3455,1117 3448,1111 3442,1104 3440,1101 3445,1101 3450,1105 3455,1108 3458,1111 3466,1117 3471,1122ZM3584,1073 3587,1076 3586,1082 3579,1083 3574,1082 3573,1077 3577,1074 3581,1075 3584,1073ZM3594,1068 3587,1070 3586,1066 3591,1064 3594,1064 3600,1061 3600,1066 3594,1068ZM1,1065 0,1066 0,1061 2,1060 1,1065ZM3478,1065 3475,1066 3472,1062 3472,1059 3478,1065ZM3471,1049 3473,1057 3470,1056 3468,1057 3466,1054 3466,1046 3471,1049ZM2301,1036 2302,1048 2305,1052 2304,1057 2302,1060 2299,1054 2297,1057 2299,1065 2298,1069 2295,1071 2294,1080 2290,1091 2285,1105 2279,1124 2275,1138 2271,1149 2263,1152 2254,1156 2248,1153 2240,1150 2238,1145 2237,1136 2233,1128 2233,1121 2234,1113 2239,1112 2239,1108 2244,1101 2245,1094 2242,1090 2240,1083 2240,1074 2243,1069 2244,1062 2249,1062 2255,1060 2259,1058 2263,1058 2269,1052 2277,1046 2280,1041 2279,1037 2283,1038 2288,1031 2289,1025 2292,1020 2295,1025 2298,1029 2301,1036ZM3236,1038 3239,1045 3246,1042 3249,1046 3254,1050 3253,1054 3255,1063 3256,1068 3259,1069 3262,1078 3261,1083 3264,1090 3275,1095 3282,1100 3288,1104 3287,1106 3293,1113 3297,1123 3301,1121 3305,1126 3307,1124 3309,1135 3316,1141 3321,1145 3329,1153 3331,1161 3332,1166 3331,1173 3336,1181 3335,1190 3333,1195 3331,1204 3331,1209 3329,1216 3325,1226 3317,1230 3313,1238 3310,1243 3307,1252 3303,1257 3301,1264 3299,1271 3300,1274 3294,1278 3283,1278 3274,1282 3269,1286 3263,1290 3255,1286 3249,1284 3250,1279 3245,1281 3236,1288 3227,1285 3222,1284 3216,1283 3206,1280 3200,1274 3198,1266 3196,1261 3191,1257 3181,1256 3184,1251 3182,1244 3177,1251 3168,1253 3174,1247 3175,1241 3179,1236 3178,1229 3170,1238 3164,1241 3160,1249 3152,1245 3152,1239 3146,1232 3141,1228 3143,1226 3130,1220 3123,1220 3113,1215 3095,1216 3082,1219 3071,1223 3061,1222 3051,1227 3042,1230 3040,1235 3037,1239 3028,1239 3022,1240 3013,1238 3006,1239 2999,1240 2993,1245 2990,1245 2985,1247 2980,1251 2973,1250 2966,1250 2956,1244 2950,1242 2950,1236 2955,1235 2957,1233 2957,1229 2958,1222 2957,1216 2952,1206 2950,1200 2950,1195 2946,1188 2946,1185 2942,1181 2940,1173 2935,1165 2933,1161 2938,1165 2934,1156 2939,1159 2942,1163 2942,1158 2937,1150 2936,1147 2934,1144 2935,1138 2937,1136 2938,1131 2937,1125 2941,1118 2942,1125 2946,1118 2955,1115 2959,1111 2967,1107 2972,1106 2974,1107 2982,1104 2988,1103 2990,1100 2993,1100 2998,1100 3009,1097 3014,1092 3017,1087 3022,1082 3023,1078 3023,1073 3030,1064 3034,1073 3039,1071 3035,1066 3038,1061 3043,1063 3044,1056 3049,1051 3052,1047 3057,1045 3057,1042 3061,1043 3061,1041 3066,1040 3071,1038 3078,1043 3084,1049 3090,1049 3096,1050 3094,1044 3099,1036 3103,1034 3102,1031 3106,1025 3112,1022 3117,1023 3126,1021 3126,1016 3118,1013 3124,1011 3130,1014 3136,1018 3144,1020 3147,1019 3153,1022 3159,1020 3163,1020 3165,1019 3170,1024 3167,1029 3163,1033 3160,1033 3161,1037 3158,1042 3154,1047 3155,1050 3163,1056 3171,1059 3176,1062 3183,1068 3186,1068 3191,1071 3193,1074 3202,1077 3209,1074 3211,1068 3213,1064 3214,1058 3217,1050 3216,1046 3216,1043 3215,1037 3217,1029 3218,1027 3217,1024 3219,1019 3221,1013 3221,1010 3225,1007 3228,1012 3229,1018 3231,1019 3232,1023 3235,1028 3236,1034 3236,1038ZM3421,1005 3424,1008 3417,1008 3413,1002 3419,1004 3421,1005ZM3007,1002 3003,1003 2990,996 2999,994 3004,997 3008,1000 3007,1002ZM3409,999 3405,999 3398,998 3396,996 3397,992 3404,994 3407,996 3409,999ZM3417,996 3415,998 3408,989 3406,983 3409,983 3413,991 3417,996ZM3044,1001 3036,1004 3035,1002 3036,999 3040,993 3050,989 3051,987 3059,984 3066,984 3070,983 3073,984 3070,987 3059,991 3051,994 3044,1001ZM2979,981 2983,984 2989,983 2991,987 2980,989 2973,990 2967,990 2971,985 2976,984 2979,981ZM3029,981 3028,986 3013,989 2999,988 2999,984 3007,982 3013,985 3020,985 3029,981ZM3399,983 3399,985 3391,981 3386,978 3382,974 3384,973 3388,976 3396,980 3399,983ZM3375,973 3373,974 3369,972 3365,968 3365,966 3371,970 3375,973ZM2886,968 2905,969 2908,965 2926,969 2930,976 2945,978 2957,984 2946,988 2935,983 2926,984 2915,983 2906,981 2894,977 2887,976 2883,978 2865,974 2863,969 2854,969 2861,959 2873,960 2881,963 2885,964 2886,968ZM3147,962 3142,969 3141,961 3143,958 3145,954 3147,957 3147,962ZM3359,968 3356,969 3352,965 3347,959 3345,951 3347,950 3348,953 3351,956 3355,962 3360,965 3359,968ZM3320,955 3315,956 3313,958 3308,961 3302,963 3297,963 3289,960 3283,957 3284,954 3293,956 3298,955 3300,950 3301,950 3302,955 3308,955 3311,951 3316,948 3315,942 3321,941 3323,943 3323,949 3320,955ZM3072,935 3069,938 3062,936 3060,932 3070,931 3072,935ZM3105,931 3108,939 3100,934 3092,934 3086,934 3079,934 3081,928 3094,928 3105,931ZM3331,945 3328,948 3326,942 3324,938 3320,935 3314,930 3307,927 3309,925 3315,928 3318,930 3322,932 3326,937 3330,940 3331,945ZM3141,912 3144,928 3155,934 3163,923 3174,917 3183,917 3192,921 3199,924 3210,926 3227,933 3246,939 3253,944 3258,949 3260,955 3276,961 3279,966 3270,967 3272,974 3281,980 3287,991 3293,991 3293,995 3300,997 3297,999 3308,1003 3307,1006 3300,1007 3298,1004 3289,1003 3279,1001 3271,995 3266,989 3260,981 3247,976 3239,979 3233,982 3234,990 3226,993 3221,992 3210,991 3201,983 3191,981 3189,984 3176,984 3180,976 3187,973 3184,962 3179,954 3160,945 3152,945 3137,935 3134,940 3130,941 3128,937 3128,933 3120,928 3131,925 3138,925 3137,922 3122,922 3118,916 3109,914 3105,909 3119,907 3124,904 3140,908 3141,912ZM3052,886 3044,896 3037,898 3027,896 3011,896 3002,898 3000,905 3009,914 3015,910 3033,906 3033,911 3028,909 3024,915 3015,919 3025,932 3023,935 3032,947 3032,953 3026,956 3022,953 3027,945 3017,949 3015,946 3016,942 3009,936 3010,926 3003,929 3004,941 3004,955 2998,957 2994,954 2997,945 2995,935 2991,935 2988,928 2992,921 2993,914 2998,898 3000,894 3009,887 3017,890 3029,891 3041,891 3051,884 3052,886ZM3087,889 3086,897 3081,896 3080,903 3084,908 3081,909 3077,903 3074,890 3076,882 3079,878 3080,884 3086,885 3087,889ZM2858,959 2847,959 2839,950 2826,942 2822,936 2814,928 2809,921 2801,907 2793,898 2790,890 2786,882 2777,875 2772,867 2764,861 2754,850 2753,845 2759,846 2775,848 2784,857 2791,864 2797,868 2806,879 2817,879 2825,886 2831,894 2838,899 2834,907 2840,911 2844,911 2845,918 2849,923 2856,924 2861,931 2859,943 2858,959ZM2979,882 2990,891 2978,892 2975,899 2975,908 2966,915 2965,925 2961,940 2960,937 2949,941 2945,935 2938,934 2933,931 2921,935 2917,930 2910,930 2902,929 2901,916 2896,913 2891,905 2890,896 2891,887 2897,880 2904,883 2912,881 2914,873 2918,871 2930,869 2937,861 2942,855 2946,851 2955,846 2962,839 2967,831 2971,831 2976,836 2977,840 2983,843 2992,846 2991,850 2984,850 2986,855 2979,859 2973,868 2980,877 2979,882ZM3064,816 3065,822 3065,828 3062,837 3058,827 3054,832 3057,840 3054,844 3042,838 3039,831 3042,826 3036,822 3033,826 3028,825 3021,831 3019,828 3023,820 3029,817 3035,813 3038,818 3046,815 3048,810 3055,810 3054,802 3062,807 3063,812 3064,816ZM2612,838 2603,840 2599,832 2597,818 2601,802 2608,807 2613,814 2618,825 2616,835 2612,838ZM1191,799 1182,800 1180,799 1183,796 1183,792 1189,791 1191,791 1191,799ZM3040,797 3036,800 3033,807 3030,810 3024,803 3026,800 3028,797 3029,791 3035,791 3033,797 3041,788 3040,797ZM2985,807 2972,816 2977,809 2984,803 2990,796 2995,786 2997,794 2990,800 2985,807ZM3019,781 3025,784 3031,784 3031,788 3026,793 3020,796 3020,791 3020,786 3019,781ZM3055,778 3058,790 3050,787 3050,790 3053,796 3048,799 3048,792 3045,791 3043,785 3049,786 3049,782 3043,774 3052,775 3055,778ZM3015,769 3013,778 3008,773 3003,765 3012,766 3015,769ZM3013,715 3019,718 3022,715 3023,718 3022,722 3025,729 3023,737 3017,741 3015,749 3017,757 3023,758 3027,757 3040,762 3039,768 3042,770 3041,775 3033,770 3029,764 3027,768 3020,762 3011,764 3006,761 3007,757 3010,755 3007,752 3006,756 3001,750 2999,746 2999,736 3003,740 3004,724 3007,715 3013,715ZM1144,718 1142,720 1134,720 1128,721 1128,716 1129,715 1137,715 1142,716 1144,718ZM1031,721 1028,723 1022,721 1017,718 1018,715 1022,715 1024,715 1031,716 1036,718 1038,721 1031,721ZM1074,701 1083,703 1084,701 1092,701 1098,704 1100,704 1102,707 1108,707 1107,710 1112,710 1117,714 1113,718 1108,716 1104,716 1100,716 1099,718 1095,718 1093,716 1090,717 1086,724 1083,722 1083,720 1076,718 1072,719 1065,718 1061,720 1055,717 1056,713 1066,715 1073,716 1077,713 1072,709 1072,705 1066,704 1068,701 1074,701ZM2903,713 2895,718 2887,715 2886,706 2891,702 2902,699 2908,699 2910,703 2906,707 2903,713ZM245,709 243,711 241,709 241,707 239,703 240,702 241,700 241,698 241,697 242,698 246,699 248,700 249,701 252,705 252,705 248,708 245,709ZM239,694 236,694 234,692 233,691 233,691 234,690 237,691 240,692 239,694ZM232,688 232,689 227,689 227,688 232,688ZM223,687 223,687 222,687 219,687 217,685 217,684 220,683 221,683 223,687ZM207,680 205,681 202,679 203,679 204,678 206,678 207,680ZM1003,672 1007,676 1017,675 1020,677 1029,683 1035,688 1038,688 1044,690 1043,693 1051,693 1058,697 1057,699 1050,701 1044,701 1037,700 1022,701 1029,696 1025,693 1019,693 1015,690 1013,684 1007,684 998,682 995,680 982,678 978,676 982,674 972,673 965,678 961,678 959,681 955,682 950,681 956,678 958,674 962,672 967,670 975,669 977,668 986,669 994,669 1003,672ZM1025,662 1022,663 1020,657 1016,654 1018,648 1021,648 1025,657 1025,662ZM3012,672 3007,680 3002,672 3001,664 3007,655 3015,647 3020,650 3018,656 3012,672ZM1022,634 1011,636 1010,632 1015,631 1022,632 1022,634ZM1030,634 1028,641 1026,640 1027,635 1022,631 1022,630 1030,634ZM3146,559 3148,562 3142,568 3138,565 3133,567 3130,573 3124,570 3124,565 3129,559 3135,561 3139,556 3146,559ZM2146,543 2139,548 2140,549 2140,550 2130,554 2125,553 2123,549 2127,549 2128,549 2129,546 2137,546 2146,543ZM2037,543 2042,546 2050,546 2058,546 2057,548 2063,547 2062,550 2047,551 2047,549 2035,547 2037,543ZM1955,518 1952,526 1953,529 1951,534 1943,530 1938,529 1924,524 1926,519 1937,520 1948,519 1955,518ZM1892,488 1898,495 1897,508 1892,508 1888,511 1884,508 1884,496 1882,490 1887,491 1892,488ZM3210,529 3206,537 3208,542 3203,549 3190,553 3172,554 3158,565 3151,562 3151,554 3133,556 3122,561 3110,561 3120,569 3113,585 3107,590 3102,586 3104,577 3098,574 3094,567 3104,564 3109,558 3119,553 3126,546 3146,543 3157,545 3167,527 3174,532 3189,522 3194,518 3201,506 3199,494 3203,488 3214,486 3219,500 3219,508 3210,518 3210,529ZM1896,478 1892,486 1888,484 1885,477 1887,474 1894,470 1896,478ZM3239,458 3246,460 3253,456 3255,467 3241,470 3232,480 3216,473 3211,484 3200,484 3198,474 3203,467 3214,466 3217,452 3220,444 3231,455 3239,458ZM1163,434 1171,436 1180,436 1175,440 1171,440 1159,436 1156,433 1160,430 1163,434ZM1182,409 1177,409 1164,406 1155,401 1158,400 1171,403 1182,407 1182,409ZM565,415 560,416 543,412 540,408 531,405 530,402 519,400 516,395 516,392 527,394 533,396 542,397 546,400 551,405 561,409 565,415ZM1239,393 1232,402 1239,398 1245,401 1242,404 1251,407 1255,404 1265,408 1262,415 1269,413 1270,418 1274,425 1269,433 1265,434 1258,432 1260,424 1258,422 1246,431 1240,431 1247,426 1237,424 1227,424 1207,424 1206,421 1212,417 1208,415 1216,409 1226,393 1233,387 1241,384 1246,384 1244,387 1239,393ZM473,360 473,360 473,360 473,360 483,359 480,370 488,378 484,378 478,374 475,369 469,366 468,361 468,358 473,360ZM3236,393 3247,410 3232,407 3226,421 3235,432 3235,439 3227,433 3221,440 3219,432 3220,422 3219,411 3221,404 3222,390 3216,381 3217,367 3226,362 3222,358 3227,356 3229,363 3233,373 3232,382 3236,393ZM1732,377 1714,383 1700,382 1708,371 1703,361 1717,353 1724,349 1733,348 1743,354 1738,361 1740,368 1732,377ZM1927,344 1921,352 1910,346 1909,342 1924,339 1927,344ZM270,329 260,333 255,330 253,325 262,322 268,320 274,321 279,324 270,329ZM1770,314 1759,324 1769,323 1780,323 1778,331 1769,340 1779,341 1789,354 1796,355 1802,367 1805,371 1817,373 1816,379 1811,382 1814,387 1806,392 1792,392 1775,395 1770,393 1764,398 1755,397 1748,400 1742,398 1757,388 1766,386 1750,384 1747,380 1758,377 1752,372 1754,365 1769,366 1771,360 1764,354 1752,352 1749,349 1753,345 1750,342 1744,347 1744,337 1739,332 1742,322 1750,314 1758,314 1770,314ZM144,301 138,302 132,301 125,298 135,296 143,297 144,301ZM1007,278 1003,284 999,283 996,280 997,279 1001,276 1005,276 1007,278ZM981,273 969,278 962,278 960,275 967,271 981,271 981,273ZM83,262 89,264 95,263 103,266 113,267 112,268 105,270 97,268 93,266 84,267 82,266 83,262ZM948,243 950,248 955,246 961,249 972,252 984,255 984,260 992,259 999,263 990,266 975,263 969,259 959,264 945,269 941,264 928,265 936,260 938,252 941,243 948,243ZM1655,235 1653,242 1664,249 1651,256 1622,263 1613,265 1600,264 1572,260 1582,256 1560,251 1578,249 1578,246 1557,244 1563,237 1579,236 1594,243 1609,237 1622,240 1638,235 1655,235ZM1041,229 1030,229 1028,224 1032,219 1041,217 1049,220 1049,224 1048,226 1041,229ZM50,234 57,237 54,229 81,231 101,240 91,245 75,246 74,255 70,257 61,257 53,254 40,251 38,246 28,245 16,246 11,243 13,239 1,241 6,246 0,250 0,210 24,218 51,228 50,234ZM844,209 837,212 824,209 816,210 802,206 811,203 818,199 828,201 834,203 837,205 844,209ZM3600,192 3589,192 3587,189 3600,185 3600,192ZM13,191 0,192 0,185 1,184 10,184 24,187 23,189 13,191ZM895,205 894,215 908,207 920,214 917,221 926,228 937,221 944,212 945,201 959,202 974,203 987,208 988,213 980,219 987,224 986,229 967,236 953,237 942,234 939,239 930,248 927,252 915,259 901,260 893,264 892,270 881,272 868,280 858,291 854,299 853,311 868,312 872,322 877,329 891,327 910,331 920,335 927,340 939,343 950,347 966,348 977,349 976,357 979,367 986,378 1001,388 1009,385 1014,374 1009,359 1002,353 1018,349 1029,342 1035,335 1034,328 1027,319 1015,312 1027,301 1022,292 1019,277 1026,274 1043,277 1053,278 1062,276 1071,279 1083,285 1086,289 1104,289 1104,298 1107,310 1116,312 1124,318 1138,312 1148,301 1154,297 1162,306 1175,318 1186,330 1182,337 1195,342 1204,348 1220,351 1227,354 1231,362 1238,364 1242,367 1243,379 1236,382 1229,386 1212,389 1200,398 1183,399 1161,397 1146,397 1136,398 1128,405 1115,409 1100,423 1089,432 1097,430 1113,417 1134,409 1149,408 1158,413 1149,419 1152,430 1155,438 1168,443 1185,441 1195,430 1196,437 1202,441 1190,447 1167,453 1158,457 1146,465 1139,464 1138,455 1156,447 1140,447 1129,449 1130,452 1120,457 1109,460 1099,463 1093,470 1092,471 1092,477 1095,482 1099,482 1098,479 1101,481 1100,484 1094,485 1089,485 1081,487 1077,487 1071,488 1063,491 1078,489 1081,491 1067,494 1060,494 1060,492 1057,495 1060,496 1058,503 1051,511 1050,508 1048,508 1045,505 1047,510 1049,512 1049,516 1046,520 1041,528 1040,527 1043,521 1038,517 1037,508 1035,513 1037,519 1030,518 1037,521 1037,530 1040,531 1041,534 1043,544 1036,552 1026,555 1019,561 1014,561 1009,565 1008,568 997,575 991,580 987,586 985,593 987,600 990,608 995,615 995,620 999,631 999,638 999,642 996,648 993,649 988,648 987,644 983,641 978,633 973,625 971,621 973,614 971,609 963,601 959,599 949,604 947,603 942,598 936,596 925,597 916,596 908,597 904,598 906,601 906,605 908,607 906,608 902,607 898,609 891,609 884,603 875,604 868,602 862,603 853,605 844,613 834,617 829,622 826,626 826,633 827,638 829,641 829,641 829,641 825,650 823,657 822,671 821,676 823,681 826,686 828,694 835,701 837,707 841,712 852,714 856,719 865,716 872,715 880,713 886,711 892,707 895,701 895,693 897,690 904,687 915,685 923,685 929,685 932,687 932,692 926,697 924,704 926,705 924,710 922,717 919,715 917,715 917,716 919,717 919,719 917,724 918,725 917,729 918,730 916,735 914,737 913,738 911,741 914,743 915,741 918,743 919,743 921,741 924,741 925,742 926,742 931,742 936,742 939,741 940,740 943,740 946,741 948,741 950,740 955,741 956,742 959,744 962,746 966,747 969,750 968,751 967,753 968,757 966,760 965,764 964,769 965,771 965,776 964,777 963,781 963,784 961,786 962,789 963,791 966,796 970,800 975,804 978,808 978,810 982,810 983,810 986,812 991,811 995,809 1001,807 1004,804 1010,804 1009,805 1015,806 1019,808 1023,811 1026,813 1032,814 1039,807 1043,806 1043,802 1045,794 1051,789 1057,789 1058,787 1066,788 1074,783 1078,780 1082,776 1086,776 1089,779 1087,782 1086,785 1081,786 1084,790 1084,796 1079,801 1083,809 1087,809 1090,801 1086,798 1086,790 1098,786 1097,782 1101,778 1104,785 1111,786 1118,791 1118,794 1127,795 1138,794 1143,798 1151,799 1157,796 1157,794 1169,793 1181,793 1173,796 1176,801 1184,801 1192,806 1193,814 1198,814 1202,816 1209,820 1215,827 1215,832 1219,832 1225,837 1229,840 1241,842 1242,840 1250,840 1260,842 1264,844 1271,846 1282,854 1283,858 1287,858 1289,863 1295,881 1300,883 1301,890 1293,898 1296,901 1314,902 1314,912 1322,906 1334,909 1351,916 1356,921 1354,927 1366,924 1385,929 1400,929 1415,937 1428,948 1435,951 1444,951 1448,955 1451,967 1453,973 1449,990 1444,996 1430,1010 1423,1022 1416,1030 1413,1031 1410,1038 1411,1057 1408,1072 1407,1079 1404,1083 1402,1096 1392,1109 1391,1119 1382,1124 1380,1130 1369,1130 1354,1134 1346,1138 1335,1141 1324,1149 1315,1159 1314,1166 1315,1172 1313,1182 1311,1187 1304,1192 1293,1210 1284,1218 1277,1222 1273,1232 1266,1238 1262,1244 1251,1250 1243,1248 1238,1249 1229,1244 1222,1245 1216,1239 1215,1244 1228,1253 1226,1260 1233,1264 1232,1269 1223,1282 1208,1287 1188,1289 1177,1288 1179,1294 1177,1302 1179,1307 1173,1310 1162,1312 1153,1308 1149,1311 1150,1321 1157,1324 1162,1320 1165,1326 1156,1329 1148,1335 1147,1345 1144,1350 1135,1350 1127,1356 1124,1363 1134,1370 1144,1372 1140,1381 1128,1387 1122,1399 1113,1403 1109,1407 1112,1418 1118,1423 1114,1423 1105,1423 1101,1425 1092,1429 1090,1438 1086,1439 1074,1435 1063,1428 1051,1423 1047,1416 1050,1410 1045,1404 1044,1387 1048,1377 1059,1369 1044,1366 1053,1358 1056,1341 1068,1345 1073,1324 1066,1321 1063,1334 1057,1332 1060,1318 1063,1299 1068,1293 1065,1283 1064,1272 1068,1271 1074,1255 1081,1239 1086,1224 1083,1209 1086,1201 1085,1189 1091,1176 1093,1157 1096,1136 1099,1114 1098,1098 1096,1083 1086,1078 1085,1074 1066,1064 1048,1053 1040,1046 1036,1038 1037,1035 1029,1022 1019,1004 1010,984 1006,979 1002,972 995,965 988,961 991,957 986,947 989,940 997,934 1002,927 1000,922 996,927 990,922 992,920 991,911 994,909 996,903 1000,896 999,892 1005,890 1011,886 1010,883 1014,882 1013,877 1016,874 1021,873 1025,867 1029,862 1025,859 1027,853 1025,844 1027,842 1025,833 1021,828 1018,825 1016,819 1018,817 1016,816 1014,813 1009,810 1004,811 1002,814 998,817 996,817 995,819 1000,825 997,826 996,827 991,828 989,822 988,824 985,823 983,819 979,818 976,817 972,817 971,819 970,818 965,816 963,813 964,812 964,809 961,807 957,805 954,804 953,801 950,799 951,802 949,804 947,802 943,801 942,799 942,796 943,792 941,791 943,789 939,786 935,782 933,779 928,775 923,771 924,769 926,771 927,770 925,767 922,766 921,769 915,768 912,767 907,765 902,765 899,763 894,761 888,761 883,759 878,755 866,744 861,741 853,738 847,739 839,742 834,743 827,741 820,739 811,734 803,733 792,728 783,724 781,721 775,720 765,717 761,713 750,707 745,701 743,696 746,695 745,692 747,689 747,686 744,681 743,677 740,672 731,662 721,655 716,648 707,644 706,642 707,636 702,633 696,628 694,621 688,621 682,615 678,610 677,607 672,600 668,592 669,588 661,584 658,585 652,582 651,586 652,591 653,598 657,602 664,609 666,612 667,612 669,616 670,616 672,622 675,625 678,628 684,633 687,643 690,647 693,652 693,657 698,657 702,662 706,666 706,668 701,672 700,672 697,666 691,660 683,655 678,653 679,645 677,640 672,637 665,632 664,634 662,631 655,629 649,623 650,622 654,623 658,619 658,614 651,607 645,604 641,598 637,592 633,584 629,575 627,570 621,564 616,563 615,560 609,559 606,557 596,556 594,554 593,548 583,538 575,524 575,522 570,519 563,510 561,502 556,497 558,489 558,480 555,472 559,463 561,445 559,431 556,423 553,418 554,416 569,420 574,429 577,426 575,418 572,410 570,410 551,400 544,396 526,392 520,383 521,377 509,372 507,364 495,357 495,352 489,348 480,345 478,336 465,328 459,319 450,318 434,318 422,315 401,305 392,303 374,299 360,300 341,295 329,291 318,293 320,300 314,301 303,303 294,306 283,308 281,303 286,293 297,290 294,287 281,293 274,299 260,306 267,311 258,319 247,323 237,326 234,330 219,335 216,340 204,344 197,344 188,346 178,350 169,353 152,356 151,354 162,350 171,347 182,341 194,340 199,336 213,330 215,328 223,324 224,317 230,311 218,314 215,312 209,316 203,311 200,314 196,309 186,313 180,313 179,307 181,304 175,300 162,302 153,297 147,295 146,289 139,285 143,279 151,274 154,269 162,268 169,269 177,265 185,265 192,262 190,258 185,256 192,252 186,252 175,254 172,257 165,254 150,256 136,253 132,249 119,243 133,239 155,234 163,234 162,239 183,239 175,233 163,229 156,224 146,220 132,216 138,211 156,211 168,206 171,201 181,197 191,196 210,191 219,192 234,186 249,189 257,193 261,191 278,192 277,194 293,196 303,195 324,198 343,199 351,200 364,198 379,201 390,203 409,205 425,210 435,211 444,207 456,204 471,205 486,201 502,198 509,202 516,200 519,195 526,196 542,205 556,198 557,206 569,204 573,201 585,202 601,206 624,210 638,212 648,211 661,216 647,221 665,223 692,222 701,220 711,226 722,221 712,217 718,213 730,213 738,212 747,214 757,220 768,219 785,224 801,222 816,222 814,216 823,214 839,218 839,227 845,219 853,219 858,209 847,203 835,199 836,188 848,181 861,182 871,187 885,198 876,203 895,205ZM658,169 653,173 676,170 689,175 701,170 710,174 718,183 723,179 716,169 725,168 735,169 746,173 752,183 755,190 772,195 790,200 789,204 773,205 779,209 776,212 758,211 740,208 729,209 710,212 680,214 667,215 661,210 648,207 639,208 627,200 633,199 649,198 663,198 676,196 656,194 635,195 621,195 616,191 639,187 623,187 606,184 614,177 621,173 648,167 658,169ZM755,166 746,172 731,165 734,164 747,164 755,166ZM1037,169 1037,172 1027,171 1016,171 1005,173 1002,172 991,167 992,163 996,162 1019,163 1037,169ZM934,168 942,175 951,167 977,162 994,173 993,179 1012,176 1022,173 1044,178 1058,182 1059,187 1078,184 1088,191 1112,195 1121,199 1130,208 1112,213 1136,219 1151,222 1166,231 1181,231 1178,238 1161,250 1149,246 1133,236 1120,237 1119,243 1129,249 1143,254 1147,256 1153,266 1150,273 1137,271 1112,263 1126,271 1137,277 1138,281 1111,277 1090,271 1078,266 1081,263 1066,258 1052,253 1052,256 1023,258 1014,254 1021,247 1040,247 1060,245 1057,242 1061,237 1073,227 1071,223 1067,219 1052,214 1031,211 1038,209 1027,202 1018,202 1010,198 1005,201 987,203 951,200 929,197 913,196 905,192 915,188 901,188 898,178 906,169 916,165 942,162 934,168ZM796,162 808,164 826,162 829,165 819,170 835,174 833,183 816,187 807,186 800,183 775,175 775,172 796,173 785,166 796,162ZM3236,168 3221,168 3200,167 3199,166 3208,162 3221,161 3235,165 3236,168ZM868,172 857,180 846,179 840,171 840,166 845,161 855,159 876,159 895,161 880,170 868,172ZM595,186 569,191 564,187 541,181 544,178 552,170 561,163 551,157 585,156 599,158 624,158 634,161 645,165 632,168 608,175 595,182 595,186ZM3307,149 3296,153 3280,152 3261,148 3264,145 3282,147 3307,149ZM864,150 858,154 844,153 832,151 837,146 851,144 860,147 864,150ZM3251,144 3243,152 3206,152 3190,154 3170,147 3175,141 3188,139 3215,139 3251,144ZM815,133 823,137 823,143 818,150 802,151 791,149 791,144 775,144 774,137 785,137 800,134 814,134 815,133ZM718,138 722,142 731,140 741,140 743,145 737,150 703,152 678,156 663,156 661,153 682,148 637,150 623,148 637,138 646,135 674,139 692,145 709,145 695,136 704,132 715,133 718,138ZM2375,193 2369,194 2337,192 2334,188 2316,185 2315,180 2325,178 2324,172 2344,164 2335,163 2359,154 2356,149 2379,144 2412,137 2445,136 2462,132 2482,131 2489,135 2482,138 2446,143 2416,147 2385,157 2370,167 2354,176 2356,185 2375,193ZM853,129 864,132 884,132 893,136 890,139 902,142 908,144 922,144 936,145 952,143 972,142 989,143 999,147 1002,151 995,153 981,156 968,154 939,156 918,156 902,155 876,152 872,146 871,141 861,137 840,136 829,132 833,128 853,129ZM638,124 637,131 629,135 620,135 601,139 585,141 571,139 571,139 588,131 609,125 624,125 638,124ZM2870,130 2872,135 2882,133 2911,133 2933,138 2941,142 2939,147 2928,150 2902,155 2894,158 2906,160 2921,162 2930,160 2935,167 2940,164 2956,162 2988,164 2990,169 3032,170 3033,163 3054,164 3070,164 3086,170 3091,176 3085,180 3097,188 3113,192 3123,182 3139,186 3156,183 3175,187 3182,184 3199,185 3191,176 3205,172 3295,178 3304,184 3330,192 3370,190 3390,191 3398,195 3397,203 3409,206 3423,204 3441,203 3459,205 3478,204 3496,213 3508,210 3500,203 3505,199 3536,202 3557,201 3586,206 3600,210 3600,250 3600,250 3587,255 3574,254 3583,259 3589,267 3594,270 3595,274 3592,277 3574,275 3546,282 3537,283 3522,290 3507,297 3503,301 3489,294 3463,302 3458,298 3449,303 3435,301 3432,308 3420,318 3421,322 3432,324 3431,338 3421,339 3417,347 3421,351 3404,357 3400,368 3385,370 3382,381 3368,390 3364,383 3360,368 3354,346 3359,332 3368,326 3368,322 3384,319 3402,307 3419,297 3437,289 3445,274 3433,275 3427,284 3401,295 3393,282 3367,286 3342,302 3350,309 3328,311 3313,312 3313,305 3298,303 3285,308 3255,307 3222,310 3190,329 3151,353 3167,354 3172,360 3182,362 3188,357 3199,358 3213,369 3214,378 3206,388 3205,400 3201,416 3186,430 3182,437 3169,449 3155,460 3149,466 3135,472 3129,472 3123,467 3109,474 3108,478 3104,477 3100,481 3097,484 3097,491 3092,493 3090,495 3086,498 3080,500 3075,502 3075,507 3074,508 3078,509 3083,514 3092,526 3095,532 3095,544 3091,549 3082,551 3074,555 3065,556 3064,551 3066,543 3061,533 3069,531 3062,523 3057,521 3056,522 3053,523 3052,521 3050,521 3047,519 3050,515 3052,513 3051,512 3054,506 3053,504 3047,503 3043,501 3029,504 3021,508 3011,511 3016,506 3014,502 3022,496 3016,491 3008,494 2996,501 2990,507 2980,508 2975,513 2981,519 2989,521 2989,526 2997,528 3008,521 3017,525 3024,525 3025,531 3011,533 3006,539 2997,544 2992,551 3002,556 3006,566 3012,575 3019,583 3019,591 3013,593 3015,599 3021,602 3019,610 3017,618 3011,619 3004,629 2996,643 2987,655 2973,664 2959,672 2948,673 2942,678 2938,675 2932,679 2918,684 2908,686 2904,697 2899,697 2896,690 2899,686 2885,683 2881,684 2867,693 2859,702 2857,709 2864,720 2874,733 2883,739 2889,747 2893,766 2892,783 2884,790 2872,796 2864,805 2852,814 2848,808 2851,801 2843,795 2835,794 2831,788 2826,778 2817,774 2808,774 2810,766 2801,766 2800,777 2795,792 2792,800 2792,808 2799,808 2803,817 2805,826 2810,831 2816,833 2821,838 2824,839 2830,845 2834,851 2834,858 2833,863 2834,866 2835,872 2839,875 2842,884 2842,887 2835,888 2826,880 2814,872 2813,867 2807,861 2806,852 2802,847 2803,840 2801,835 2797,832 2795,827 2790,821 2785,816 2783,822 2782,816 2783,810 2786,801 2785,793 2788,786 2784,780 2785,769 2781,764 2778,752 2776,739 2772,731 2765,736 2754,743 2748,742 2742,740 2745,727 2743,718 2735,706 2737,703 2731,701 2724,693 2721,688 2720,683 2718,678 2714,672 2705,672 2706,676 2703,682 2698,680 2697,681 2694,680 2690,679 2689,683 2682,683 2670,685 2670,693 2665,698 2651,705 2639,717 2632,723 2622,730 2622,734 2617,737 2608,740 2603,741 2600,749 2602,762 2603,770 2599,779 2599,796 2593,797 2589,805 2592,808 2583,811 2579,817 2575,820 2566,811 2561,797 2557,787 2554,782 2549,773 2546,760 2544,754 2535,740 2531,721 2528,708 2528,696 2526,686 2512,692 2505,691 2492,679 2496,675 2493,672 2482,663 2474,661 2471,653 2464,646 2445,648 2429,648 2415,649 2396,646 2385,644 2374,643 2370,630 2365,629 2357,630 2347,635 2335,632 2325,624 2315,621 2309,612 2301,599 2296,600 2289,597 2286,601 2280,600 2282,605 2281,607 2284,614 2288,623 2293,625 2295,629 2302,633 2302,637 2301,641 2302,644 2305,647 2307,650 2308,652 2307,645 2310,640 2313,639 2316,642 2316,648 2314,654 2316,658 2318,657 2318,660 2326,658 2334,658 2340,659 2347,652 2354,646 2361,639 2364,636 2365,637 2364,641 2363,643 2364,651 2368,658 2374,661 2381,663 2387,664 2392,670 2395,673 2398,675 2398,677 2394,683 2393,686 2389,689 2385,696 2380,695 2378,698 2377,703 2378,709 2377,711 2372,711 2366,714 2365,719 2363,721 2357,721 2353,724 2353,728 2348,730 2342,730 2336,733 2331,733 2324,736 2322,741 2322,744 2312,748 2296,753 2287,760 2282,761 2279,760 2274,764 2267,766 2259,767 2256,767 2254,770 2251,770 2250,773 2245,773 2242,774 2235,774 2232,768 2233,762 2231,759 2229,752 2226,748 2228,747 2227,743 2228,741 2228,737 2226,732 2223,729 2223,725 2218,722 2212,713 2209,705 2202,698 2198,697 2191,687 2190,680 2191,674 2185,663 2180,659 2175,657 2172,651 2172,649 2169,644 2166,642 2162,634 2156,626 2151,619 2146,619 2148,614 2148,610 2150,606 2149,605 2146,609 2144,617 2142,622 2139,624 2136,620 2131,616 2124,601 2123,602 2127,613 2133,623 2141,639 2145,644 2148,650 2157,661 2155,662 2155,669 2167,678 2169,680 2172,690 2170,692 2171,702 2175,714 2179,716 2184,720 2190,732 2193,741 2198,746 2212,755 2217,761 2223,767 2226,770 2231,773 2233,776 2233,780 2227,783 2231,785 2235,787 2237,791 2241,796 2246,796 2256,793 2266,792 2275,789 2280,788 2284,786 2289,786 2293,786 2297,784 2303,783 2307,780 2311,780 2311,783 2310,788 2310,794 2308,797 2306,808 2301,819 2295,832 2286,847 2277,858 2266,871 2256,880 2241,889 2231,897 2220,909 2218,914 2216,917 2209,921 2206,925 2203,926 2201,933 2198,937 2196,943 2192,947 2187,959 2188,965 2194,968 2195,971 2192,977 2193,980 2192,985 2195,991 2199,1001 2203,1003 2205,1008 2204,1018 2206,1026 2206,1042 2208,1047 2205,1054 2201,1061 2195,1067 2185,1071 2174,1076 2163,1087 2159,1088 2152,1096 2148,1098 2147,1105 2152,1113 2154,1118 2154,1121 2156,1121 2155,1131 2154,1135 2156,1137 2155,1141 2150,1145 2142,1148 2130,1154 2126,1157 2127,1161 2129,1162 2128,1167 2126,1175 2125,1183 2122,1188 2115,1193 2113,1194 2109,1199 2106,1204 2101,1211 2089,1222 2082,1228 2075,1232 2064,1236 2059,1237 2058,1239 2052,1238 2047,1240 2036,1238 2030,1239 2026,1239 2015,1243 2007,1244 2001,1248 1996,1248 1992,1245 1989,1244 1984,1240 1984,1241 1982,1239 1983,1233 1979,1226 1982,1224 1982,1217 1976,1207 1971,1199 1971,1199 1963,1186 1956,1178 1952,1171 1950,1161 1947,1154 1944,1139 1944,1127 1943,1121 1939,1117 1934,1109 1928,1097 1926,1090 1918,1081 1917,1073 1916,1067 1918,1058 1921,1049 1922,1044 1925,1035 1927,1031 1933,1025 1936,1020 1937,1013 1937,1007 1934,1004 1931,998 1929,992 1929,990 1932,986 1929,976 1927,969 1922,963 1923,961 1922,958 1919,950 1911,940 1901,930 1894,921 1888,911 1888,908 1890,905 1893,897 1895,890 1893,888 1896,877 1898,869 1894,863 1889,861 1887,856 1885,855 1885,852 1875,856 1871,855 1867,858 1859,857 1854,851 1850,844 1843,837 1836,837 1827,837 1819,839 1811,841 1795,847 1789,850 1780,853 1771,850 1767,850 1760,848 1754,848 1742,850 1735,853 1725,857 1723,856 1720,856 1710,852 1701,844 1692,839 1686,832 1683,831 1676,827 1671,822 1669,818 1668,811 1663,805 1659,801 1657,800 1654,798 1653,793 1652,791 1649,790 1643,785 1639,785 1637,782 1637,780 1634,778 1633,776 1632,768 1633,764 1629,756 1624,753 1628,751 1633,744 1635,739 1635,733 1637,728 1639,719 1637,709 1636,704 1637,699 1635,694 1629,690 1630,686 1630,681 1634,678 1637,673 1637,670 1640,663 1646,656 1649,655 1652,649 1652,644 1656,637 1662,634 1669,624 1674,620 1683,619 1691,612 1696,609 1704,601 1702,588 1706,580 1707,574 1713,568 1723,563 1731,559 1738,549 1741,542 1748,542 1754,547 1764,546 1774,548 1778,548 1788,543 1799,541 1805,537 1815,534 1832,532 1848,531 1853,533 1863,529 1873,529 1877,531 1884,531 1895,526 1902,528 1902,533 1910,529 1911,531 1906,536 1906,541 1909,543 1908,552 1901,557 1903,562 1909,562 1911,567 1915,569 1927,572 1931,571 1939,573 1952,577 1957,586 1966,588 1980,592 1991,597 1996,595 2001,590 1998,582 2001,578 2009,573 2015,572 2029,574 2032,578 2036,578 2039,580 2049,581 2052,584 2065,584 2075,587 2085,590 2089,591 2097,588 2101,585 2110,584 2117,586 2120,591 2122,587 2130,590 2138,590 2143,588 2146,585 2145,584 2148,579 2150,572 2151,569 2151,569 2155,561 2160,554 2160,554 2159,546 2161,542 2158,537 2162,533 2156,534 2147,532 2140,538 2125,539 2117,534 2106,533 2104,537 2097,539 2087,533 2076,533 2070,523 2063,518 2068,510 2062,505 2073,496 2088,495 2092,488 2111,489 2123,483 2135,480 2152,480 2169,487 2183,491 2195,489 2204,490 2216,485 2217,480 2215,474 2209,470 2203,469 2200,466 2187,457 2175,453 2167,448 2174,446 2182,438 2177,434 2191,430 2191,427 2182,429 2174,430 2168,433 2158,434 2150,437 2150,443 2155,446 2165,445 2163,449 2152,451 2139,456 2133,454 2135,450 2125,447 2126,445 2136,441 2133,439 2117,437 2117,433 2107,434 2104,440 2096,447 2096,450 2091,452 2088,451 2086,463 2080,467 2077,474 2080,480 2081,484 2090,487 2088,489 2076,490 2072,493 2064,498 2060,494 2061,492 2054,491 2049,491 2037,493 2044,499 2039,500 2033,500 2028,495 2026,497 2028,503 2034,508 2030,510 2035,515 2040,518 2040,523 2031,521 2034,526 2028,527 2032,536 2025,536 2017,532 2013,524 2011,517 2007,512 2002,507 2002,504 2000,503 2000,501 1994,497 1993,493 1994,486 1995,483 1994,481 1992,480 1989,477 1985,475 1975,471 1969,468 1960,465 1952,458 1954,457 1949,453 1949,449 1943,448 1940,452 1937,449 1937,445 1937,445 1939,444 1931,443 1923,446 1924,451 1923,454 1926,459 1935,464 1940,472 1951,480 1959,480 1962,483 1959,485 1968,488 1975,491 1984,496 1985,498 1983,502 1977,497 1969,496 1964,502 1972,506 1971,511 1966,512 1961,520 1957,521 1957,518 1959,512 1961,510 1957,505 1954,500 1950,498 1947,494 1941,492 1936,488 1929,487 1921,483 1912,476 1905,471 1902,461 1897,460 1889,456 1884,458 1879,462 1874,463 1865,469 1846,466 1831,469 1830,475 1830,481 1821,488 1808,490 1807,493 1801,499 1797,507 1801,513 1795,517 1793,524 1786,526 1779,533 1766,533 1756,533 1750,537 1746,541 1741,540 1738,536 1735,531 1725,529 1721,532 1716,530 1711,531 1713,523 1712,517 1707,516 1705,513 1706,506 1710,502 1710,498 1712,492 1712,488 1710,485 1710,481 1710,474 1706,470 1720,463 1732,464 1746,464 1757,466 1765,465 1781,466 1786,460 1788,440 1778,429 1770,424 1755,420 1754,413 1767,411 1784,414 1781,402 1790,407 1813,399 1816,391 1825,389 1833,387 1838,384 1847,369 1861,365 1869,365 1871,363 1879,363 1881,365 1888,360 1886,356 1885,350 1881,345 1881,335 1883,332 1885,329 1894,328 1898,326 1906,323 1905,328 1903,331 1904,334 1909,335 1907,339 1904,338 1897,345 1899,350 1899,354 1910,356 1909,360 1920,358 1925,355 1936,359 1941,362 1948,359 1964,355 1976,351 1986,353 1987,356 1997,356 1999,351 2013,348 2011,340 2011,332 2016,326 2025,322 2033,330 2041,330 2043,322 2044,316 2041,317 2034,314 2033,308 2046,305 2059,304 2069,306 2080,305 2091,300 2081,295 2063,296 2045,299 2029,302 2023,296 2013,293 2015,283 2011,274 2015,268 2024,262 2047,251 2054,249 2053,245 2039,240 2022,243 2012,250 2014,256 1998,264 1978,273 1971,287 1978,294 1988,299 1979,310 1968,313 1964,330 1959,339 1947,338 1941,346 1929,346 1926,337 1918,326 1910,311 1904,305 1884,317 1870,319 1857,314 1853,303 1850,280 1859,274 1886,265 1905,255 1924,241 1948,222 1964,214 1992,202 2014,197 2030,198 2045,190 2064,190 2082,188 2113,195 2100,198 2111,204 2121,201 2138,207 2165,209 2203,221 2211,225 2211,232 2200,237 2184,240 2139,232 2132,234 2148,241 2149,256 2162,259 2170,262 2171,257 2165,252 2172,249 2196,255 2204,252 2198,245 2221,235 2230,236 2239,239 2245,232 2237,226 2242,220 2235,214 2263,217 2268,223 2256,224 2256,230 2263,233 2279,231 2281,225 2302,220 2337,211 2345,212 2335,218 2347,219 2354,216 2373,215 2388,211 2399,217 2411,211 2400,205 2406,201 2435,205 2449,208 2485,219 2492,214 2482,209 2481,206 2469,205 2473,201 2467,193 2467,190 2485,181 2492,172 2499,170 2526,172 2528,178 2518,186 2525,189 2528,196 2526,210 2537,216 2532,223 2513,237 2524,238 2528,235 2539,232 2542,227 2551,222 2545,217 2549,210 2538,209 2536,204 2544,194 2531,186 2549,179 2547,172 2552,171 2557,177 2553,187 2564,188 2559,181 2576,177 2597,177 2615,182 2606,174 2605,164 2623,161 2647,162 2668,161 2660,155 2672,149 2683,149 2703,144 2729,142 2732,140 2759,139 2767,141 2789,136 2808,136 2810,131 2820,127 2844,123 2861,126 2847,129 2870,130ZM2291,487 2296,494 2301,495 2304,497 2296,498 2294,506 2292,510 2289,512 2289,517 2292,524 2301,526 2308,531 2323,533 2338,530 2339,528 2337,521 2339,510 2331,507 2334,500 2327,500 2329,491 2339,494 2347,490 2340,484 2337,479 2329,481 2328,489 2325,482 2324,480 2327,476 2325,472 2313,469 2309,460 2303,457 2303,454 2313,455 2313,448 2322,446 2330,447 2332,438 2330,431 2320,432 2312,430 2300,434 2291,436 2286,442 2277,444 2267,454 2276,463 2275,470 2286,482 2291,487ZM862,125 857,125 838,124 836,122 856,122 863,124 862,125ZM698,123 679,126 665,123 673,119 687,118 701,120 698,123ZM2047,121 2025,126 2007,123 2014,121 2008,117 2029,115 2033,119 2047,121ZM703,114 691,116 675,116 675,114 685,112 690,112 703,114ZM842,119 827,121 819,119 814,115 814,111 827,112 832,112 844,116 842,119ZM799,117 803,121 787,120 771,117 748,116 758,113 746,111 745,107 765,108 792,112 799,117ZM2851,117 2794,121 2813,108 2821,107 2828,107 2854,113 2851,117ZM1983,103 2015,110 1990,114 1985,122 1976,124 1971,132 1959,132 1938,126 1947,123 1932,120 1912,111 1904,103 1932,100 1937,103 1951,103 1955,100 1970,99 1983,103ZM2054,96 2074,99 2059,105 2030,106 2001,104 1999,102 1985,101 1974,97 2005,94 2019,96 2029,93 2054,96ZM2311,95 2298,96 2289,97 2288,98 2276,100 2265,98 2271,94 2248,94 2268,92 2283,92 2285,95 2291,92 2300,91 2315,93 2311,95ZM2799,111 2778,112 2750,110 2733,106 2725,99 2712,97 2738,90 2759,87 2779,93 2802,102 2799,111ZM930,103 942,107 928,110 910,117 892,118 871,117 860,112 861,109 869,106 850,106 839,103 833,98 840,94 847,91 857,90 853,88 876,87 889,93 906,95 922,97 930,103ZM1115,69 1142,70 1163,71 1182,74 1181,76 1157,81 1132,83 1123,85 1145,85 1122,91 1105,94 1088,102 1068,104 1061,106 1031,107 1045,108 1038,110 1046,115 1037,118 1021,121 1016,125 1002,128 1004,130 1021,130 1021,132 994,138 968,135 939,137 924,136 905,135 904,130 922,128 917,121 924,120 950,125 937,118 920,116 928,112 946,110 949,107 935,103 931,97 958,98 966,99 982,95 959,94 924,95 906,91 898,87 886,84 884,81 899,79 911,79 930,77 945,73 957,74 968,77 976,71 989,70 1007,69 1038,68 1043,69 1072,68 1093,68 1115,69ZM1529,65 1592,73 1573,77 1535,77 1481,78 1486,80 1521,79 1552,82 1571,79 1579,83 1568,88 1594,85 1642,81 1672,83 1678,87 1637,94 1632,97 1600,98 1623,99 1611,106 1603,112 1603,124 1615,130 1600,131 1583,134 1602,139 1604,148 1593,148 1606,157 1584,158 1596,162 1592,165 1578,167 1564,167 1577,174 1577,178 1557,174 1552,177 1566,179 1579,185 1582,193 1565,195 1557,191 1545,186 1548,192 1536,198 1563,198 1577,199 1550,207 1523,215 1493,219 1482,219 1472,223 1458,233 1436,240 1430,241 1416,243 1402,245 1393,252 1393,259 1388,265 1372,273 1376,281 1371,289 1366,299 1352,300 1337,291 1317,291 1308,286 1301,276 1284,264 1279,257 1277,248 1263,239 1267,232 1260,228 1270,216 1285,213 1289,209 1291,201 1280,204 1274,206 1265,207 1253,204 1252,197 1256,192 1266,192 1286,194 1269,188 1260,185 1250,186 1242,183 1253,174 1247,170 1239,164 1227,153 1214,149 1214,145 1187,139 1166,138 1139,139 1115,139 1103,136 1086,130 1112,127 1132,126 1090,124 1067,120 1068,116 1106,111 1143,106 1147,102 1120,99 1128,95 1163,88 1178,87 1173,82 1197,80 1228,78 1259,78 1270,81 1296,76 1320,79 1334,80 1355,83 1331,78 1332,74 1366,68 1401,68 1414,65 1449,64 1529,65Z";
+</script>
+
+<script id="dockline-freight">/* Dockline Freight. A campaign per warehouse, derived entirely from saved orders. */
+(() => {
+  'use strict';
+  // Longitude, latitude. The origin is a fictional hub in Hamburg.
+  const hub = {code:'HAM',city:'Hamburg',lon:9.99,lat:53.55};
+  const routes = [
+    ['RTM','Rotterdam',4.48,51.92,1,0,'Road',1.18],
+    ['WAW','Warsaw',21.01,52.23,3,0,'Road',1.16],
+    ['IST','Istanbul',28.98,41.01,5,1,'Road',1.25],
+    ['GYD','Baku',49.87,40.41,6,2,'Air',1],
+    ['CAI','Cairo',31.24,30.04,8,3,'Air',1],
+    ['JFK','New York',-73.78,40.64,10,4,'Air',1],
+    ['NBO','Nairobi',36.82,-1.29,12,5,'Air',1],
+    ['SIN','Singapore',103.82,1.35,15,6,'Air',1],
+    ['HND','Tokyo',139.78,35.55,18,7,'Air',1],
+    ['GRU','São Paulo',-46.47,-23.43,20,8,'Air',1],
+    ['LAX','Los Angeles',-118.41,33.94,22,9,'Air',1],
+    ['SYD','Sydney',151.18,-33.95,25,10,'Air',1]
+  ].map(([code,city,lon,lat,qty,unlock,mode,detour])=>{
+    const rad=Math.PI/180, half=x=>Math.sin(rad*x/2)**2;
+    const a=half(lat-hub.lat)+Math.cos(rad*hub.lat)*Math.cos(rad*lat)*half(lon-hub.lon);
+    const km=Math.round(12742*Math.asin(Math.sqrt(a))*detour);
+    return {code,city,lon,lat,qty,unlock,mode,km};
+  });
+  const products={APP:'Apparel',ELE:'Electronics',TOO:'Tools',HOM:'Homeware',PAR:'Spare parts',
+    KIT:'Kitchen units',COS:'Cosmetics',MED:'Medical supplies',OFF:'Office supplies'};
+  const route=code=>routes.find(r=>r.code===code);
+  function eligible(b) {
+    return b.status==='stored'&&b.orderId==null&&!b.target&&!b.cacheRack&&!b.relocation372&&
+      !b.isPickPackage&&!b.unknown&&!!b.location&&Object.hasOwn(products,b.sku)&&
+      Number.isSafeInteger(b.qty)&&b.qty>0;
+  }
+  function stock(s) {
+    const units={};
+    for(const b of s.boxes) {
+      if(!eligible(b))continue;
+      units[b.sku]=(units[b.sku]||0)+b.qty;
+    }
+    return Object.entries(units).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  }
+  function progress(s) {
+    const orders=s.orders.filter(o=>route(o.freight400?.route));
+    const completed=orders.filter(o=>o.shipped>=o.qty&&Number.isFinite(o.loadedAt400));
+    const visited=new Set(completed.map(o=>o.freight400.route));
+    const active=orders.find(o=>o.shipped<o.qty);
+    const perfect=o=>o.loadedAt400<=o.packDeadlineAt&&!o.pickPenaltyCharged&&!o.packPenaltyCharged;
+    const medals=completed.reduce((sum,o)=>sum+1+Number(perfect(o))+
+      Number(perfect(o)&&o.freight400.priority===true),0);
+    const open=routes.filter(r=>r.unlock<=visited.size);
+    const next=open.find(r=>!visited.has(r.code))||open[completed.length%open.length];
+    const latest=completed.at(-1);
+    return {completed,visited,active,medals,open,next,latest,perfect};
+  }
+  // Quote the handling fee after a carrier allowance. No second charge to the player.
+  function quote(s,code,priority=false) {
+    const r=route(code);
+    if(!r||typeof priority!=='boolean')return null;
+    const p=progress(s),lines=[];
+    let missing=r.qty;
+    for(const [sku,qty] of stock(s)) {
+      const n=Math.min(qty,missing);
+      if(!n)break;
+      lines.push({sku,qty:n});
+      missing-=n;
+    }
+    const locked=p.visited.size<r.unlock;
+    const required=['inbound','outbound','pick','pack','sort'];
+    const stations=required.every(t=>s.grid.some(row=>row.includes(t)));
+    const crew=['worker','picker','packer'].every(role=>s.agents.some(a=>a.kind===role||
+      (role==='picker'&&a.kind==='pickArm')||(role==='packer'&&['packMachine','packbot'].includes(a.kind))));
+    const available=!locked&&!p.active&&!missing&&stations&&crew;
+    const freight=Math.round((r.mode==='Air'?0.038:0.22)*r.km+12*r.qty);
+    const gross=Math.round(960*r.qty+0.12*r.km+250);
+    const fee=Math.round(gross*(priority?1.32:1))-freight;
+    const pickHours=priority?(r.qty>10?2:1):8;
+    const packHours=priority?(r.qty>10?4:2):16;
+    return {lines,missing,qty:r.qty,available,locked,crew,stations,fee,freight,pickHours,packHours};
+  }
+  window.DocklineFreight={hub,routes,route,products,quote,progress,stock,eligible};
+})();
+</script>
+
+<script id="dockline-terminal">/* Dockline 4.0 • responsive game controls, route selection and shift guidance */
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const F=window.DocklineFreight,Q=window.DocklineQA;
+  const euro=n=>'€'+Math.round(n).toLocaleString('en-US');
+  const pad=n=>String(n).padStart(2,'0');
+  const fmt=n=>n.toLocaleString('en-US');
+  const paths={
+    floor:'M3 21V8l9-5 9 5v13H3Zm4 0V10h10v11M7 14h10M7 18h10',
+    globe:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18',
+    box:'M3 7l9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5M12 12v10M8 4.5l9 5',
+    truck:'M2 5h12v12H7m-4 0H2V5m12 4h4l4 5v3h-1m-4 0h-3M7 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm14 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+    build:'m14 4 6 6M3 18l10-10 3 3L6 21H3v-3ZM8 6l4-4h5l5 5-3 3',
+    manage:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+    map:'M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3V6Zm7-3v15m6-12v15',
+    fit:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
+    more:'M4 6h16M4 12h16M4 18h16', chevron:'m9 6 6 6-6 6',
+    play:'M6 4v16l13-8Z',pause:'M7 5v14m10-14v14',
+    speed:'m3 5 8 7-8 7m10-14 8 7-8 7',
+    sound:'M3 9h4l5-4v14l-5-4H3V9Zm13 0q3 3 0 6m3-9q6 6 0 12',
+    mute:'M3 9h4l5-4v14l-5-4H3V9Zm13 0 6 6m-6 0 6-6',
+    coin:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 8a5 5 0 1 0 0 8M6 11h7M6 14h7',
+    medal:'M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM8 15l-2 7 6-3 6 3-2-7',
+    time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+    route:'M5 8a3 3 0 1 1 0-6 3 3 0 1 1 0 6ZM19 22a3 3 0 1 1 0-6 3 3 0 1 1 0 6ZM5 8v7a4 4 0 0 0 4 4h5M19 16V9a4 4 0 0 0-4-4h-5',
+    team:'M15 20v-2a6 6 0 1 0-12 0v2h12ZM13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm4-3a4 4 0 0 1 0 7m1 3q4 1 4 6',
+    close:'m6 6 12 12M6 18 18 6',check:'m4 12 5 5L20 6',
+    lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+    flag:'M5 21V4q4-3 8 0t7 0v10q-3 3-7 0t-8 0'
+  };
+  function icon(name){
+    return '<svg class="ft-icon" aria-hidden="true" viewBox="0 0 24 24" fill="'+(name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(name==='pause'?4:1.9)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
+  }
+  // An illustrated line-haul truck and terminal skyline, drawn in the game's palette.
+  function fleetArt(){
+    return `<svg class="ft-art" viewBox="0 0 320 118" aria-hidden="true">
+     <defs>
+      <linearGradient id="ftSky" x2="0" y2="1"><stop stop-color="#203853"/><stop offset="1" stop-color="#668794"/></linearGradient>
+      <linearGradient id="ftCab" x2="0" y2="1"><stop stop-color="#ffd36f"/><stop offset="1" stop-color="#ea8023"/></linearGradient>
+      <linearGradient id="ftBox"><stop stop-color="#f6f7ed"/><stop offset="1" stop-color="#9fb4be"/></linearGradient>
+      <pattern id="ftRib" width="5" height="1" patternUnits="userSpaceOnUse"><path d="M1 0v1" stroke="#30455b" opacity=".14"/></pattern>
+     </defs>
+     <path fill="url(#ftSky)" d="M0 0H320V118H0Z"/>
+     <circle cx="266" cy="36" r="22" fill="#ffdb8d"/>
+     <g fill="#365568"><path d="M0 64h12V43h13v17h14V22h9v38h9V40h22v18h39v-7h35v15h51V46h22v15h16V45h13v-7h7v15h15V25h10v29h10V43h23v50H0Z"/></g>
+     <g stroke="#203e52" fill="none" stroke-width="2.6"><path d="M6 77 9 26h31l6 51M0 26h74L25 14 0 26M25 14v12m35 0v14M270 79l10-43h15l14 43m-60-43h71l-28-14-43 14m43-14v14m-33 0v12"/></g>
+     <path fill="#213844" d="M0 67h49v-7h29v11h190V61h52v57H0Z"/>
+     <path fill="#415568" d="M0 85h320v33H0Z"/>
+     <path stroke="#b1bab9" stroke-width="2" d="M0 108h25m12 0h31m144 0h45m14 0h49" opacity=".55"/>
+     <ellipse cx="153" cy="98" rx="120" ry="7" fill="#101c29" opacity=".64"/>
+     <g transform="translate(40 8)">
+       <path fill="#121e2b" d="M9 65h211v18H9Z"/>
+       <path fill="#668297" d="M11 18 32 9h133l-17 9v51H11Z"/>
+       <path fill="url(#ftBox)" d="M11 18h137v51H11z"/>
+       <path fill="#fcfcf7" d="M11 18 30 9h136l-18 9Z"/>
+       <path fill="url(#ftRib)" d="M11 18h137v51H11Z"/>
+       <path fill="#ffab31" d="M11 62h137v5H11Z"/>
+       <path fill="#172c40" d="M11 70h139v4H11Z"/>
+       <path stroke="#fdf2d1" stroke-dasharray="9 12" stroke-width="2" d="M16 69h130"/>
+       <g transform="translate(32 37) skewX(-11)" fill="#22364c">
+       <path d="M0 0h12v4H0zm3 6h9v4H3zm3 6h6v4H6Z" fill="#ee902d"/>
+       <text x="16" y="14" font-size="16" font-family="Arial,sans-serif" letter-spacing=".5" font-weight="1000">DOCKLINE</text></g>
+       <path fill="url(#ftCab)" d="M155 72V25q1-12 13-13h16l10 20 8 27v18h-47Z"/>
+       <path fill="#ba5c1e" d="m184 12 19 5 11 15 8 25v20h-27V50l-5-17Z"/>
+       <path fill="#ffc154" d="m164 32 12-10h30l9 10Z"/>
+       <path fill="#152c42" d="M167 35h17l6 17h-23ZM190 35h24l6 17h-24Z"/>
+       <path fill="#55718b" d="M169 36h12l-12 11Zm25 0h16l-12 11Z"/>
+       <path fill="#213443" d="M196 58h26v12h-26zM154 72h68v8h-68Z"/>
+       <path stroke="#8292a1" d="M198 61h22m-22 4h22m-22 3h22"/>
+       <path stroke="#513d32" d="M164 34v34h25M168 56h5"/>
+       <path stroke="#fff4c4" stroke-width="4" d="M196 73h7m14 0h6"/>
+       <path stroke="#111e2c" stroke-width="5" d="M189 37v11"/>
+       ${[28,48,68,124,145,179,210].map(x=>'<circle cx="'+x+'" cy="81" r="10.5" fill="#101926"/><circle cx="'+x+'" cy="81" r="6.5" fill="#95a7ae"/><circle cx="'+x+'" cy="81" r="4" fill="#33485c"/><circle cx="'+x+'" cy="81" r="2" fill="#d0d6d5"/>').join('')}
+     </g></svg>`;
+  }
+  function node(tag,id,html,parent){
+    const el=document.createElement(tag);el.id=id;el.innerHTML=html;parent.append(el);return el;
+  }
+  function set(id,html){const e=$(id);if(e._html!==html){e.innerHTML=html;e._html=html}}
+  function text(id,value){const e=$(id);if(e.textContent!==String(value))e.textContent=value}
+  const action=(id,label,cls='')=>'<button type="button" class="'+cls+'" data-ft="'+id+'">'+label+'</button>';
+  const small=(id,name,label)=>'<button type="button" data-ft="'+id+'" aria-label="'+label+'" title="'+label+'">'+icon(name)+'</button>';
+  let selected,priority=false,site=null,mapOpen=false,recap=null,seen=0;
+  let pan={x:1800,y:802,zoom:1},drag=null,tm=0;
+  const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+  function status(msg){
+    text('ftNotify',msg);$('ftNotify').hidden=false;clearTimeout(tm);
+    tm=setTimeout(()=>$('ftNotify').hidden=true,4200);
+  }
+  function fit(){
+    $('fit').click();
+    const c=Q.cameraState(),s=Q.state();
+    if(c.mode==='iso'){
+      const scale=clamp(Math.min(c.W/((s.w+s.h)*34),c.H/((s.w+s.h)*19)),.23,1.3);
+      if(c.scale>scale+.025)$('minus').click();
+      Q.focusAt(s.w/2,s.h/2,scale);
+    }
+  }
+  function stageOf(o){
+    if(!o)return 0;
+    if(o.shipped>=o.qty)return 5;
+    if(o.packedAt!=null||o.packDoneJobs>=o.pickTotalJobs)return 4;
+    if(o.pickedAt!=null||o.pickDoneJobs>=o.pickTotalJobs)return 3;
+    return 2;
+  }
+  function buttons(){
+    const nav=$('dl348Toolbar');
+    const order=[
+      ['ftFloor','floor','Warehouse'],['ftMap','globe','World map'],
+      ['dl348World','map','Region'],['dl348Receive','truck','Receive'],
+      ['dl348Orders','box','Orders'],['dl348Build','build','Build'],
+      ['dl348Ops','manage','Manage'],['dl348InsightsButton','more','More']
+    ];
+    for(const [id,name,label] of order){
+      const b=$(id)||node('button',id,'',nav);
+      b.type='button';b.title=label;b.classList.add('ft-nav');b.setAttribute('aria-label',label);
+      if(id.startsWith('ft'))b.dataset.ft=id;
+      b.innerHTML=icon(name)+'<span>'+label+'</span>';nav.append(b);
+    }
+    $('dl348Guide').title='Guide';
+    $('dl348Focus').title='Focus mode';
+    nav.append($('dl348Guide'),$('dl348Focus'));
+    $('ftMap').setAttribute('aria-pressed',String(mapOpen));
+    $('ftFloor').setAttribute('aria-pressed',String(!mapOpen));
+  }
+  function mount(){
+    if(!Q||!F||!$('dl348Toolbar')||$('ftPanel'))return;
+    const body=document.body,scene=$('scene'),header=document.querySelector('body>.header');
+    body.classList.add('ft-on');
+    const controls=node('div','ftTop',`
+      <div class="ft-brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ffb138" d="m20 1 17 9-17 9L3 10zm-17 13 15 8v17L3 31zm34 0-15 8v17l15-8Z"/><path stroke="#111d2b" stroke-width="3" d="m2 20 9 5m-9 1 9 5M13 5l16 9v8"/></svg>DOCKLINE</div>
+      <div id="ftBalance" class="ft-stat">${icon('coin')}<div><small>Balance</small><b id="ftCash"></b></div></div>
+      <div id="ftRank" class="ft-stat">${icon('medal')}<div><small>Route medals</small><b id="ftMedals">0</b></div></div>
+      <div id="ftClock" class="ft-stat">${icon('time')}<div><small id="ftDay"></small><b id="ftNow"></b></div></div>
+      ${action('run','','ft-play')}${action('speed','','ft-speed')}
+      ${small('audio','mute','Toggle sound')}${small('settings','manage','Game settings')}`,header);
+    header.prepend(controls);
+    buttons();
+    node('div','ftTools',`<div class="ft-site">${icon('floor')}<b id="ftLocation"></b></div>
+      ${small('layers','manage','Floor and traffic tools')}${small('view','map','Switch top and isometric view')}`,scene);
+    node('div','ftLens',action('minus','−')+action('plus','+')+small('fit','fit','Fit warehouse')+small('follow','route','Follow moving crew or truck'),scene);
+    const panel=node('aside','ftPanel',`
+      <div class="ft-heading"><strong>${icon('flag')}<span id="ftTitle">First shipment</span></strong>
+       ${small('minimize','chevron','Collapse mission panel')}</div>
+      <div id="ftScroll">
+       <div id="ftCard">
+        ${fleetArt()}
+        <div class="ft-inner"><div class="ft-between"><small id="ftMode"></small><span id="ftBadge"></span></div>
+        <div class="ft-destination"><h2 id="ftCity"></h2>${small('choose','globe','Select destination')}</div>
+        <div id="ftServices">${action('standard','Standard')}${action('priority','Priority')}</div>
+        <div id="ftRate"></div>
+        </div>
+       </div>
+       <div id="ftSteps"></div>
+       <h3 id="ftTask"></h3><p id="ftHint"></p>
+       <div id="ftActions"></div>
+       <div id="ftCounts"></div>
+       <div id="ftHistory"></div>
+      </div>`,document.querySelector('.layout'));
+    panel.setAttribute('aria-label','Freight missions');
+    node('button','ftShow',icon('flag')+' Missions',document.querySelector('.mapcol')).dataset.ft='restore';
+    node('div','ftAtlas',`<div id="ftMapTitle"><small>International freight</small><h2>Route network</h2><p id="ftTotal"></p></div>
+      <svg id="ftOcean" aria-label="World freight routes, drag to move" viewBox="0 0 3600 1800">
+        <defs><pattern id="ftGraticule" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M150 0H0V150" fill="none" stroke="#58788b" stroke-width="2" opacity=".28"/></pattern></defs>
+        <path d="${window.DocklineCoast}" fill="#355461" stroke="#60858d" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M0 0H3600V1800H0Z" fill="url(#ftGraticule)"/>
+        <g id="ftLines"></g><g id="ftPins"></g>
+      </svg>
+      <div id="ftZoom">${action('out','−')}${action('in','+')}${small('resetZoom','fit','Fit world')}</div>
+      <div id="ftChoose"><div id="ftMapMode"></div><select id="ftDest" aria-label="Freight destination"></select>${action('warehouse','Back to warehouse')}</div>`,scene).hidden=true;
+    const config=node('dialog','ftSettings',`
+      <div class="ft-heading"><strong>Game settings</strong>${small('dismiss','close','Close settings')}</div>
+      <main>
+        <h3>Warehouse</h3><div id="ftSite"></div>
+        <div class="ft-row">${action('weather','Weather')}${action('effects','Effects')}${action('cinema','Intro')}</div>
+        <h3>Company save</h3><p>Automatic saves stay in this browser. Export a copy to move your company to another device.</p>
+        <div class="ft-row">${action('export','Export save')}${action('import','Import save')}${action('reset','New game')}</div>
+        <h3>How to play</h3><p>Receive a truck, store its cartons and book an order. Your team picks, packs and loads it. Each new destination unlocks another route. Complete priority jobs on time to earn all three medals.</p>
+        <p>Space pauses the clock. Drag to pan, scroll or pinch to zoom. Select a worker or carton to follow it. Use Manage to hire staff and Build to expand.</p>
+        <p>Distances are estimates. Handling fees are paid at loading. The map shows planned carrier routes. International transit is outside the warehouse simulation.</p>
+        ${action('guide','Open warehouse guide')}
+      </main>`,body);
+    config.setAttribute('aria-label','Game settings');
+    config.querySelector('[data-ft=weather]').id='ftWeather';
+    config.querySelector('[data-ft=effects]').id='ftFx';
+    $('ftSite').append($('siteSelect'));
+    $('ftSite').append(document.querySelector('#ftTop [data-ft=audio]').cloneNode(true));
+    $('ftSite').lastElementChild.textContent='Audio off';
+    $('ftSite').lastElementChild.id='ftSound';
+    const langs=$('languageSelect');
+    if(langs){
+      const choice=langs.cloneNode(true);
+      choice.id='ftLang';choice.hidden=false;choice.removeAttribute('style');
+      choice.setAttribute('aria-label','Warehouse language');
+      choice.onchange=()=>{langs.value=choice.value;langs.dispatchEvent(new Event('change',{bubbles:true}))};
+      $('ftSite').append(choice);
+    }
+    node('div','ftNotify','',body).setAttribute('role','status');$('ftNotify').hidden=true;
+    $('ftDest').onchange=e=>choose(e.target.value);
+    body.addEventListener('click',click);
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&mapOpen&&!config.open){atlas(false);return}
+      if(e.code!=='Space'||e.repeat||e.defaultPrevented||e.target!==body||config.open||!$('dl348Scrim').hidden)return;
+      if(document.querySelector('[aria-modal=true]:not([hidden])')?.getClientRects().length)return;
+      e.preventDefault();$('run').click();refresh();
+    });
+    window.addEventListener('dockline:languagechanged',()=>setTimeout(buttons,50));
+    scene.addEventListener('click',e=>{if(e.target===$('floor'))body.classList.remove('ft-layers')});
+    $('ftAtlas').addEventListener('wheel',zoomMap,{passive:false});
+    mapDrag();
+    window.addEventListener('resize',()=>{if(mapOpen)drawMap(F.progress(Q.state()))});
+    refresh();setInterval(()=>{if(!document.hidden)refresh()},550);
+    requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));requestAnimationFrame(fit)});
+  }
+  // Map projection uses the same units as the embedded Natural Earth coastline.
+  const point=r=>[(180+r.lon)*10,(90-r.lat)*10];
+  function pathTo(r){
+    const vector=({lon,lat})=>{
+      const a=lon*Math.PI/180,b=lat*Math.PI/180;
+      return [Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a),Math.sin(b)];
+    };
+    const a=vector(F.hub),b=vector(r);
+    const pts=[];
+    for(let i=0;i<=60;i++){
+      const [x,y,z]=a.map((v,j)=>v*(1-i/60)+b[j]*i/60);
+      pts.push([1800+1800*Math.atan2(y,x)/Math.PI,900-1800*Math.atan2(z,Math.hypot(x,y))/Math.PI]);
+    }
+    return 'M'+pts.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join('L');
+  }
+  function drawMap(progress){
+    const ocean=$('ftOcean'),r=F.route(selected);
+    const w=3600/pan.zoom,h=1740/pan.zoom;
+    pan.x=clamp(pan.x,w/2,3600-w/2);pan.y=clamp(pan.y,h/2,1800-h/2);
+    ocean.setAttribute('viewBox',[pan.x-w/2,pan.y-h/2,w,h].join(' '));
+    const k=clamp(Math.max(w/Math.max(1,ocean.clientWidth),h/Math.max(1,ocean.clientHeight)),.28,8);
+    const active=progress.active,visited=progress.visited;
+    let lines='',pins='',label='';
+    for(const a of F.routes){
+      const on=a.code===r.code;
+      if(on||visited.has(a.code)){
+        const d=pathTo(a);
+        lines+='<path d="'+d+'" stroke="'+(on?'#ffbb48':'#57cda9')+'" stroke-width="'+(on?2.8:1.6)*k+'" fill="none" '+(on?'class="ft-dash" stroke-dasharray="'+7*k+' '+4*k+'"':'opacity=".7"')+'/>';
+      }
+    }
+    for(const a of [...F.routes.filter(a=>a!==r),F.hub,r]){
+      const [x,y]=point(a),on=a===r,home=a===F.hub,locked=a.unlock>visited.size;
+      const col=home?'#fff':on?'#ffb638':locked?'#8a9fac':visited.has(a.code)?'#64dfb0':'#f9d79c';
+      const attr=home?'':'data-route="'+a.code+'"';
+      pins+=`<g transform="translate(${x} ${y}) scale(${k})" ${attr}><title>${a.city}</title>
+       <circle r="13" fill="transparent"/><circle r="${on?10:5}" fill="${col}" opacity=".28"/>
+       <circle r="${on?5.8:home?4.8:3.7}" stroke="#0d273a" stroke-width="1.5" fill="${col}"/></g>`;
+      if(on||home){
+        const left=on&&x>3000,above=home;
+        label+=`<g pointer-events="none" transform="translate(${x} ${y}) scale(${k})"><text x="${left?-6:6}" y="${above?-13:21}" text-anchor="${left?'end':'start'}" style="fill:${col};paint-order:stroke;stroke:#0b2232;stroke-width:4px;font:700 13px system-ui">${a.city}</text></g>`;
+      }
+    }
+    set('ftPins',pins+label);set('ftLines',lines);
+    text('ftTotal',visited.size+' / '+F.routes.length+' destinations served');
+    set('ftMapMode',r.mode+' freight &nbsp; · &nbsp; ≈ '+fmt(r.km)+' km');
+    set('ftDest',F.routes.map(a=>'<option value="'+a.code+'">'+a.city+(visited.has(a.code)?' ✓':a.unlock>visited.size?' · '+a.unlock+' cities required':' · '+a.qty+' units')+'</option>').join(''));
+    $('ftDest').value=selected;$('ftDest').disabled=!!active;
+  }
+  function frameRoute(){
+    const a=point(F.hub),b=point(F.route(selected));
+    pan={x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,zoom:Math.min(10,1600/(Math.abs(a[0]-b[0])+10),740/(Math.abs(a[1]-b[1])+10))};
+    pan.zoom=Math.max(1,pan.zoom);drawMap(F.progress(Q.state()));
+  }
+  function scaleMap(f){
+    pan.zoom=clamp(pan.zoom*f,1,18);drawMap(F.progress(Q.state()));
+  }
+  function zoomMap(e){
+    if(e.target.closest('#ftChoose'))return;
+    e.preventDefault();scaleMap(e.deltaY>0?.83:1.2);
+  }
+  function mapDrag(){
+    const el=$('ftOcean');
+    el.onpointerdown=e=>{
+      if(!e.isPrimary)return;
+      drag={x:e.clientX,y:e.clientY,ox:pan.x,oy:pan.y,code:e.target.closest('[data-route]')?.dataset.route};
+      el.setPointerCapture(e.pointerId);
+    };
+    el.onpointermove=e=>{
+      if(!drag||!e.isPrimary)return;
+      const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+      if(Math.hypot(dx,dy)<6&&!drag.moved)return;
+      drag.moved=true;
+      const k=Math.max(3600/el.clientWidth,1740/el.clientHeight)/pan.zoom;
+      pan.x=drag.ox-dx*k;pan.y=drag.oy-dy*k;drawMap(F.progress(Q.state()));
+    };
+    el.onpointerup=e=>{
+      if(drag&&!drag.moved&&drag.code)choose(drag.code);
+      drag=null;
+    };
+    el.onpointercancel=()=>drag=null;
+  }
+  function choose(code){
+    if(!F.route(code))return;
+    if(F.progress(Q.state()).active){status('Finish the current shipment before changing routes.');return}
+    selected=code;recap=null;restore();refresh();
+    if(mapOpen)frameRoute();
+  }
+  function atlas(on){
+    mapOpen=on;document.body.classList.toggle('ft-atlas',on);
+    $('ftAtlas').hidden=!on;
+    $('ftMap').setAttribute('aria-pressed',String(on));
+    $('ftFloor').setAttribute('aria-pressed',String(!on));
+    if(on){restore();pan={x:1800,y:900,zoom:1};drawMap(F.progress(Q.state()))}
+    refresh();
+  }
+  function restore(){
+    if(!document.body.classList.contains('ft-mini'))return;
+    document.body.classList.remove('ft-mini');resize();
+  }
+  function resize(){
+    requestAnimationFrame(()=>{
+      window.dispatchEvent(new Event('resize'));fit();
+      if(mapOpen)drawMap(F.progress(Q.state()));
+    });
+  }
+  function click(e){
+    const btn=e.target.closest('button');
+    if(!btn)return;
+    const a=btn.dataset.ft;
+    if(!a){
+      if(['dl348Build','dl348Receive','dl348Orders','dl348Ops','dl348World'].includes(btn.id)&&mapOpen)atlas(false);
+      if(btn.id==='dl348Focus')resize();
+      return;
+    }
+    const s=Q.state(),p=F.progress(s);
+    if(Q.operationBusy()&&['run','speed','hire','receive','book','advance','auto','reset','import'].includes(a))return;
+    switch(a){
+      case 'ftMap': case 'choose':atlas(true);break;
+      case 'ftFloor':case 'warehouse':atlas(false);break;
+      case 'in':scaleMap(1.48);break;
+      case 'out':scaleMap(1/1.48);break;
+      case 'resetZoom':pan={x:1800,y:900,zoom:1};drawMap(p);break;
+      case 'minimize':document.body.classList.add('ft-mini');resize();break;
+      case 'restore':restore();break;
+      case 'priority':case 'standard':if(!p.active&&!recap)priority=a==='priority';break;
+      case 'settings':$('ftSettings').showModal();break;
+      case 'dismiss':$('ftSettings').close();break;
+      case 'layers':document.body.classList.toggle('ft-layers');break;
+      case 'weather':$('cinWeather').click();break;
+      case 'effects':$('cinQuality').click();break;
+      case 'cinema':$('ftSettings').close();$('cinReplay').click();break;
+      case 'guide':$('ftSettings').close();$('dl348Guide').click();break;
+      case 'export':case 'import':case 'reset':$('ftSettings').close();$(a).click();break;
+      case 'run':case 'speed':case 'minus':case 'plus':case 'view':$(a).click();break;
+      case 'audio':window.DocklineGraphics.setAudio(!window.DocklineGraphics.prefs().audio);break;
+      case 'fit':fit();break;
+      case 'follow':$('cinFollow').click();break;
+      case 'auto':if(!s.autoReceiving)Q.toggleAutoReceiving();break;
+      case 'manage':$('dl348Ops').click();document.querySelector('.tabs [data-tab="fleet"]').click();break;
+      case 'build':$('dl348Build').click();break;
+      case 'inbound':$('dl348Receive').click();break;
+      case 'hire':if(s.cash>=950){Q.hire('worker');status('Handler hired for €950. Hourly wages apply.')}break;
+      case 'receive':{
+        const t=s.trucks.find(t=>!t.extra&&t.day===s.day&&Q.dockFree(t.dock)>=25);
+        if(t&&s.cash>=1100){
+          Q.acceptTruck(t.id);
+          if(s.deliveries.some(d=>d.id===t.id)){
+            if(!s.running)$('run').click();
+            atlas(false);status('Truck booked. Follow the cartons from receiving to storage.');
+          }
+        }else status('Check cash and available space at the receiving dock.');
+        break;
+      }
+      case 'book':
+        if(Q.bookFreight400(selected,priority)){
+          if(!s.running)$('run').click();
+          atlas(false);status('Order accepted. Your crew is picking the shipment.');
+        }else status('Stock or staffing changed. Review the route requirements.');
+        break;
+      case 'advance':
+        Q.advanceSeconds(60).then(refresh).catch(()=>status('Could not advance the shift. Check operations.'));
+        break;
+      case 'next':recap=null;priority=false;selected=p.next.code;atlas(true);break;
+      case 'other':recap=null;selected=p.next.code;priority=false;break;
+      case 'zoomRoute':frameRoute();break;
+    }
+    refresh();
+  }
+  const capAction=(name,label,disabled=false)=>'<button class="ft-main" data-ft="'+name+'" '+(disabled?'disabled':'')+'>'+label+icon('chevron')+'</button>';
+  function refresh(){
+    const s=Q.state(),p=F.progress(s),o=p.active,busy=Q.operationBusy();
+    if(site!==s){
+      site=s;selected=o?.freight400.route||p.next.code;priority=!!o?.freight400.priority;seen=p.completed.length;recap=null;
+      if(mapOpen)drawMap(p);
+    }
+    if(p.completed.length>seen){
+      recap=p.latest;seen=p.completed.length;restore();status('Shipment loaded · '+F.route(recap.freight400.route).city);
+      if(mapOpen)drawMap(p);
+    }
+    if(o){selected=o.freight400.route;priority=o.freight400.priority===true;recap=null}
+    if(recap)selected=recap.freight400.route;
+    const r=F.route(selected),quote=F.quote(s,selected,priority);
+    const incoming=s.boxes.filter(b=>['truck','dock','forkdrop','toScale','atScale','overweight','sorted','assigned','moving'].includes(b.status)&&!b.isPickPackage);
+    const scheduled=s.trucks.find(t=>!t.extra&&t.day===s.day&&Q.dockFree(t.dock)>=25);
+    const ground=F.stock(s).reduce((n,a)=>n+a[1],0);
+    const crew=s.agents.filter(a=>a.kind==='worker').length;
+    const first=!p.completed.length,step=recap?5:o?stageOf(o):quote.missing?(incoming.length?1:0):2;
+    const running=s.running;
+    text('ftCash',euro(s.cash));text('ftMedals',p.medals);
+    text('ftNow',pad(Math.floor(s.time/300))+':'+pad(Math.floor(s.time/5)%60));text('ftDay','Day '+pad(s.day));
+    const run=document.querySelector('#ftTop [data-ft=run]');
+    const play=running?'Pause':'Play';
+    if(run.title!==play){run.innerHTML=icon(running?'pause':'play')+'<span>'+play+'</span>';run.title=play;run.setAttribute('aria-label',play)}
+    run.disabled=busy;
+    const speed=document.querySelector('#ftTop [data-ft=speed]');
+    if(speed.textContent!==s.speed+'×')speed.textContent=s.speed+'×';
+    speed.title='Change simulation speed';speed.disabled=busy;
+    const snd=document.querySelector('#ftTop [data-ft=audio]'),prefs=window.DocklineGraphics.prefs();
+    if(snd.getAttribute('aria-pressed')!==String(prefs.audio)){
+      snd.innerHTML=icon(prefs.audio?'sound':'mute');snd.setAttribute('aria-pressed',String(prefs.audio));
+    }
+    document.querySelector('#ftLens [data-ft=follow]').setAttribute('aria-pressed',String(prefs.follow));
+    text('ftSound',prefs.audio?'Audio on':'Audio off');
+    if($('ftLang'))$('ftLang').value=$('languageSelect').value;
+    text('ftWeather','Weather · '+prefs.weather);
+    text('ftFx','Effects · '+(prefs.effects?'on':'off'));
+    text('ftLocation',($('siteSelect').selectedOptions[0]?.textContent||'HQ')+'  /  L0'+(window.DocklineArchitecture?.activeFloor?.()||1));
+    text('ftTitle',recap?'Shipment complete':first?'First shipment':'Freight dispatch');
+    text('ftMode','Hamburg  →  '+r.code);
+    text('ftBadge',r.mode+' · '+fmt(r.km)+' km');
+    text('ftCity',r.city);
+    $('ftServices').hidden=!!o||!!recap||quote.locked;
+    for(const el of $('ftServices').children)el.setAttribute('aria-pressed',String((el.dataset.ft==='priority')===priority));
+    const fee=(recap||o)?.fee??quote.fee;
+    set('ftRate',icon('box')+r.qty+' unit'+(r.qty===1?'':'s')+'<span>·</span>'+(Number((recap||o)?.packHours)||quote.packHours)+'h to pack<b>'+euro(fee)+'</b>');
+    const labels=['Receive','Store','Pick','Pack','Load'];
+    $('ftSteps').hidden=quote.locked;
+    set('ftSteps',labels.map((v,i)=>'<div class="'+(step===i?'current':step>i?'done':'')+'"><i>'+(step>i?icon('check'):i+1)+'</i><span>'+v+'</span></div>').join(''));
+    let title='',hint='',main='',extra='';
+    if(recap){
+      const medals=1+Number(p.perfect(recap))+Number(p.perfect(recap)&&recap.freight400.priority===true);
+      title='Loaded for '+r.city;
+      hint=euro(fee)+' fee before penalties · '+medals+' / 3 medals. '+(p.visited.size===F.routes.length?'All cities served. Try a priority run.':'Next route · '+p.next.city+'.');
+      main=capAction('next','Choose next route');
+    }else if(o){
+      title=['','','Picking the order','Packing the order','Loading the truck'][step];
+      const remain=Math.ceil(((step===2?o.pickDeadlineAt:o.packDeadlineAt)-Q.gameTimeAbsolute())/5);
+      const done=step===2?o.pickDoneJobs:step===3?o.packDoneJobs:o.shipped;
+      hint=(done||0)+' / '+(step===4?o.qty+' units loaded':o.pickTotalJobs+' cartons processed')+' · '+(step===4?'Payment follows loading.':remain>0?Math.floor(remain/60)+'h '+remain%60+'m to the deadline.':'Deadline passed. Finish the order to collect the fee.');
+      if(!quote.crew||!quote.stations){
+        hint='Restore the missing crew or stations before this order can finish.';
+        main=capAction(quote.stations?'manage':'build',quote.stations?'Review crew':'Build stations');
+      }
+    }else if(quote.locked){
+      title='Unlock '+r.city;
+      hint='Serve '+r.unlock+' different cities to access this route. You have served '+p.visited.size+'.';
+      main=capAction('other','Select '+p.next.city);
+    }else if(!quote.stations||!quote.crew){
+      title=quote.stations?'Staff your warehouse':'Check your stations';
+      hint=quote.stations?'Assign a handler and operators at picking and packing stations.':'Add receiving, weighing, picking, packing and shipping stations.';
+      main=capAction(quote.stations?'manage':'build',quote.stations?'Review crew':'Build stations');
+    }else if(!quote.missing){
+      title='Ready for dispatch';
+      hint=quote.lines.map(l=>l.qty+' × '+F.products[l.sku]).join(', ')+'. Pick in '+quote.pickHours+'h, pack in '+quote.packHours+'h. '+(priority?'32% gross premium. Late fees apply.':'The fee includes carrier costs.');
+      main=capAction('book','Accept order · '+euro(fee));
+    }else if(incoming.length){
+      const truck=incoming.filter(b=>b.status==='truck').length;
+      title=truck?'Unloading the truck':'Stocking the racks';
+      hint=truck+' aboard · '+(incoming.length-truck)+' in receiving. You need '+quote.missing+' more stored unit'+(quote.missing===1?'':'s')+' for '+r.city+'.';
+      if(!s.autoReceiving){hint='Enable automatic weighing and storage, or manage incoming cartons manually.';main=capAction('auto','Enable auto receiving')}
+    }else{
+      title=first?'Book your first truck':'Restock the warehouse';
+      hint='Bring in 25 cartons. Your crew will unload, weigh and store them. You need '+quote.missing+' more unit'+(quote.missing===1?'':'s')+'.';
+      if(scheduled&&s.cash>=1100)main=capAction('receive','Book truck · €1,100');
+      else{
+        hint=s.cash<1100?'Booking needs €1,100. Review cash or choose a smaller shipment.':'No regular truck can dock now. Check capacity or request an express truck.';
+        main=capAction('inbound','Check receiving');
+      }
+    }
+    if(!main){
+      main=running?capAction('advance','Skip 12 game minutes'):capAction('run','Resume shift');
+      extra=action('manage','Manage crew')+action('inbound','Receiving');
+    }
+    if(busy)main=capAction('advance','Advancing shift…',true);
+    if(!busy&&!recap&&crew<6&&s.cash>=950&&incoming.length)extra=action('hire',icon('team')+' Hire handler · €950')+action('manage','Crew');
+    $('ftScroll').classList.toggle('ft-locked',quote.locked);
+    text('ftTask',title);text('ftHint',hint);
+    set('ftActions',main+(extra?'<div class="ft-row">'+extra+'</div>':''));
+    set('ftCounts','<div>'+icon('box')+'<b>'+fmt(ground)+'</b>In stock</div><div>'+icon('team')+'<b>'+crew+'</b>Handlers</div><div>'+icon('route')+'<b>'+p.visited.size+'/12</b>Cities</div>');
+    set('ftHistory',mapOpen?action('zoomRoute',icon('route')+' Focus route'):action('choose',icon('globe')+' Explore routes'));
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+</script>
+</body></html>
