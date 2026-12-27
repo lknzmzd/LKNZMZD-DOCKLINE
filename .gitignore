@@ -28,3 +28,7 @@ release-output/
 
 # Locally exported benchmark reports
 Dockline-benchmark-*.json
+
+# Cloudflare static build
+dist/
+.wrangler/

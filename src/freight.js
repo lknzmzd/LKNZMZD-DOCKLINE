@@ -63,7 +63,7 @@
       lines.push({sku,qty:n});
       missing-=n;
     }
-    const locked=p.visited.size<r.unlock;
+    const locked=s.overseas600?s.overseas600!==code:p.visited.size<r.unlock;
     const required=['inbound','outbound','pick','pack','sort'];
     const stations=required.every(t=>s.grid.some(row=>row.includes(t)));
     const crew=['worker','picker','packer'].every(role=>s.agents.some(a=>a.kind===role||

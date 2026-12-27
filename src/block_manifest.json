@@ -290,6 +290,11 @@
     "type": "script"
   },
   {
+    "token": "__DOCKLINE_600_ENTERPRISE__",
+    "file": "src/enterprise.js",
+    "type": "script"
+  },
+  {
     "token": "__DOCKLINE_357_EDITABLE_0057__",
     "file": "src/scripts/script_001.js",
     "type": "script"
@@ -1097,6 +1102,11 @@
   {
     "token": "__DOCKLINE_500_ATLAS__",
     "file": "src/atlas.js",
+    "type": "script"
+  },
+  {
+    "token": "__DOCKLINE_600_GARAGE__",
+    "file": "src/garage.js",
     "type": "script"
   },
   {

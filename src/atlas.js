@@ -178,7 +178,17 @@
       for(const v of G.fleet){
         const pos=G.rivalPos(v,clock);draw(v.path,pos.p,v.mode,-v.i-1,pos.reverse,false);
       }
-      for(const j of n.jobs)draw(G.lane(j.q.code,j.q.mode),G.ratio(j,time),j.q.mode,j.id,false,true);
+      for(const j of n.jobs){
+        const q=j.q,path=G.lane(q.code,q.mode),p=G.ratio(j,time);
+        if(q.vehicle&&time>=j.arrive)continue;
+        if(q.reverse&&q.vehicle&&time<j.sail)draw(path,Math.max(0,1-(j.sail-time)/q.duration),q.mode,j.id,false,true);
+        else draw(path,q.reverse?1-p:p,q.mode,j.id,q.reverse,true);
+      }
+      for(const v of window.DocklineOwnership.vehicles(s)){
+        if(v.reverse||time<v.arrive||time>=v.end)continue;
+        const mode=window.DocklineOwnership.model(v.model).mode;
+        draw(G.lane(v.code,mode),Math.min(1,(v.end-time)/(v.end-v.turn)),mode,1e9+v.id,true,true);
+      }
     }
     let last=0,request=0;
     function frame(stamp){

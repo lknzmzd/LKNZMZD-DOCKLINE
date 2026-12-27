@@ -4,17 +4,28 @@ Dockline is an offline browser-based warehouse simulation game developed by LKNZ
 
 ## Current development baseline
 
-**v5.0.0 — Global Fleet**
+**v6.0.0 — Owner Operator**
+
+[Cloudflare setup and site checks](CLOUDFLARE.md) · [Release history](CHANGELOG.md)
+
+### Own a fleet and operate overseas
+
+- Open **My fleet** (the gold truck button on a phone). Compare two trucks, two ships and two cargo planes. The Swift 75 costs €9,800 and can carry five units. Starting cash is €68,000. Keep money for suppliers, payroll and maintenance.
+- Choose **Use on RTM route** or select your vehicle beside **Contract carrier** in the route planner. Purchase and dispatch are separate. A booked vehicle stays reserved until loading or cancellation. The fleet is shared by the company. You can own up to 50 vehicles.
+- Each trip includes an empty leg to or from Hamburg. The map shows the truck, ship or plane moving in both directions. Capacity, speed, fuel, stops and crew affect its trip. Compare carriers before accepting. A long route can cost more to deliver than the customer pays for transport.
+- The initial tank is full. Refill at the current fuel price, service a worn vehicle or sell it while idle. Service takes 12 game minutes. A vehicle below 35% condition requires service. Operating net tracks settled freight income after transport costs, workshop charges and refills. It excludes capital investment, warehouse pay and handling fees.
+- Open **World map → Warehouses** and build in any unlocked city. Choose **Enter warehouse** after construction. Every destination has its own floor, inventory, receiving docks, local supply trucks, stations and staff. Use **Build**, **Receive**, **Orders** and **Manage** at that location. Each site keeps working and paying wages while you visit another.
+- A delivery to an owned facility must be unloaded, weighed and put away there before you collect the transport payment. You can send the received stock back to Hamburg. The guided network uses Hamburg as the hub. Use the warehouse label on the floor, the Warehouses tab or Settings to switch sites.
 
 ### Play your first shift
 
-Download [index.html](https://github.com/lknzmzd/LKNZMZD-DOCKLINE/releases/download/v5.0.0/index.html) and open it in a recent Chrome or Edge browser. The game runs offline. To continue a company from a different browser or local file, use Settings → Export save in the original game and Settings → Import save here.
+Download [index.html](https://github.com/lknzmzd/LKNZMZD-DOCKLINE/releases/download/v6.0.0/index.html) and open it in a recent Chrome or Edge browser. The game runs offline. To continue a company from a different browser or local file, use Settings → Export save in the original game and Settings → Import save here.
 
 1. Open **World map** and pick Rotterdam. Compare **Truck** with **Ship**. The first map view previews traffic until you start the clock. Drag, pinch or scroll to zoom, and tap the route icon to fit your selected corridor.
 2. Select **Book truck** to pay €1,100 for a scheduled inbound delivery. The choice of outbound transport is separate. Two handlers, a picker and a packer start on the warehouse floor. Watch the crew unload, weigh and stock cartons. Change simulation speed or advance twelve game minutes.
 3. Accept an order once enough stock is available. Standard gives the crew more time. Priority increases the handling fee by 32% and tightens the deadlines. Hiring an extra handler costs €950 plus wages.
 4. The crew picks, packs and loads the physical order. This earns the handling payment and launches one international shipment. Choose **Track shipment**, or use **World map → Fleet**. Several consignments can travel while you prepare another order.
-5. The remaining transport income arrives after port and customs delays, travel and local distribution. Deliver faster than the rival's quoted time to earn a 14% bonus on gross transport revenue. Missing that target only costs the bonus. Warehouse late penalties still apply.
+5. The remaining transport income arrives after port and customs delays, travel and local distribution. Deliver faster than the rival's quoted time to earn a bonus of 14% of base transport revenue. Missing that target only costs the bonus. Warehouse late penalties still apply.
 
 ### Run a global network
 
@@ -24,7 +35,7 @@ Download [index.html](https://github.com/lknzmzd/LKNZMZD-DOCKLINE/releases/downl
 
 **Fleet** shows active orders, locations, rival time limits and the latest twelve deliveries. Tap a vehicle to inspect it. Use **Advance to event** to move toward the next departure, arrival, clearance, warehouse opening or delivery in steps of up to six game hours. Payroll, other orders and the regional simulation advance too.
 
-**Warehouses** lets you build a destination warehouse in any unlocked city. A €7,800 facility opens in 18 game minutes with capacity for 35 units. A €14,000 expansion takes 36 game minutes and raises capacity to 100. New orders earn €92 per unit per completed level, and ships spend less time queueing. Arrivals occupy storage during local distribution. Full warehouses hold further arrivals at the terminal until capacity opens.
+**Warehouses** lets you build a destination warehouse in any unlocked city. A €7,800 facility opens in 18 game minutes with capacity for 35 units. A €14,000 expansion takes 36 game minutes and raises capacity to 100. New orders earn €92 per unit per completed level, and ships spend less time queueing. These capacities govern the inbound buffer. The floor layout determines permanent rack space. Full docks hold arrivals until space is available. If receiving is manual, complete the work at that warehouse or turn automatic receiving back on.
 
 **Region** retains the original parcel and construction simulation, including warehouses with playable floors, local roads, trade infrastructure and separately managed imports and exports. **Manage** opens warehouse operations. Settings include weather controls, warehouse selection and save backups. The new route and fleet controls are in English.
 
@@ -32,10 +43,12 @@ Download [index.html](https://github.com/lknzmzd/LKNZMZD-DOCKLINE/releases/downl
 
 The map uses [Natural Earth](https://www.naturalearthdata.com/) public-domain data. The embedded layers include Natural Earth II shaded relief, land and borders at 1:50m, plus generalized 1:10m rivers and major roads with additional European road detail. Vehicle routes use estimated road and maritime corridors and spherical flight paths. Distances, port traffic, prices and customs times are game estimates. Transport runs at 24× warehouse time to keep long journeys playable. Local distribution and construction use the ordinary game clock.
 
-The fleet chart tracks the guided campaign and its simulated competitors. Regional trade contracts keep their original management screens. Overseas warehouses are automated storage and distribution facilities. Full floor construction is available in Region. Existing v4 campaign orders retain their original payout terms. The v5 company save format gains optional network and booking fields, including cargo in transit, pending construction and settlement records.
+The fleet chart tracks the guided campaign and its simulated competitors. Regional trade contracts keep their original management screens. Completed v5 overseas facilities gain a staffed floor when you load the save. Existing v4 and v5 orders retain their original settlement terms. New saves include fleet details, warehouse interiors, reservations and in-progress receipts. Export a backup before moving between versions or websites.
 
 ### Development and regression tests
 
+- Run vehicle economics and transaction tests with `node src/test_owner.cjs`. Run the offline owned-ship round trip and all twelve warehouse checks with `python src/test_owner.py` using Playwright and Chromium.
+- Build the website with `node cloudflare-build.mjs`. See [Cloudflare setup](CLOUDFLARE.md) to preview the game and diagnostics locally.
 - Run freight rules and unlock checks with `node src/test_freight.cjs`.
 - Check all corridors, customs, costs, delivery timing, construction and save integrity with `node src/test_network.cjs`.
 - Run the offline phone and desktop journey with `python src/test_terminal.py` using Playwright and Chromium.
